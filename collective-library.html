@@ -90,42 +90,51 @@
   if(up){
     up.hidden=false;
     up.style.display='grid';
-    up.addEventListener('click',function(){
-      var Audio=window.AudioContext||window.webkitAudioContext;
-      if(!Audio) return;
-      try{
-        var ctx=window.__aqxCloudWhoosh||(window.__aqxCloudWhoosh=new Audio());
-        var start=function(){
-          var now=ctx.currentTime, duration=1.25;
-          function cloudLayer(high,low,volume,delay){
-            var length=Math.floor(ctx.sampleRate*duration);
-            var buffer=ctx.createBuffer(1,length,ctx.sampleRate);
-            var data=buffer.getChannelData(0);
-            for(var i=0;i<length;i++){
-              var p=i/length;
-              var envelope=Math.pow(Math.sin(Math.PI*p),1.35);
-              data[i]=(Math.random()*2-1)*envelope;
-            }
-            var source=ctx.createBufferSource(); source.buffer=buffer;
-            var hp=ctx.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=high;
-            var lp=ctx.createBiquadFilter(); lp.type='lowpass';
-            lp.frequency.setValueAtTime(low,now+delay);
-            lp.frequency.exponentialRampToValueAtTime(Math.max(180,low*.22),now+delay+duration);
-            var gain=ctx.createGain();
-            gain.gain.setValueAtTime(.0001,now+delay);
-            gain.gain.exponentialRampToValueAtTime(volume,now+delay+.22);
-            gain.gain.exponentialRampToValueAtTime(.0001,now+delay+duration);
-            source.connect(hp); hp.connect(lp); lp.connect(gain); gain.connect(ctx.destination);
-            source.start(now+delay); source.stop(now+delay+duration);
-          }
-          cloudLayer(90,1250,.075,0);
-          cloudLayer(520,4200,.026,.08);
-          cloudLayer(1800,6500,.009,.16);
-        };
-        if(ctx.state==='suspended') ctx.resume().then(start); else start();
-      }catch(error){}
+    up.addEventListener('click',function(ev){
+      ev.preventDefault();
+      ev.stopImmediatePropagation();
+      var AudioContextCtor=window.AudioContext||window.webkitAudioContext;
+      if(AudioContextCtor){
+        try{
+          var ctx=window.__aqxRealCloudAudio;
+          if(!ctx){ctx=new AudioContextCtor();window.__aqxRealCloudAudio=ctx;}
+          var playCloud=function(){
+            var now=ctx.currentTime, duration=1.55;
+            [[110,850,.095,0],[420,2600,.045,.09],[1250,5200,.018,.19]].forEach(function(layer){
+              var high=layer[0],cut=layer[1],vol=layer[2],delay=layer[3];
+              var count=Math.floor(ctx.sampleRate*duration);
+              var buffer=ctx.createBuffer(1,count,ctx.sampleRate);
+              var samples=buffer.getChannelData(0);
+              for(var i=0;i<count;i++){
+                var t=i/count;
+                samples[i]=(Math.random()*2-1)*Math.pow(Math.sin(Math.PI*t),1.7);
+              }
+              var src=ctx.createBufferSource();src.buffer=buffer;
+              var hp=ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=high;
+              var lp=ctx.createBiquadFilter();lp.type='lowpass';
+              lp.frequency.setValueAtTime(cut,now+delay);
+              lp.frequency.exponentialRampToValueAtTime(Math.max(140,cut*.3),now+delay+duration);
+              var gain=ctx.createGain();
+              gain.gain.setValueAtTime(.0001,now+delay);
+              gain.gain.exponentialRampToValueAtTime(vol,now+delay+.32);
+              gain.gain.exponentialRampToValueAtTime(.0001,now+delay+duration);
+              src.connect(hp);hp.connect(lp);lp.connect(gain);gain.connect(ctx.destination);
+              src.start(now+delay);src.stop(now+delay+duration);
+            });
+            var tone=ctx.createOscillator(),toneGain=ctx.createGain();
+            tone.type='sine';tone.frequency.setValueAtTime(310,now);
+            tone.frequency.exponentialRampToValueAtTime(115,now+1.25);
+            toneGain.gain.setValueAtTime(.0001,now);
+            toneGain.gain.linearRampToValueAtTime(.012,now+.35);
+            toneGain.gain.exponentialRampToValueAtTime(.0001,now+1.3);
+            tone.connect(toneGain);toneGain.connect(ctx.destination);
+            tone.start(now);tone.stop(now+1.3);
+          };
+          if(ctx.state==='suspended')ctx.resume().then(playCloud);else playCloud();
+        }catch(e){}
+      }
       window.scrollTo({top:0,behavior:'smooth'});
-    });
+    },true);
   }
 })();
 </script></body></html>
