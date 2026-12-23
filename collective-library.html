@@ -55,65 +55,56 @@
   var back=document.getElementById('back');
   if(back){
     back.textContent='←';
-    back.setAttribute('aria-label','ارجع إلى الصفحة السابقة');
-    back.title='الرجوع إلى الصفحة التي جئت منها';
+    back.setAttribute('aria-label','العودة إلى الصفحة السابقة');
+    back.title='ارجع إلى الصفحة التي أتيت منها';
     back.hidden=false;
     back.style.display='inline-flex';
-    back.addEventListener('click',function(){
-      var previous=document.referrer;
-      var current=location.href;
-      if(history.length>1){
+    back.onclick=function(ev){
+      if(ev) ev.preventDefault();
+      var ref=document.referrer;
+      if(ref && ref!==location.href){
+        location.assign(ref);
+      }else if(history.length>1){
         history.back();
-        window.setTimeout(function(){
-          if(location.href===current && previous){
-            location.assign(previous);
-          }
-        },700);
-        return;
+      }else{
+        location.assign('/');
       }
-      if(previous){location.assign(previous);return;}
-      location.assign('/');
-    });
+    };
   }
   var up=document.getElementById('up');
   if(up){
     up.addEventListener('click',function(){
       try{
-        var AC=window.AudioContext||window.webkitAudioContext;
-        if(!AC) return;
-        var ctx=window.__aqxCloudAudio||(window.__aqxCloudAudio=new AC());
-        if(ctx.state==='suspended') ctx.resume();
-        var now=ctx.currentTime, duration=1.05;
-        function cloudLayer(highpass,lowpass,volume,delay){
-          var length=Math.floor(ctx.sampleRate*duration);
-          var buffer=ctx.createBuffer(1,length,ctx.sampleRate), data=buffer.getChannelData(0);
-          for(var i=0;i<length;i++){
-            var t=i/length;
-            var swell=Math.sin(Math.PI*Math.min(1,t*1.12));
-            var tail=Math.pow(1-t,.8);
-            data[i]=(Math.random()*2-1)*swell*tail;
+        var Audio=window.AudioContext||window.webkitAudioContext;
+        if(!Audio) return;
+        var ctx=window.__aqxCloudAudio||(window.__aqxCloudAudio=new Audio());
+        var resume=ctx.state==='suspended'?ctx.resume():Promise.resolve();
+        resume.then(function(){
+          var t=ctx.currentTime, dur=1.15;
+          function wind(start,stop,vol,offset){
+            var n=Math.floor(ctx.sampleRate*dur);
+            var b=ctx.createBuffer(1,n,ctx.sampleRate),d=b.getChannelData(0);
+            for(var k=0;k<n;k++){
+              var x=k/n;
+              var rise=Math.min(1,x*5);
+              var fall=Math.pow(1-x,1.15);
+              d[k]=(Math.random()*2-1)*rise*fall;
+            }
+            var src=ctx.createBufferSource();src.buffer=b;
+            var hp=ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=start;
+            var lp=ctx.createBiquadFilter();lp.type='lowpass';
+            lp.frequency.setValueAtTime(stop,t+offset);
+            lp.frequency.exponentialRampToValueAtTime(Math.max(250,stop*.38),t+offset+dur);
+            var g=ctx.createGain();g.gain.setValueAtTime(.0001,t+offset);
+            g.gain.exponentialRampToValueAtTime(vol,t+offset+.28);
+            g.gain.exponentialRampToValueAtTime(.0001,t+offset+dur);
+            src.connect(hp);hp.connect(lp);lp.connect(g);g.connect(ctx.destination);
+            src.start(t+offset);src.stop(t+offset+dur);
           }
-          var src=ctx.createBufferSource();src.buffer=buffer;
-          var hp=ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=highpass;
-          var lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.setValueAtTime(lowpass,now+delay);
-          lp.frequency.exponentialRampToValueAtTime(Math.max(180,lowpass*.42),now+delay+duration);
-          var gain=ctx.createGain();gain.gain.setValueAtTime(.0001,now+delay);
-          gain.gain.exponentialRampToValueAtTime(volume,now+delay+.22);
-          gain.gain.exponentialRampToValueAtTime(.0001,now+delay+duration);
-          src.connect(hp);hp.connect(lp);lp.connect(gain);gain.connect(ctx.destination);
-          src.start(now+delay);src.stop(now+delay+duration);
-        }
-        cloudLayer(180,1900,.035,0);
-        cloudLayer(900,4200,.014,.035);
-        var tone=ctx.createOscillator(), toneGain=ctx.createGain();
-        tone.type='sine';tone.frequency.setValueAtTime(520,now);
-        tone.frequency.exponentialRampToValueAtTime(260,now+.72);
-        toneGain.gain.setValueAtTime(.0001,now);
-        toneGain.gain.exponentialRampToValueAtTime(.009,now+.2);
-        toneGain.gain.exponentialRampToValueAtTime(.0001,now+.78);
-        tone.connect(toneGain);toneGain.connect(ctx.destination);
-        tone.start(now);tone.stop(now+.8);
-      }catch(e){}
+          wind(120,1700,.045,0);
+          wind(750,3600,.012,.06);
+        });
+      }catch(err){}
     });
   }
 })();
