@@ -58,9 +58,14 @@
     back.setAttribute('aria-label','العودة إلى الصفحة السابقة');
     back.title='العودة إلى الصفحة التي أتيت منها';
     var ref=document.referrer;
-    var canGoBack=history.length>1;
-    back.hidden=!(canGoBack || !!ref);
+    back.hidden=false;
+    back.style.display='inline-flex';
     back.addEventListener('click',function(){
+      if(ref && /^https?:$/.test(new URL(ref,location.href).protocol) &&
+         new URL(ref,location.href).origin===location.origin){
+        location.href=ref;
+        return;
+      }
       if(history.length>1){history.back();return;}
       if(ref){location.href=ref;return;}
       location.href='/';
@@ -74,18 +79,22 @@
         if(!AC) return;
         var ctx=window.__aqxCloudAudio||(window.__aqxCloudAudio=new AC());
         if(ctx.state==='suspended') ctx.resume();
-        var duration=.62, length=Math.floor(ctx.sampleRate*duration);
+        var now=ctx.currentTime, duration=.85, length=Math.floor(ctx.sampleRate*duration);
         var buffer=ctx.createBuffer(1,length,ctx.sampleRate), data=buffer.getChannelData(0);
-        for(var i=0;i<length;i++){var fade=1-i/length;data[i]=(Math.random()*2-1)*fade;}
+        for(var i=0;i<length;i++){
+          var t=i/length, envelope=Math.pow(1-t,1.7);
+          data[i]=(Math.random()*2-1)*envelope;
+        }
         var source=ctx.createBufferSource();source.buffer=buffer;
         var filter=ctx.createBiquadFilter();filter.type='lowpass';
-        filter.frequency.setValueAtTime(1500,ctx.currentTime);
-        filter.frequency.exponentialRampToValueAtTime(320,ctx.currentTime+duration);
-        var gain=ctx.createGain();gain.gain.setValueAtTime(.0001,ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(.075,ctx.currentTime+.09);
-        gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+duration);
-        source.connect(filter);filter.connect(gain);gain.connect(ctx.destination);
-        source.start();source.stop(ctx.currentTime+duration);
+        filter.frequency.setValueAtTime(2100,now);
+        filter.frequency.exponentialRampToValueAtTime(420,now+duration);
+        var airy=ctx.createBiquadFilter();airy.type='highpass';airy.frequency.setValueAtTime(520,now);
+        var gain=ctx.createGain();gain.gain.setValueAtTime(.0001,now);
+        gain.gain.exponentialRampToValueAtTime(.055,now+.13);
+        gain.gain.exponentialRampToValueAtTime(.0001,now+duration);
+        source.connect(filter);filter.connect(airy);airy.connect(gain);gain.connect(ctx.destination);
+        source.start(now);source.stop(now+duration);
       }catch(e){}
     });
   }
