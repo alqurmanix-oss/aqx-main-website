@@ -55,20 +55,14 @@
   var back=document.getElementById('back');
   if(back){
     back.textContent='←';
-    back.setAttribute('aria-label','العودة إلى الصفحة السابقة');
-    back.title='ارجع إلى الصفحة التي أتيت منها';
+    back.setAttribute('aria-label','العودة إلى الصفحة التي أتيت منها');
+    back.title='العودة إلى الصفحة السابقة التي جئت منها';
     back.hidden=false;
-    back.style.display='inline-flex';
+    back.style.display='inline-grid';
     back.onclick=function(ev){
       if(ev) ev.preventDefault();
-      var ref=document.referrer;
-      if(ref && ref!==location.href){
-        location.assign(ref);
-      }else if(history.length>1){
-        history.back();
-      }else{
-        location.assign('/');
-      }
+      var source=document.referrer;
+      if(source && source!==location.href) location.assign(source);
     };
   }
 })();
