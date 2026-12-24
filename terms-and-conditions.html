@@ -49,5 +49,5 @@
 <p class="updated">آخر تحديث: 24 ديسمبر 2026</p>
 </main><footer>© AQX</footer></div>
 <script>
-document.getElementById("back").addEventListener("click",()=>{if(history.length>1)history.back();else location.href="https://alqurmanix.com/";});
+document.getElementById("back").addEventListener("click",()=>{if(document.referrer){location.replace(document.referrer);}else{history.back();}});
 </script></body></html>
