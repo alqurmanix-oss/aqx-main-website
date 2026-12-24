@@ -64,6 +64,45 @@ async function pollSummary(questionId: number, actorHash: string) {
 function telegramHtml(value: string) {
   return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
+const base64url = (value: string) => btoa(value).replace(/=/g, "").replace(/\\+/g, "-").replace(/\\//g, "_");
+const fromBase64url = (value: string) => atob(value.replace(/-/g, "+").replace(/_/g, "/") + "=".repeat((4 - value.length % 4) % 4));
+async function reviewSignature(payload: string) {
+  const secret = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const signature = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(payload));
+  return Array.from(new Uint8Array(signature)).map(b => b.toString(16).padStart(2, "0")).join("");
+}
+async function reviewUrl(id: string, decision: "approve" | "reject") {
+  const payload = base64url(JSON.stringify({ id, decision, exp: Date.now() + 7 * 86400000 }));
+  const signature = await reviewSignature(payload);
+  return Deno.env.get("SUPABASE_URL") + "/functions/v1/opinion-lab-engine?review=" + payload + "&sig=" + signature;
+}
+async function handleTelegramReview(req: Request) {
+  const url = new URL(req.url);
+  const payload = url.searchParams.get("review") || "";
+  const signature = url.searchParams.get("sig") || "";
+  const expected = await reviewSignature(payload);
+  if (!payload || !signature || signature.length !== expected.length) return new Response("رابط المراجعة غير صالح.", { status: 400 });
+  let diff = 0;
+  for (let i = 0; i < signature.length; i++) diff |= signature.charCodeAt(i) ^ expected.charCodeAt(i);
+  if (diff !== 0) return new Response("رابط المراجعة غير صالح.", { status: 403 });
+  let data: { id?: string; decision?: string; exp?: number };
+  try { data = JSON.parse(fromBase64url(payload)); } catch { return new Response("بيانات المراجعة غير صالحة.", { status: 400 }); }
+  if (!data.id || !/^[0-9a-f-]{36}$/i.test(data.id) || !["approve", "reject"].includes(data.decision || "") || !data.exp || data.exp < Date.now())
+    return new Response("انتهت صلاحية رابط المراجعة أو أنه غير صالح.", { status: 410 });
+  if (data.decision === "approve") {
+    const now = new Date().toISOString();
+    const { data: row, error } = await db.from("opinion_lab_opinions")
+      .update({ moderation_status: "approved", approved_at: now, moderated_at: now, moderation_note: "Approved via Telegram" })
+      .eq("id", data.id).eq("moderation_status", "pending").select("id").maybeSingle();
+    if (error) return new Response("تعذر اعتماد المشاركة. حاول مرة أخرى.", { status: 500 });
+    return new Response(row ? "تم قبول المشاركة بنجاح. ستظهر تلقائيًا في مختبر الآراء." : "تم التعامل مع هذه المشاركة من قبل أو لم تعد قيد المراجعة.", { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+  }
+  const { data: row, error } = await db.from("opinion_lab_opinions")
+    .delete().eq("id", data.id).eq("moderation_status", "pending").select("id").maybeSingle();
+  if (error) return new Response("تعذر رفض المشاركة. حاول مرة أخرى.", { status: 500 });
+  return new Response(row ? "تم رفض المشاركة وحذفها." : "تم التعامل مع هذه المشاركة من قبل أو لم تعد قيد المراجعة.", { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+}
 async function notifyOpinionReview(opinion: {
   id: string; displayName: string; body: string; question: string; questionId: number;
 }) {
@@ -89,7 +128,13 @@ async function notifyOpinionReview(opinion: {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         chat_id: chatId, text: message, parse_mode: "HTML",
-        disable_web_page_preview: true
+        disable_web_page_preview: true,
+        reply_markup: {
+          inline_keyboard: [[
+            { text: "✅ قبول", url: await reviewUrl(opinion.id, "approve") },
+            { text: "❌ رفض", url: await reviewUrl(opinion.id, "reject") }
+          ]]
+        }
       })
     });
     const result = await response.json().catch(() => ({}));
@@ -128,6 +173,10 @@ async function loadOpinions(questionId: number, actorHash: string) {
 }
 
 Deno.serve(async (req: Request) => {
+  if (req.method === "GET" && new URL(req.url).searchParams.has("review")) {
+    const response = await handleTelegramReview(req);
+    return new Response(response.body, { status: response.status, headers: { "Content-Type": "text/plain; charset=utf-8" } });
+  }
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
   try {
