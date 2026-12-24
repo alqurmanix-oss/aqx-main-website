@@ -41,7 +41,7 @@ async function rateLimit(actorHash: string, action: string, max: number, hours: 
 async function dailyQuestion() {
   const today = cairoDate();
   const base = dayNumber("2026-12-24");
-  const index = ((dayNumber(today) - base) % 100 + 100) % 100;
+  const index = ((dayNumber(today) - base) % data.length + data.length) % data.length;
   const { data, error } = await db.from("opinion_lab_questions")
     .select("id,question,context").eq("is_active", true).order("id");
   if (error || !data?.length) return { error: "questions_unavailable" };
