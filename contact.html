@@ -32,7 +32,7 @@ footer{text-align:center;padding:22px 12px 34px;color:var(--muted);font-size:.85
 </head>
 <body>
 <div class="wrap">
-<header><a class="brand" href="https://alqurmanix.com/"><span class="mark">AQX</span><span>القرماني إكس</span></a><a class="back" href="https://alqurmanix.com/">العودة إلى الموقع ←</a></header>
+<header><a class="brand" href="https://alqurmanix.com/"><span class="mark">AQX</span><span>القرماني إكس</span></a><button class="back" type="button" id="smartBack" aria-label="العودة إلى الصفحة السابقة" title="العودة إلى الصفحة السابقة">↶</button></header>
 <section class="hero"><span class="eyebrow">✦ نحن هنا للاستماع إليك</span><h1>خلّينا <span style="background:linear-gradient(100deg,#704bd7,#39aeca);-webkit-background-clip:text;background-clip:text;color:transparent">نتواصل</span></h1><p>سواء كان لديك استفسار، أو تحتاج إلى مساعدة، أو تحمل فكرة لشراكة جديدة؛ يسعد فريق القرماني إكس AQX أن يسمع منك.</p></section>
 <main class="layout">
 <section class="panel"><h2>قنوات التواصل</h2><p class="sub">اختر الطريقة الأنسب لك، وسنكون سعداء بالتواصل معك.</p>
@@ -58,6 +58,8 @@ footer{text-align:center;padding:22px 12px 34px;color:var(--muted);font-size:.85
 </div>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
+// Smart return: go back to the actual referring page; use AQX home only when no history is available.
+document.getElementById('smartBack').addEventListener('click',()=>{if(document.referrer && history.length>1){history.back();}else{location.href='https://alqurmanix.com/';}});
 const method=document.getElementById('replyMethod');
 const replyTo=document.getElementById('replyTo');
 const replyLabel=document.getElementById('replyToLabel');
