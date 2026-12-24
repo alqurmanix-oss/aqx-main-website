@@ -53,6 +53,19 @@ header{height:82px;display:flex;align-items:center;justify-content:space-between
 <div class="field"><label for="url">رابط الصفحة (اختياري)</label><input class="control" id="url" name="url" type="url" maxlength="2048" placeholder="https://"></div>
 <button class="send" id="sendBtn" type="submit">إرسال البلاغ</button>
 <div class="notice" id="notice" role="status" aria-live="polite"></div>
+<div class="report-ad" style="width:100%;min-height:250px;margin:22px auto 4px;display:flex;justify-content:center;align-items:center;overflow:hidden;direction:ltr">
+<script>
+  atOptions = {
+    'key' : '6e875cc37b483ebcf03c1a3b504e2982',
+    'format' : 'iframe',
+    'height' : 250,
+    'width' : 300,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/6e875cc37b483ebcf03c1a3b504e2982"></script>
+</div>
+
 </form>
 </section>
 <aside class="sidecard"><div class="side-icon">⚑</div><h2>بلاغك محل اهتمامنا</h2><ul class="tips"><li>اختر التصنيف الأقرب للمشكلة.</li><li>اكتب وصفًا واضحًا ومحددًا.</li><li>أرفق رابط الصفحة إن أمكن.</li></ul></aside>
@@ -128,6 +141,15 @@ header{height:82px;display:flex;align-items:center;justify-content:space-between
       }
       notice.textContent = "تم استلام بلاغك بنجاح. رقم البلاغ: " + result.report_id + (result.telegram_sent ? " — وتم إرسال إشعار المراجعة." : " — تم حفظه وسيظل متاحًا للمراجعة.");
       notice.className = "notice success";
+      const successAd = document.createElement("div");
+      successAd.style.cssText = "width:100%;min-height:250px;margin:18px auto 2px;display:flex;justify-content:center;align-items:center;overflow:hidden;direction:ltr";
+      const successAdConfig = document.createElement("script");
+      successAdConfig.textContent = "atOptions = { 'key' : '6e875cc37b483ebcf03c1a3b504e2982', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };";
+      const successAdLoader = document.createElement("script");
+      successAdLoader.setAttribute("data-cfasync", "false");
+      successAdLoader.src = "https://bauval.org/22/6e875cc37b483ebcf03c1a3b504e2982";
+      successAd.append(successAdConfig, successAdLoader);
+      notice.appendChild(successAd);
       form.reset();
     } catch (error) {
       notice.textContent = error instanceof Error ? error.message : "حدث خطأ غير متوقع.";
