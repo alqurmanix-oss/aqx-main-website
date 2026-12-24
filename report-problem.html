@@ -76,15 +76,11 @@ header{height:82px;display:flex;align-items:center;justify-content:space-between
 (() => {
   const back = document.getElementById("smartBack");
   back.addEventListener("click", () => {
-    if (history.length > 1) { history.back(); return; }
-    const previous = document.referrer;
-    if (previous) {
-      try {
-        const ref = new URL(previous);
-        if (ref.protocol === "https:" || ref.protocol === "http:") { location.href = ref.href; return; }
-      } catch {}
+    if (document.referrer) {
+      location.replace(document.referrer);
+    } else {
+      history.back();
     }
-    location.href = "https://aqx-alqurmani.blogspot.com/2026/12/ask-world-secrets-today-aqx.html?m=1";
   });
 
   const form = document.getElementById("reportForm");
