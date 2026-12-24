@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f5ff">
+<title>مختبر الآراء | AQX</title>
+<meta name="description" content="سؤال جديد كل يوم، ومساحة حقيقية لوجهات النظر والنقاش الراقي في مختبر الآراء من AQX.">
+<style>
+:root{--ink:#292044;--muted:#77718b;--purple:#7353d6;--purple2:#9b82f0;--gold:#c49a4a;--rose:#e88aa6;--mint:#55b99a;--paper:#fbfaff;--line:#e9e3f5;--white:#fff;--shadow:0 18px 55px #45316d12}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#eee8ff 0,transparent 34%),radial-gradient(ellipse at 0% 45%,#fff0f4 0,transparent 27%),var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(1120px,calc(100% - 28px));margin:auto}
+.top{display:flex;align-items:center;justify-content:space-between;padding:19px 0}.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.04em}.brandmark{width:42px;height:42px;border-radius:15px;background:linear-gradient(145deg,#8e74e8,#5e42bd);display:grid;place-items:center;color:#fff;box-shadow:0 8px 20px #7353d633;font-size:21px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.16em;font-weight:700}.back{border:1px solid var(--line);background:#ffffffbd;padding:10px 16px;border-radius:30px;color:var(--purple);font-weight:750}
+.hero{position:relative;overflow:hidden;border:1px solid #e7def8;border-radius:32px;padding:clamp(25px,5vw,54px);background:linear-gradient(115deg,#fff 0%,#f5f0ff 58%,#fff4f6 100%);box-shadow:var(--shadow)}.hero:before{content:"";position:absolute;width:260px;height:260px;border:1px solid #b9a5ef66;border-radius:50%;left:-80px;top:-110px;box-shadow:0 0 0 24px #b9a5ef0c,0 0 0 48px #b9a5ef09;pointer-events:none}
+.kicker{display:inline-flex;align-items:center;gap:8px;border:1px solid #e7ddfa;background:#fff9;padding:7px 13px;border-radius:30px;color:#7557c9;font-size:12px;font-weight:800}.spark{width:7px;height:7px;background:var(--gold);border-radius:50%;box-shadow:0 0 0 5px #c49a4a20}
+h1{font-size:clamp(34px,6vw,60px);line-height:1.14;margin:19px 0 12px;letter-spacing:-.04em}.hero p{max-width:670px;color:#706982;line-height:2;font-size:clamp(15px,2vw,18px);margin:0}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:23px}
+.btn{border:0;border-radius:14px;padding:12px 18px;font-weight:850;transition:.2s}.btn:hover{transform:translateY(-2px)}.primary{color:white;background:linear-gradient(120deg,#795bd8,#9b7ae9);box-shadow:0 9px 22px #795bd833}.soft{background:#fff;color:#7353d6;border:1px solid #e7def8}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 27px}.stat{background:#ffffffc9;border:1px solid var(--line);border-radius:18px;padding:15px 19px;box-shadow:0 8px 28px #45316d08}.stat b{display:block;font-size:23px;color:var(--purple)}.stat span{font-size:12px;color:var(--muted)}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:30px 0 14px}.section-head h2{margin:0;font-size:23px}.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}.tag{font-size:11px;font-weight:800;padding:7px 11px;border-radius:30px;background:#f2edff;color:#7557c9}
+.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,.8fr);gap:17px;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:21px}
+.feature{position:relative;overflow:hidden;background:linear-gradient(145deg,#fff,#faf7ff);border:1px solid #e8e0f7;border-radius:25px;padding:clamp(18px,3vw,27px)}.feature-top{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.daily{font-size:11px;color:#329b7e;font-weight:850;display:flex;align-items:center;gap:7px}.daily i{width:7px;height:7px;border-radius:50%;background:#55b99a}
+.feature h3{font-size:clamp(21px,3.2vw,29px);line-height:1.65;margin:17px 0 7px}.sub{color:var(--muted);font-size:13px;line-height:1.9}.feature-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}.small-btn{border:1px solid var(--line);background:#fff;color:#7353d6;border-radius:12px;padding:9px 13px;font-size:12px;font-weight:800}
+.form-title{font-weight:900;margin:23px 0 13px;font-size:16px}.field-label{font-size:12px;font-weight:850;display:block;margin:0 0 8px}.name-input{width:100%;height:44px;border:1px solid var(--line);border-radius:13px;padding:0 13px;background:#fdfcff;color:var(--ink);outline:none}.name-input:focus,textarea:focus{border-color:#a58fe9!important;box-shadow:0 0 0 3px #7353d615}
+.avatar-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:9px 0 16px}.avatar-pick{width:39px;height:39px;border:1px solid var(--line);border-radius:50%;background:#faf8ff;font-size:19px;display:grid;place-items:center}.avatar-pick.selected{border:2px solid var(--purple);background:#f0eaff;box-shadow:0 0 0 3px #7353d615}.upload{width:39px;height:39px;border:1px dashed #9b82e5;border-radius:50%;display:grid;place-items:center;color:#7658cf;font-size:23px;background:#fff;cursor:pointer}.upload input{display:none}.preview{width:39px;height:39px;object-fit:cover;border-radius:50%;border:2px solid #b5a2ef}
+textarea{width:100%;min-height:115px;resize:vertical;border:1px solid var(--line);border-radius:15px;padding:13px;background:#fdfcff;outline:none;color:var(--ink);line-height:1.9}.compose-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px}.compose-foot small{color:var(--muted);font-size:11px}
+.feed{display:grid;gap:12px}.opinion{background:#fff;border:1px solid var(--line);border-radius:19px;padding:17px;box-shadow:0 8px 25px #45316d08}.opinion-head{display:flex;align-items:center;gap:10px}.avatar{width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#f2eaff,#fff0f4);color:#7658cf;font-weight:900;font-size:19px;overflow:hidden}.avatar img{width:100%;height:100%;object-fit:cover}.opinion-head b{font-size:13px}.opinion-head small{display:block;color:#9891a6;font-size:10px;margin-top:3px}.kind{margin-inline-start:auto;font-size:10px;color:#7b65bd;background:#f6f2ff;padding:6px 9px;border-radius:20px}.opinion-label{font-size:11px;font-weight:900;color:#7658cf;margin:14px 0 5px}.opinion-body{font-size:14px;line-height:1.95;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.opinion-actions{display:flex;gap:8px;align-items:center;border-top:1px solid #f1edf7;margin-top:14px;padding-top:11px;flex-wrap:wrap}.react{border:1px solid var(--line);background:#fff;border-radius:11px;padding:8px 11px;font-size:11px;font-weight:800;color:#6d6680}.react.active{border-color:#9b82e5;background:#f3efff;color:#6548c2}.react.dislike.active{border-color:#e8a1b4;background:#fff1f5;color:#b64e70}.share-card{margin-inline-start:auto}
+.empty{text-align:center;color:var(--muted);padding:24px 10px;font-size:13px;background:#fff;border:1px dashed #e5def2;border-radius:18px}.principle{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid #f0edf5}.principle:last-child{border:0}.picon{width:37px;height:37px;flex:none;border-radius:13px;background:#f4efff;display:grid;place-items:center;color:#7658cf;font-size:17px}.principle b{display:block;font-size:13px;margin-bottom:4px}.principle small{color:var(--muted);line-height:1.7;display:block}.aside-title{font-weight:900;margin:0 0 14px}.hint{font-size:11px;line-height:1.8;color:#918aa2;margin-top:12px}.footer{text-align:center;color:#9992a8;font-size:11px;padding:27px 0 38px}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#2f2548;color:#fff;padding:11px 17px;border-radius:30px;font-size:12px;opacity:0;transition:.25s;pointer-events:none;z-index:9;max-width:calc(100% - 30px);text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}.loading{opacity:.55;pointer-events:none}
+@media(max-width:790px){.layout{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}}@media(max-width:450px){.wrap{width:calc(100% - 20px)}.top{padding:13px 0}.hero{border-radius:25px}.stats{gap:7px}.stat{padding:12px}.stat b{font-size:19px}.stat span{font-size:10px}.panel{padding:16px}.feature{padding:17px}.share-card{margin-inline-start:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <a class="brand" href="https://alqurmanix.com/"><span class="brandmark">⚖</span><span>AQX <small>IDEAS • PERSPECTIVES • DIALOGUE</small></span></a>
+ <a class="back" href="https://alqurmanix.com/">العودة إلى AQX ↗</a>
+</header>
+<section class="hero">
+ <span class="kicker"><i class="spark"></i> مساحة حرة… بعقل منفتح</span>
+ <h1>مختبر الآراء<br><span style="color:var(--purple)">الفكرة تُناقَش، والحُجّة تُختَبَر.</span></h1>
+ <p>كل يوم سؤال جديد يفتح زاوية مختلفة. شارك وجهة نظرك باسم مستعار وصورة رمزية، وتعرّف إلى أفكار الآخرين… فالاختلاف بداية الفهم.</p>
+ <div class="hero-actions"><a class="btn primary" href="#question">شارك في سؤال اليوم ←</a><a class="btn soft" href="#principles">ميثاق المختبر</a></div>
+</section>
+<div class="stats">
+ <div class="stat"><b id="statQuestions">100</b><span>سؤال في بنك المختبر</span></div>
+ <div class="stat"><b id="statOpinions">—</b><span>وجهة نظر منشورة</span></div>
+ <div class="stat"><b id="statReactions">—</b><span>تفاعل من المجتمع</span></div>
+</div>
+<div class="section-head"><div><h2>سؤال اليوم</h2><p>يتجدد تلقائيًا كل يوم وفق توقيت القاهرة.</p></div><span class="tag" id="todayDate">سؤال يومي</span></div>
+<div class="layout" id="question">
+ <main>
+  <article class="feature">
+   <div class="feature-top"><span class="tag">سؤال مفتوح للنقاش</span><span class="daily"><i></i> موضوع اليوم</span></div>
+   <h3 id="dailyQuestion">جارٍ تحميل سؤال اليوم…</h3>
+   <div class="sub" id="dailyContext">نجهّز لك مساحة للنقاش.</div>
+   <div class="feature-actions"><button class="small-btn" id="shareQuestion">↗ مشاركة السؤال</button><button class="small-btn" id="copyQuestion">نسخ السؤال</button></div>
+   <div class="form-title">أضف وجهة نظرك</div>
+   <label class="field-label" for="displayName">اسم مستعار يظهر مع مشاركتك</label>
+   <input class="name-input" id="displayName" maxlength="32" placeholder="اكتب اسمك المستعار">
+   <div class="field-label" style="margin-top:15px">اختر صورتك الرمزية</div>
+   <div class="avatar-row" id="avatarPicker">
+    <button class="avatar-pick selected" data-avatar="spark" aria-label="رمز الوميض">✨</button><button class="avatar-pick" data-avatar="moon" aria-label="رمز القمر">🌙</button><button class="avatar-pick" data-avatar="sun" aria-label="رمز الشمس">☀️</button><button class="avatar-pick" data-avatar="leaf" aria-label="رمز الورقة">🍃</button><button class="avatar-pick" data-avatar="book" aria-label="رمز الكتاب">📚</button><button class="avatar-pick" data-avatar="star" aria-label="رمز النجمة">⭐</button><button class="avatar-pick" data-avatar="wave" aria-label="رمز الموجة">🌊</button><button class="avatar-pick" data-avatar="flower" aria-label="رمز الزهرة">🌸</button><button class="avatar-pick" data-avatar="fox" aria-label="رمز الثعلب">🦊</button><button class="avatar-pick" data-avatar="owl" aria-label="رمز البومة">🦉</button><button class="avatar-pick" data-avatar="cat" aria-label="رمز القطة">🐈</button><button class="avatar-pick" data-avatar="planet" aria-label="رمز الكوكب">🪐</button>
+    <label class="upload" title="رفع صورة شخصية">+<input id="avatarFile" type="file" accept="image/*"></label><img id="avatarPreview" class="preview" alt="معاينة الصورة" hidden>
+   </div>
+   <label class="field-label" for="opinionText">وجهة النظر</label>
+   <textarea id="opinionText" maxlength="700" placeholder="اكتب رأيك بوضوح واحترام… ما حجتك؟ وما التجربة أو الفكرة التي جعلتك ترى الموضوع بهذه الطريقة؟"></textarea>
+   <div class="compose-foot"><small><span id="charCount">0</span>/700 حرف</small><button class="btn primary" id="publishOpinion">نشر وجهة النظر</button></div>
+   <div class="hint">سيظهر الاسم المستعار والصورة والنص ضمن بطاقات النقاش العامة. لا تكتب معلومات شخصية أو بيانات خاصة.</div>
+  </article>
+  <div class="section-head"><div><h2>وجهات النظر</h2><p>كل مشاركة بطاقة مستقلة، ويمكنك التفاعل معها أو مشاركتها.</p></div><span class="tag" id="feedCount">0 مشاركة</span></div>
+  <div class="feed" id="feed"><div class="empty">جارٍ تحميل المشاركات…</div></div>
+ </main>
+ <aside>
+  <section class="panel" id="principles">
+   <h3 class="aside-title">ميثاق مختبر الآراء</h3>
+   <div class="principle"><span class="picon">◎</span><div><b>ناقش الفكرة لا صاحبها</b><small>اختلافك مع الرأي لا ينتقص من صاحبه.</small></div></div>
+   <div class="principle"><span class="picon">◇</span><div><b>الحجة قبل التصفيق</b><small>قيمة المشاركة في منطقها ووضوح أسبابها.</small></div></div>
+   <div class="principle"><span class="picon">↗</span><div><b>اترك مساحة للتغيير</b><small>من حقك مراجعة رأيك عندما تظهر زاوية جديدة.</small></div></div>
+   <div class="principle"><span class="picon">✦</span><div><b>الاختلاف ثراء</b><small>لا نحتاج إلى إجماع كي نتعلم من الحوار.</small></div></div>
+  </section>
+  <section class="panel" style="margin-top:15px;background:linear-gradient(145deg,#fff,#f8f3ff)">
+   <span class="tag">كيف يعمل؟</span><h3 style="line-height:1.6;margin:13px 0 7px">سؤال يتجدد… وحوار يبقى.</h3>
+   <p class="sub" style="margin:0">اختر اسمًا مستعارًا وصورة، اكتب وجهة نظرك، ثم تفاعل مع البطاقات. تُحفظ المشاركات والتفاعلات في قاعدة بيانات مستقلة خاصة بالمختبر.</p>
+  </section>
+ </aside>
+</div>
+<footer class="footer">AQX · مختبر الآراء — مساحة مستقلة للحوار وتبادل وجهات النظر</footer>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+(()=> {
+"use strict";
+const API="https://uwsqbpwukkbcmtedamwc.supabase.co/functions/v1/opinion-lab-engine";
+const KEY="sb_publishable_PYvbVR-wbqEVXorD0dc-EA_NQyaeN1_";
+const AVATARS={spark:"✨",moon:"🌙",sun:"☀️",leaf:"🍃",book:"📚",star:"⭐",wave:"🌊",flower:"🌸",fox:"🦊",owl:"🦉",cat:"🐈",planet:"🪐"};
+const $=id=>document.getElementById(id);
+let actor=localStorage.getItem("aqx_opinion_actor");
+if(!actor){actor=crypto.randomUUID();localStorage.setItem("aqx_opinion_actor",actor)}
+let question=null,selectedAvatar=localStorage.getItem("aqx_opinion_avatar")||"spark",uploadedAvatar=localStorage.getItem("aqx_opinion_avatar_data")||"",opinions=[];
+$("displayName").value=localStorage.getItem("aqx_opinion_name")||"";
+function toast(message){const el=$("toast");el.textContent=message;el.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove("show"),2600)}
+async function api(action,payload={}){const response=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY,"Authorization":"Bearer "+KEY,"x-aqx-actor":actor},body:JSON.stringify({action,...payload})});const data=await response.json().catch(()=>({}));if(!response.ok||!data.ok)throw new Error(data.error||"تعذر إتمام العملية");return data}
+function dateLabel(date){try{return new Intl.DateTimeFormat("ar-EG",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"Africa/Cairo"}).format(new Date(date+"T12:00:00+02:00"))}catch{return date}}
+function renderAvatar(node,key,data){node.replaceChildren();if(data){const img=document.createElement("img");img.src=data;img.alt="";node.append(img)}else node.textContent=AVATARS[key]||"✨"}
+function updateStats(){ $("statOpinions").textContent=opinions.length.toLocaleString("ar-EG");$("statReactions").textContent=opinions.reduce((s,o)=>s+Number(o.likes_count||0)+Number(o.dislikes_count||0),0).toLocaleString("ar-EG");$("feedCount").textContent=opinions.length.toLocaleString("ar-EG")+" مشاركة"}
+function renderFeed(){const feed=$("feed");feed.replaceChildren();if(!opinions.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="كن أول من يضيف وجهة نظر إلى سؤال اليوم.";feed.append(empty);updateStats();return}
+opinions.forEach(op=>{const card=document.createElement("article");card.className="opinion";const head=document.createElement("div");head.className="opinion-head";const avatar=document.createElement("span");avatar.className="avatar";renderAvatar(avatar,op.avatar_key,op.avatar_data);const meta=document.createElement("div");const name=document.createElement("b");name.textContent=op.display_name;const time=document.createElement("small");time.textContent=new Intl.DateTimeFormat("ar-EG",{dateStyle:"medium",timeStyle:"short"}).format(new Date(op.created_at));meta.append(name,time);const kind=document.createElement("span");kind.className="kind";kind.textContent="وجهة نظر";head.append(avatar,meta,kind);const label=document.createElement("div");label.className="opinion-label";label.textContent="وجهة النظر";const body=document.createElement("p");body.className="opinion-body";body.textContent=op.body;const actions=document.createElement("div");actions.className="opinion-actions";
+const like=document.createElement("button");like.className="react"+(op.my_reaction===1?" active":"");like.textContent="👍 أعجبني · "+Number(op.likes_count||0).toLocaleString("ar-EG");
+const dislike=document.createElement("button");dislike.className="react dislike"+(op.my_reaction===-1?" active":"");dislike.textContent="👎 لم يعجبني · "+Number(op.dislikes_count||0).toLocaleString("ar-EG");
+const share=document.createElement("button");share.className="react share-card";share.textContent="↗ مشاركة";
+like.addEventListener("click",()=>react(op,1));dislike.addEventListener("click",()=>react(op,-1));share.addEventListener("click",()=>shareOpinion(op));actions.append(like,dislike,share);card.append(head,label,body,actions);feed.append(card)});
+updateStats()}
+async function react(op,value){try{const result=await api("react",{opinion_id:op.id,reaction:value});op.likes_count=result.likes_count;op.dislikes_count=result.dislikes_count;op.my_reaction=result.my_reaction;renderFeed()}catch(e){toast(e.message==="rate_limited"?"وصلت إلى حد التفاعل المؤقت. حاول لاحقًا.":"تعذر تسجيل التفاعل. حاول مرة أخرى.")}}
+async function shareContent(title,text){const url=location.href.split("#")[0];if(navigator.share){try{await navigator.share({title,text,url});return}catch(e){if(e&&e.name==="AbortError")return}}try{await navigator.clipboard.writeText(title+"\n"+text+"\n"+url);toast("تم نسخ محتوى المشاركة والرابط")}catch{toast("المشاركة غير مدعومة هنا؛ انسخ رابط الصفحة من المتصفح")}}
+function shareOpinion(op){shareContent("مختبر الآراء | AQX",question.question+"\n\nوجهة نظر "+op.display_name+":\n"+op.body)}
+$("shareQuestion").addEventListener("click",()=>question&&shareContent("سؤال اليوم | مختبر الآراء",question.question+"\n"+(question.context||"")));
+$("copyQuestion").addEventListener("click",async()=>{if(!question)return;try{await navigator.clipboard.writeText(question.question);toast("تم نسخ سؤال اليوم")}catch{toast("تعذر النسخ من هذا المتصفح")}});
+$("avatarPicker").addEventListener("click",e=>{const b=e.target.closest("[data-avatar]");if(!b)return;selectedAvatar=b.dataset.avatar;uploadedAvatar="";$("avatarPreview").hidden=true;document.querySelectorAll(".avatar-pick").forEach(x=>x.classList.toggle("selected",x===b));localStorage.setItem("aqx_opinion_avatar",selectedAvatar);localStorage.removeItem("aqx_opinion_avatar_data")});
+function compressImage(file){return new Promise((resolve,reject)=>{if(!file.type.startsWith("image/"))return reject(new Error("اختر ملف صورة صالحًا"));const reader=new FileReader();reader.onerror=()=>reject(new Error("تعذرت قراءة الصورة"));reader.onload=()=>{const img=new Image();img.onerror=()=>reject(new Error("تعذر فتح الصورة"));img.onload=()=>{const canvas=document.createElement("canvas"),scale=Math.min(1,320/Math.max(img.width,img.height));canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);let quality=.76,data=canvas.toDataURL("image/jpeg",quality);while(data.length>115000&&quality>.35){quality-=.1;data=canvas.toDataURL("image/jpeg",quality)}if(data.length>120000)return reject(new Error("الصورة كبيرة؛ اختر صورة أصغر"));resolve(data)}};reader.readAsDataURL(file)})}
+$("avatarFile").addEventListener("change",async e=>{const file=e.target.files&&e.target.files[0];if(!file)return;try{uploadedAvatar=await compressImage(file);selectedAvatar="spark";$("avatarPreview").src=uploadedAvatar;$("avatarPreview").hidden=false;document.querySelectorAll(".avatar-pick").forEach(x=>x.classList.remove("selected"));localStorage.setItem("aqx_opinion_avatar_data",uploadedAvatar);localStorage.setItem("aqx_opinion_avatar","spark");toast("تم تجهيز صورتك الرمزية")}catch(err){toast(err.message)}});
+$("opinionText").addEventListener("input",()=>$("charCount").textContent=$("opinionText").value.length);
+$("displayName").addEventListener("change",()=>localStorage.setItem("aqx_opinion_name",$("displayName").value.trim()));
+$("publishOpinion").addEventListener("click",async()=>{const name=$("displayName").value.trim(),body=$("opinionText").value.trim();if(name.length<2){$("displayName").focus();toast("اكتب اسمًا مستعارًا من حرفين على الأقل");return}if(body.length<8){$("opinionText").focus();toast("اكتب وجهة نظرك في 8 أحرف على الأقل");return}const btn=$("publishOpinion");btn.disabled=true;btn.textContent="جارٍ النشر…";try{const data=await api("submit",{display_name:name,body,avatar_key:selectedAvatar,avatar_data:uploadedAvatar||""});opinions.unshift(data.opinion);$("opinionText").value="";$("charCount").textContent="0";localStorage.setItem("aqx_opinion_name",name);renderFeed();toast("تم نشر وجهة نظرك بنجاح")}catch(e){toast(e.message==="rate_limited"?"يمكنك نشر عدد محدود من المشاركات كل ساعة.":"تعذر حفظ المشاركة. حاول مرة أخرى.")}finally{btn.disabled=false;btn.textContent="نشر وجهة النظر"}});
+async function init(){try{const data=await api("load");question=data.question;$("dailyQuestion").textContent=question.question;$("dailyContext").textContent=question.context;$("todayDate").textContent=dateLabel(data.date);opinions=data.opinions||[];renderFeed()}catch(e){$("dailyQuestion").textContent="تعذر تحميل سؤال اليوم";$("dailyContext").textContent="تحقق من الاتصال ثم أعد تحميل الصفحة."; $("feed").innerHTML='<div class="empty">تعذر تحميل المشاركات الآن.</div>';toast("تعذر الاتصال بمختبر الآراء")}}
+if(uploadedAvatar){$("avatarPreview").src=uploadedAvatar;$("avatarPreview").hidden=false;document.querySelectorAll(".avatar-pick").forEach(x=>x.classList.remove("selected"))}else{document.querySelectorAll(".avatar-pick").forEach(x=>x.classList.toggle("selected",x.dataset.avatar===selectedAvatar))}
+init();
+})();
+</script>
+</body></html>
