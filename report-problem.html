@@ -45,17 +45,17 @@ header{height:82px;display:flex;align-items:center;justify-content:space-between
 <option>اقتراح تطوير وتحسين</option>
 <option>أخرى</option>
 </select></div>
-<div class="fieldrow">
 <div class="field"><label for="place">الصفحة أو الخدمة المتأثرة</label><input class="control" id="place" name="place" maxlength="200" placeholder="مثال: مختبر الآراء"></div>
-<div class="field"><label for="email">بريد للتواصل (اختياري)</label><input class="control" id="email" name="email" type="email" maxlength="200" placeholder="name@example.com"></div>
-</div>
-<div class="field"><label for="details">اشرح المشكلة</label><textarea class="control" id="details" name="details" minlength="12" maxlength="5000" required placeholder="ما الذي حدث؟ وما الخطوات التي أدت إلى ظهور المشكلة؟"></textarea><div class="hint">لا تكتب كلمات مرور أو بيانات سرية. سيتم تحديد الدولة تلقائيًا من بيانات اتصال الطلب قدر الإمكان.</div></div>
+<div class="field"><label for="contactMethod">طريقة التواصل للرد</label><select class="control" id="contactMethod" name="contactMethod" required><option value="whatsapp">واتساب</option><option value="email">البريد الإلكتروني</option></select></div>
+<div class="field" id="whatsappField"><label for="whatsapp">رقم واتساب</label><input class="control" id="whatsapp" name="whatsapp" type="tel" inputmode="tel" maxlength="40" placeholder="+20 1XXXXXXXXX" required></div>
+<div class="field" id="emailField" hidden><label for="email">البريد الإلكتروني</label><input class="control" id="email" name="email" type="email" maxlength="200" placeholder="name@example.com"></div>
+<div class="field"><label for="details">اشرح المشكلة</label><textarea class="control" id="details" name="details" minlength="12" maxlength="5000" required placeholder="ما الذي حدث؟ وما الخطوات التي أدت إلى ظهور المشكلة؟"></textarea></div>
 <div class="field"><label for="url">رابط الصفحة (اختياري)</label><input class="control" id="url" name="url" type="url" maxlength="2048" placeholder="https://"></div>
 <button class="send" id="sendBtn" type="submit">إرسال البلاغ</button>
 <div class="notice" id="notice" role="status" aria-live="polite"></div>
 </form>
 </section>
-<aside class="sidecard"><div class="side-icon">⚑</div><h2>بلاغك محل اهتمامنا</h2><p>يُحفظ البلاغ في نظام مستقل داخل مشروع اسأل العالم، ويصل إشعار بتفاصيله إلى فريق المراجعة.</p><ul class="tips"><li>اختر التصنيف الأقرب للمشكلة.</li><li>اكتب وصفًا واضحًا ومحددًا.</li><li>أرفق رابط الصفحة إن أمكن.</li><li>تُستخدم الدولة لتسهيل فهم البلاغات الواردة.</li></ul></aside>
+<aside class="sidecard"><div class="side-icon">⚑</div><h2>بلاغك محل اهتمامنا</h2><ul class="tips"><li>اختر التصنيف الأقرب للمشكلة.</li><li>اكتب وصفًا واضحًا ومحددًا.</li><li>أرفق رابط الصفحة إن أمكن.</li></ul></aside>
 </main>
 <footer>© AQX — اسأل العالم</footer>
 </div>
@@ -77,6 +77,20 @@ header{height:82px;display:flex;align-items:center;justify-content:space-between
   const form = document.getElementById("reportForm");
   const button = document.getElementById("sendBtn");
   const notice = document.getElementById("notice");
+  const contactMethod = document.getElementById("contactMethod");
+  const whatsappField = document.getElementById("whatsappField");
+  const emailField = document.getElementById("emailField");
+  const whatsappInput = document.getElementById("whatsapp");
+  const emailInput = document.getElementById("email");
+  function syncContactFields() {
+    const useWhatsApp = contactMethod.value === "whatsapp";
+    whatsappField.hidden = !useWhatsApp;
+    emailField.hidden = useWhatsApp;
+    whatsappInput.required = useWhatsApp;
+    emailInput.required = !useWhatsApp;
+  }
+  contactMethod.addEventListener("change", syncContactFields);
+  syncContactFields();
   const endpoint = "https://uwsqbpwukkbcmtedamwc.supabase.co/functions/v1/ask-world-problem-report";
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -88,7 +102,9 @@ header{height:82px;display:flex;align-items:center;justify-content:space-between
     const payload = {
       report_type: form.kind.value,
       affected_page: form.place.value.trim(),
-      contact_email: form.email.value.trim(),
+      contact_method: contactMethod.value,
+      contact_whatsapp: contactMethod.value === "whatsapp" ? whatsappInput.value.trim() : "",
+      contact_email: contactMethod.value === "email" ? emailInput.value.trim() : "",
       details: form.details.value.trim(),
       page_url: form.url.value.trim() || location.href,
       referrer: document.referrer || ""
@@ -105,6 +121,7 @@ header{height:82px;display:flex;align-items:center;justify-content:space-between
           rate_limited: "وصلت بلاغات متعددة من هذا الاتصال مؤخرًا. حاول مرة أخرى بعد قليل.",
           report_service_not_configured: "خدمة البلاغات غير مكتملة الإعداد حاليًا.",
           invalid_email: "راجع البريد الإلكتروني المدخل.",
+          invalid_whatsapp: "راجع رقم واتساب المدخل.",
           details_too_short: "اكتب تفاصيل أكثر عن المشكلة."
         };
         throw new Error(messages[result.error] || "تعذر إرسال البلاغ الآن. حاول مرة أخرى.");
