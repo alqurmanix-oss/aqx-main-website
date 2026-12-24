@@ -49,8 +49,8 @@ async function dailyQuestion() {
 }
 async function loadOpinions(questionId: number, actorHash: string) {
   const { data, error } = await db.from("opinion_lab_opinions")
-    .select("id,question_id,display_name,avatar_key,avatar_data,body,likes_count,dislikes_count,created_at")
-    .eq("question_id", questionId).order("created_at", { ascending: false }).limit(100);
+    .select("id,question_id,display_name,avatar_key,avatar_data,body,likes_count,dislikes_count,created_at,source,approved_at")
+    .eq("question_id", questionId).eq("moderation_status", "approved").order("created_at", { ascending: false }).limit(100);
   if (error) return { error: "opinions_unavailable" };
   const ids = (data || []).map(row => row.id);
   let own = new Map<string, number>();
@@ -94,10 +94,10 @@ Deno.serve(async (req: Request) => {
       if ("error" in daily) return json(daily, 503);
       const { data, error } = await db.from("opinion_lab_opinions").insert({
         question_id: daily.question.id, display_name, avatar_key: avatarKey,
-        avatar_data: avatarData || null, body
-      }).select("id,question_id,display_name,avatar_key,avatar_data,body,likes_count,dislikes_count,created_at").single();
+        avatar_data: avatarData || null, body, moderation_status: "pending", source: "member"
+      }).select("id,created_at").single();
       if (error) return json({ error: "save_failed" }, 400);
-      return json({ ok: true, opinion: { ...data, my_reaction: 0 } });
+      return json({ ok: true, pending: true, submitted_id: data.id });
     }
 
     if (action === "react") {
@@ -106,7 +106,7 @@ Deno.serve(async (req: Request) => {
       if (!/^[0-9a-f-]{36}$/i.test(opinionId) || ![-1, 0, 1].includes(reaction))
         return json({ error: "invalid_reaction" }, 400);
       if (!await rateLimit(actorHash, "react", 90, 1)) return json({ error: "rate_limited" }, 429);
-      const { data: opinion } = await db.from("opinion_lab_opinions").select("id").eq("id", opinionId).maybeSingle();
+      const { data: opinion } = await db.from("opinion_lab_opinions").select("id").eq("id", opinionId).eq("moderation_status", "approved").maybeSingle();
       if (!opinion) return json({ error: "opinion_not_found" }, 404);
       const { data: existing } = await db.from("opinion_lab_reactions")
         .select("reaction").eq("opinion_id", opinionId).eq("actor_hash", actorHash).maybeSingle();
