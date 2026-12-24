@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f5ff">
+<title>مختبر الآراء | AQX</title>
+<meta name="description" content="مساحة تفاعلية لعرض وجهات النظر، اختبار الحجج، وفهم ما وراء اختلاف الآراء.">
+<style>
+:root{--ink:#292044;--muted:#77718b;--purple:#7353d6;--purple2:#9b82f0;--gold:#c49a4a;--rose:#e88aa6;--mint:#55b99a;--paper:#fbfaff;--line:#e9e3f5;--white:#fff;--shadow:0 18px 55px #45316d12}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#eee8ff 0,transparent 34%),radial-gradient(ellipse at 0% 45%,#fff0f4 0,transparent 27%),var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}button{cursor:pointer}
+.wrap{width:min(1120px,calc(100% - 34px));margin:auto}
+.top{display:flex;align-items:center;justify-content:space-between;padding:22px 0}.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.04em}.brandmark{width:42px;height:42px;border-radius:15px;background:linear-gradient(145deg,#8e74e8,#5e42bd);display:grid;place-items:center;color:#fff;box-shadow:0 8px 20px #7353d633;font-size:21px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.16em;font-weight:700}.back{border:1px solid var(--line);background:#ffffffbd;padding:10px 16px;border-radius:30px;color:var(--purple);font-weight:750}
+.hero{position:relative;overflow:hidden;border:1px solid #e7def8;border-radius:34px;padding:clamp(26px,5vw,58px);background:linear-gradient(115deg,#fff 0%,#f5f0ff 58%,#fff4f6 100%);box-shadow:var(--shadow)}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;pointer-events:none}.hero:before{width:260px;height:260px;border:1px solid #b9a5ef66;left:-80px;top:-110px;box-shadow:0 0 0 24px #b9a5ef0c,0 0 0 48px #b9a5ef09}.hero:after{width:120px;height:120px;background:linear-gradient(145deg,#f3e8c9aa,#fff0);left:18%;bottom:-78px}
+.kicker{display:inline-flex;align-items:center;gap:8px;border:1px solid #e7ddfa;background:#fff9;padding:7px 13px;border-radius:30px;color:#7557c9;font-size:12px;font-weight:800}.spark{width:7px;height:7px;background:var(--gold);border-radius:50%;box-shadow:0 0 0 5px #c49a4a20}
+h1{font-size:clamp(34px,6vw,62px);line-height:1.13;margin:20px 0 13px;letter-spacing:-.04em}.hero p{max-width:650px;color:#706982;line-height:2;font-size:clamp(15px,2vw,18px);margin:0}.hero-bottom{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}.btn{border:0;border-radius:15px;padding:13px 20px;font-weight:850;transition:.2s}.btn:hover{transform:translateY(-2px)}.primary{color:white;background:linear-gradient(120deg,#795bd8,#9b7ae9);box-shadow:0 9px 22px #795bd833}.soft{background:#fff;color:#7353d6;border:1px solid #e7def8}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 34px}.stat{background:#ffffffc9;border:1px solid var(--line);border-radius:19px;padding:17px 20px;box-shadow:0 8px 28px #45316d08}.stat b{display:block;font-size:23px;color:var(--purple)}.stat span{font-size:12px;color:var(--muted)}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:32px 0 16px}.section-head h2{margin:0;font-size:24px}.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,.8fr);gap:18px;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:25px;box-shadow:var(--shadow);padding:22px}
+.feature{position:relative;overflow:hidden;background:linear-gradient(145deg,#fff,#faf7ff);border:1px solid #e8e0f7;border-radius:25px;padding:25px}
+.feature-top{display:flex;justify-content:space-between;gap:10px;align-items:center}.tag{font-size:11px;font-weight:800;padding:7px 11px;border-radius:30px;background:#f2edff;color:#7557c9}.live{font-size:11px;color:#329b7e;font-weight:800;display:flex;align-items:center;gap:6px}.live i{width:7px;height:7px;border-radius:50%;background:#55b99a}
+.feature h3{font-size:clamp(20px,3vw,27px);line-height:1.6;margin:18px 0 7px}.sub{color:var(--muted);font-size:13px;line-height:1.8}
+.vote-title{font-weight:850;margin:22px 0 12px}.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.choice{border:1px solid var(--line);background:#fff;border-radius:15px;padding:13px 8px;color:var(--ink);font-weight:800;transition:.2s}.choice:hover{border-color:#b7a4ee;background:#faf8ff}.choice.sel{border-color:var(--purple);background:#f3efff;color:#6447c3;box-shadow:inset 0 0 0 1px #7353d6}
+.results{margin-top:16px;display:grid;gap:12px}.result-line{display:grid;grid-template-columns:100px 1fr 42px;gap:10px;align-items:center;font-size:12px}.track{height:10px;background:#f0edf5;border-radius:20px;overflow:hidden}.fill{height:100%;border-radius:20px;transition:width .45s}.result-line b{font-size:12px;text-align:left}.fill.a{background:linear-gradient(90deg,#8b70e4,#b3a0f2)}.fill.b{background:linear-gradient(90deg,#e58ba7,#f2b3c5)}.fill.c{background:linear-gradient(90deg,#55b99a,#9ad8c4)}
+.note{font-size:11px;color:#9690a4;margin-top:13px}
+.aside-title{font-weight:900;margin:0 0 15px}.principle{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid #f0edf5}.principle:last-child{border:0}.picon{width:37px;height:37px;flex:none;border-radius:13px;background:#f4efff;display:grid;place-items:center;color:#7658cf;font-size:17px}.principle b{display:block;font-size:13px;margin-bottom:4px}.principle small{color:var(--muted);line-height:1.7;display:block}
+.compose{margin-top:18px}.compose label{font-size:13px;font-weight:850;display:block;margin-bottom:9px}.compose textarea{width:100%;min-height:105px;resize:vertical;border:1px solid var(--line);border-radius:15px;padding:13px;background:#fdfcff;outline:none;color:var(--ink);line-height:1.8}.compose textarea:focus{border-color:#a58fe9;box-shadow:0 0 0 3px #7353d615}.compose-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px}.compose-foot small{color:var(--muted);font-size:11px}
+.feed{display:grid;gap:12px}.opinion{background:#fff;border:1px solid var(--line);border-radius:19px;padding:17px}.opinion-head{display:flex;align-items:center;gap:10px}.avatar{width:35px;height:35px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#f2eaff,#fff0f4);color:#7658cf;font-weight:900}.opinion-head b{font-size:12px}.opinion-head small{display:block;color:#9891a6;font-size:10px;margin-top:3px}.opinion p{font-size:14px;line-height:1.9;margin:12px 0 0}.kind{margin-inline-start:auto;font-size:10px;color:#7b65bd;background:#f6f2ff;padding:6px 9px;border-radius:20px}
+.empty{text-align:center;color:var(--muted);padding:22px 8px;font-size:13px}
+.footer{text-align:center;color:#9992a8;font-size:11px;padding:28px 0 38px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#2f2548;color:#fff;padding:11px 17px;border-radius:30px;font-size:12px;opacity:0;transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:780px){.layout{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:13px}.stat b{font-size:19px}.section-head{align-items:start;flex-direction:column}}
+@media(max-width:440px){.wrap{width:min(100% - 22px,1120px)}.top{padding:14px 0}.hero{border-radius:25px}.choices{gap:6px}.choice{font-size:12px;padding:12px 4px}.result-line{grid-template-columns:85px 1fr 35px}.panel{padding:17px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <a class="brand" href="https://alqurmanix.com/"><span class="brandmark">⚖</span><span>AQX <small>IDEAS • PERSPECTIVES • DIALOGUE</small></span></a>
+ <a class="back" href="https://alqurmanix.com/">العودة إلى AQX ↗</a>
+</header>
+<section class="hero">
+ <span class="kicker"><i class="spark"></i> مساحة حرة… بعقل منفتح</span>
+ <h1>مختبر الآراء<br><span style="color:var(--purple)">الفكرة تُناقَش، والحُجّة تُختبَر.</span></h1>
+ <p>هنا لا نبحث عن صوت أعلى، بل عن فكرة أوضح. اعرض وجهة نظرك، استمع لغيرك، واكتشف كيف تتغير الصورة عندما نرى الموضوع من زوايا متعددة.</p>
+ <div class="hero-bottom"><a class="btn primary" href="#question">شارك في النقاش <span>←</span></a><a class="btn soft" href="#principles">كيف يعمل المختبر؟</a></div>
+</section>
+<div class="stats">
+ <div class="stat"><b id="statTopics">12</b><span>موضوعًا قابلًا للنقاش</span></div>
+ <div class="stat"><b id="statViews">1,284</b><span>زاوية تفكير مختلفة</span></div>
+ <div class="stat"><b id="statIdeas">36</b><span>فكرة تستحق التأمل</span></div>
+</div>
+<div class="section-head"><div><h2>على طاولة النقاش</h2><p>موضوع مختار ليفتح باب التفكير، لا ليغلقه بإجابة جاهزة.</p></div><span class="tag">نقاش الأسبوع · 01</span></div>
+<div class="layout" id="question">
+ <main>
+  <article class="feature">
+   <div class="feature-top"><span class="tag">فلسفة الحياة · سؤال مفتوح</span><span class="live"><i></i> نقاش تجريبي</span></div>
+   <h3>هل ينبغي أن تكون الحقيقة دائمًا أهم من راحة الإنسان النفسية؟</h3>
+   <div class="sub">تخيّل موقفًا تكون فيه الحقيقة مؤلمة، بينما إخفاؤها يمنح شخصًا راحة مؤقتة. أين تضع الحد الفاصل؟ ولماذا؟</div>
+   <div class="vote-title">ما أقرب موقف إلى رأيك؟</div>
+   <div class="choices" id="choices">
+    <button class="choice" data-v="a">مع الحقيقة</button><button class="choice" data-v="b">مع مراعاة المشاعر</button><button class="choice" data-v="c">يعتمد على الحالة</button>
+   </div>
+   <div class="results" aria-live="polite">
+    <div class="result-line"><span>مع الحقيقة</span><div class="track"><div class="fill a" id="barA" style="width:48%"></div></div><b id="numA">48%</b></div>
+    <div class="result-line"><span>مراعاة المشاعر</span><div class="track"><div class="fill b" id="barB" style="width:27%"></div></div><b id="numB">27%</b></div>
+    <div class="result-line"><span>حسب الحالة</span><div class="track"><div class="fill c" id="barC" style="width:25%"></div></div><b id="numC">25%</b></div>
+   </div>
+   <div class="note">التصويت هنا نموذج تفاعلي للعرض فقط؛ النسب تجريبية وليست نتائج مستخدمين حقيقية.</div>
+   <div class="compose">
+    <label for="argument">قدّم حجتك أو زاوية تفكيرك</label>
+    <textarea id="argument" maxlength="500" placeholder="اكتب رأيك باحترام… ما السبب الذي يجعلك ترى الأمر بهذه الطريقة؟"></textarea>
+    <div class="compose-foot"><small><span id="count">0</span>/500 حرف · لا حاجة لمهاجمة الرأي الآخر</small><button class="btn primary" id="publish">أضف وجهة نظرك</button></div>
+   </div>
+  </article>
+  <div class="section-head"><div><h2>أصوات على الطاولة</h2><p>نماذج توضح كيف يمكن أن تتجاور الآراء المختلفة.</p></div></div>
+  <div class="feed" id="feed">
+   <article class="opinion"><div class="opinion-head"><span class="avatar">م</span><div><b>وجهة نظر أولى</b><small>من زاوية الصراحة والثقة</small></div><span class="kind">مع الحقيقة</span></div><p>الحقيقة قد تؤلم في لحظتها، لكنها تمنح الإنسان فرصة لاتخاذ قرار واعٍ. المشكلة ليست في الحقيقة، بل في طريقة تقديمها وتوقيتها.</p></article>
+   <article class="opinion"><div class="opinion-head"><span class="avatar">ر</span><div><b>وجهة نظر ثانية</b><small>من زاوية الرحمة والمسؤولية</small></div><span class="kind">حسب الحالة</span></div><p>ليس كل ما نعرفه يجب أن يقال بالطريقة نفسها. الصدق لا يتعارض مع الرحمة، ويمكن اختيار الوقت والأسلوب دون تزوير الواقع.</p></article>
+  </div>
+ </main>
+ <aside>
+  <section class="panel" id="principles">
+   <h3 class="aside-title">قواعد المختبر</h3>
+   <div class="principle"><span class="picon">◎</span><div><b>ناقش الفكرة لا صاحبها</b><small>اختلافك مع الرأي لا ينتقص من صاحبه.</small></div></div>
+   <div class="principle"><span class="picon">◇</span><div><b>الحجة قبل التصفيق</b><small>قيمة المشاركة في منطقها ووضوح أسبابها.</small></div></div>
+   <div class="principle"><span class="picon">↗</span><div><b>اترك مساحة للتغيير</b><small>من حقك مراجعة رأيك عندما تظهر زاوية جديدة.</small></div></div>
+   <div class="principle"><span class="picon">✦</span><div><b>الاختلاف ثراء</b><small>لا نحتاج إلى إجماع كي نتعلم من الحوار.</small></div></div>
+  </section>
+  <section class="panel" style="margin-top:15px;background:linear-gradient(145deg,#fff,#f8f3ff)">
+   <span class="tag">فكرة المختبر</span><h3 style="line-height:1.6;margin:13px 0 7px">ليس استطلاعًا عابرًا… بل مساحة لفهم أسباب الاختلاف.</h3>
+   <p class="sub" style="margin:0">قد تتساوى الأصوات، لكن الحجج ليست متساوية بالضرورة. لذلك نمنح مساحة للأسباب والأمثلة والتجارب.</p>
+  </section>
+ </aside>
+</div>
+<footer class="footer">AQX · مختبر الآراء — نموذج تصميم أولي مستقل للنقاش والتطوير</footer>
+</div>
+<div class="toast" id="toast">تمت إضافة وجهة نظرك إلى النموذج</div>
+<script>
+(()=>{const choices=[...document.querySelectorAll('.choice')];let votes=[48,27,25];choices.forEach((b)=>b.addEventListener('click',()=>{choices.forEach(x=>x.classList.remove('sel'));b.classList.add('sel');const i=['a','b','c'].indexOf(b.dataset.v);votes[i]++;const sum=votes.reduce((a,x)=>a+x,0);['A','B','C'].forEach((k,j)=>{const p=Math.round(votes[j]/sum*100);document.getElementById('bar'+k).style.width=p+'%';document.getElementById('num'+k).textContent=p+'%'});toast('تم تسجيل اختيارك في المعاينة فقط');}));
+const area=document.getElementById('argument'),count=document.getElementById('count'),feed=document.getElementById('feed');area.addEventListener('input',()=>count.textContent=area.value.length);
+document.getElementById('publish').addEventListener('click',()=>{const value=area.value.trim();if(!value){area.focus();toast('اكتب وجهة نظرك أولًا');return}const card=document.createElement('article');card.className='opinion';const head=document.createElement('div');head.className='opinion-head';const avatar=document.createElement('span');avatar.className='avatar';avatar.textContent='أ';const meta=document.createElement('div');const name=document.createElement('b');name.textContent='مشاركة تجريبية';const small=document.createElement('small');small.textContent='أُضيفت الآن · من هذه المعاينة';meta.append(name,small);const kind=document.createElement('span');kind.className='kind';kind.textContent='وجهة نظر';head.append(avatar,meta,kind);const p=document.createElement('p');p.textContent=value;card.append(head,p);feed.prepend(card);area.value='';count.textContent='0';toast('أُضيفت مشاركتك إلى المعاينة');});
+let timer;function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(timer);timer=setTimeout(()=>el.classList.remove('show'),2200)}
+})();
+</script>
+</body></html>
