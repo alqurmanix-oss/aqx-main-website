@@ -45,7 +45,7 @@ async function dailyQuestion() {
   const { data, error } = await db.from("opinion_lab_questions")
     .select("id,question,context").eq("is_active", true).order("id");
   if (error || !data?.length) return { error: "questions_unavailable" };
-  return { date: today, question: data[index % data.length] };
+  return { date: today, question: data[index % data.length], question_count: data.length };
 }
 const POLL_CHOICES = ["مع الحقيقة", "مع مراعاة المشاعر", "يعتمد على الحالة"];
 async function pollSummary(questionId: number, actorHash: string) {
@@ -93,7 +93,7 @@ Deno.serve(async (req: Request) => {
       const poll = await pollSummary(daily.question.id, actorHash);
       if ("error" in poll) return json(poll, 503);
       if ("error" in feed) return json(feed, 503);
-      return json({ ok: true, date: daily.date, question: daily.question, opinions: feed.opinions, poll, question_count: 100 });
+      return json({ ok: true, date: daily.date, question: daily.question, opinions: feed.opinions, poll, question_count: daily.question_count });
     }
 
     if (action === "submit") {
