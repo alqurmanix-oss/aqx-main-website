@@ -46,7 +46,7 @@ textarea{width:100%;min-height:115px;resize:vertical;border:1px solid var(--line
 <div class="layout" id="question">
  <main>
   <article class="feature">
-   <div class="feature-top"><span class="tag">سؤال مفتوح للنقاش</span><span class="daily"><i></i> موضوع اليوم</span></div>
+   <div class="feature-top"><span class="tag">سؤال للنقاش</span><span class="daily"><i></i> موضوع اليوم</span></div>
    <h3 id="dailyQuestion">جارٍ تحميل سؤال اليوم…</h3>
    <div class="sub" id="dailyContext">نجهّز لك مساحة للنقاش.</div>
    <section class="poll-box" aria-label="استطلاع سؤال اليوم">
@@ -66,7 +66,7 @@ textarea{width:100%;min-height:115px;resize:vertical;border:1px solid var(--line
    </div>
    <label class="field-label" for="opinionText">وجهة النظر</label>
    <textarea id="opinionText" maxlength="700" placeholder="اكتب رأيك بوضوح واحترام… ما حجتك؟ وما التجربة أو الفكرة التي جعلتك ترى الموضوع بهذه الطريقة؟"></textarea>
-   <div class="compose-foot"><small><span id="charCount">0</span>/700 حرف</small><button class="btn primary" id="publishOpinion">إرسال للمراجعة</button></div>
+   <div class="compose-foot"><small><span id="charCount">0</span>/700 حرف</small><button class="btn primary" id="publishOpinion">إرسال</button></div>
   </article>
   <div class="section-head"><div><h2>وجهات النظر</h2></div><span class="tag" id="feedCount">0 مشاركة</span></div>
   <div class="feed" id="feed"><div class="empty">جارٍ تحميل المشاركات…</div></div>
@@ -126,7 +126,7 @@ function compressImage(file){return new Promise((resolve,reject)=>{if(!file.type
 $("avatarFile").addEventListener("change",async e=>{const file=e.target.files&&e.target.files[0];if(!file)return;try{uploadedAvatar=await compressImage(file);selectedAvatar="spark";$("avatarPreview").src=uploadedAvatar;$("avatarPreview").hidden=false;document.querySelectorAll(".avatar-pick").forEach(x=>x.classList.remove("selected"));localStorage.setItem("aqx_opinion_avatar_data",uploadedAvatar);localStorage.setItem("aqx_opinion_avatar","spark");toast("تم تجهيز صورتك الرمزية")}catch(err){toast(err.message)}});
 $("opinionText").addEventListener("input",()=>$("charCount").textContent=$("opinionText").value.length);
 $("displayName").addEventListener("change",()=>localStorage.setItem("aqx_opinion_name",$("displayName").value.trim()));
-$("publishOpinion").addEventListener("click",async()=>{const name=$("displayName").value.trim(),body=$("opinionText").value.trim();if(name.length<2){$("displayName").focus();toast("اكتب اسمًا مستعارًا من حرفين على الأقل");return}if(body.length<8){$("opinionText").focus();toast("اكتب وجهة نظرك في 8 أحرف على الأقل");return}const btn=$("publishOpinion");btn.disabled=true;btn.textContent="جارٍ النشر…";try{const data=await api("submit",{display_name:name,body,avatar_key:selectedAvatar,avatar_data:uploadedAvatar||""});$("opinionText").value="";$("charCount").textContent="0";localStorage.setItem("aqx_opinion_name",name);toast("وصلت وجهة نظرك إلى المراجعة. ستظهر تلقائيًا فور اعتمادها.")}catch(e){toast(e.message==="rate_limited"?"يمكنك نشر عدد محدود من المشاركات كل ساعة.":"تعذر حفظ المشاركة. حاول مرة أخرى.")}finally{btn.disabled=false;btn.textContent="إرسال للمراجعة"}});
+$("publishOpinion").addEventListener("click",async()=>{const name=$("displayName").value.trim(),body=$("opinionText").value.trim();if(name.length<2){$("displayName").focus();toast("اكتب اسمًا مستعارًا من حرفين على الأقل");return}if(body.length<8){$("opinionText").focus();toast("اكتب وجهة نظرك في 8 أحرف على الأقل");return}const btn=$("publishOpinion");btn.disabled=true;btn.textContent="جارٍ النشر…";try{const data=await api("submit",{display_name:name,body,avatar_key:selectedAvatar,avatar_data:uploadedAvatar||""});$("opinionText").value="";$("charCount").textContent="0";localStorage.setItem("aqx_opinion_name",name);toast("وصلت وجهة نظرك إلى المراجعة. ستظهر تلقائيًا فور اعتمادها.")}catch(e){toast(e.message==="rate_limited"?"يمكنك نشر عدد محدود من المشاركات كل ساعة.":"تعذر حفظ المشاركة. حاول مرة أخرى.")}finally{btn.disabled=false;btn.textContent="إرسال"}});
 let lastFeedSignature="";
 async function refreshFromServer(){const data=await api("load");$("statQuestions").textContent=Number(data.question_count||0).toLocaleString("en-US");const questionChanged=!question||question.id!==data.question.id;if(questionChanged){question=data.question;$("dailyQuestion").textContent=question.question;$("dailyContext").textContent=question.context;$("todayDate").textContent=dateLabel(data.date)}renderPoll(data.poll);const next=data.opinions||[];const signature=JSON.stringify(next.map(o=>[o.id,o.likes_count,o.dislikes_count,o.my_reaction]));if(questionChanged||signature!==lastFeedSignature){opinions=next;lastFeedSignature=signature;renderFeed()}}
 async function init(){try{await refreshFromServer()}catch(e){$("dailyQuestion").textContent="تعذر تحميل سؤال اليوم";$("dailyContext").textContent="تحقق من الاتصال ثم أعد تحميل الصفحة."; $("feed").innerHTML='<div class="empty">تعذر تحميل المشاركات الآن.</div>';toast("تعذر الاتصال بمختبر الآراء")}}
