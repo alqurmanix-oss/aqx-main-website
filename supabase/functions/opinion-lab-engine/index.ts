@@ -47,6 +47,20 @@ async function dailyQuestion() {
   if (error || !data?.length) return { error: "questions_unavailable" };
   return { date: today, question: data[index % data.length] };
 }
+const POLL_CHOICES = ["أوافق", "لا أوافق", "أوافق جزئيًا", "يعتمد على الظروف"];
+async function pollSummary(questionId: number, actorHash: string) {
+  const { data, error } = await db.from("opinion_lab_poll_votes")
+    .select("choice,actor_hash").eq("question_id", questionId);
+  if (error) return { error: "poll_unavailable" };
+  const counts = [0, 0, 0, 0];
+  let my_vote = 0;
+  for (const row of data || []) {
+    const index = Number(row.choice) - 1;
+    if (index >= 0 && index < 4) counts[index]++;
+    if (row.actor_hash === actorHash) my_vote = Number(row.choice);
+  }
+  return { choices: POLL_CHOICES, counts, total: counts.reduce((a,b)=>a+b,0), my_vote };
+}
 async function loadOpinions(questionId: number, actorHash: string) {
   const { data, error } = await db.from("opinion_lab_opinions")
     .select("id,question_id,display_name,avatar_key,avatar_data,body,likes_count,dislikes_count,created_at,source,approved_at")
@@ -76,8 +90,10 @@ Deno.serve(async (req: Request) => {
       const daily = await dailyQuestion();
       if ("error" in daily) return json(daily, 503);
       const feed = await loadOpinions(daily.question.id, actorHash);
+      const poll = await pollSummary(daily.question.id, actorHash);
+      if ("error" in poll) return json(poll, 503);
       if ("error" in feed) return json(feed, 503);
-      return json({ ok: true, date: daily.date, question: daily.question, opinions: feed.opinions, question_count: 100 });
+      return json({ ok: true, date: daily.date, question: daily.question, opinions: feed.opinions, poll, question_count: 100 });
     }
 
     if (action === "submit") {
@@ -98,6 +114,25 @@ Deno.serve(async (req: Request) => {
       }).select("id,created_at").single();
       if (error) return json({ error: "save_failed" }, 400);
       return json({ ok: true, pending: true, submitted_id: data.id });
+    }
+
+    if (action === "vote_poll") {
+      const questionId = Number(input.question_id);
+      const choice = Number(input.choice);
+      if (!Number.isInteger(questionId) || questionId < 1 || questionId > 100 || !Number.isInteger(choice) || choice < 1 || choice > 4)
+        return json({ error: "invalid_poll_vote" }, 400);
+      const daily = await dailyQuestion();
+      if ("error" in daily || daily.question.id !== questionId) return json({ error: "poll_closed" }, 409);
+      if (!await rateLimit(actorHash, "vote_poll", 60, 1)) return json({ error: "rate_limited" }, 429);
+      const { data: previous } = await db.from("opinion_lab_poll_votes")
+        .select("choice").eq("question_id", questionId).eq("actor_hash", actorHash).maybeSingle();
+      const { error } = await db.from("opinion_lab_poll_votes").upsert({
+        question_id: questionId, actor_hash: actorHash, choice, updated_at: new Date().toISOString()
+      }, { onConflict: "question_id,actor_hash" });
+      if (error) return json({ error: "poll_vote_failed" }, 400);
+      const poll = await pollSummary(questionId, actorHash);
+      if ("error" in poll) return json(poll, 503);
+      return json({ ok: true, changed: !!previous && Number(previous.choice) !== choice, poll });
     }
 
     if (action === "react") {
