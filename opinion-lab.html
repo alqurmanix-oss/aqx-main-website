@@ -122,7 +122,7 @@ $("publishOpinion").addEventListener("click",async()=>{const name=$("displayName
 let lastFeedSignature="";
 async function refreshFromServer(){const data=await api("load");const questionChanged=!question||question.id!==data.question.id;if(questionChanged){question=data.question;$("dailyQuestion").textContent=question.question;$("dailyContext").textContent=question.context;$("todayDate").textContent=dateLabel(data.date)}const next=data.opinions||[];const signature=JSON.stringify(next.map(o=>[o.id,o.likes_count,o.dislikes_count,o.my_reaction]));if(questionChanged||signature!==lastFeedSignature){opinions=next;lastFeedSignature=signature;renderFeed()}}
 async function init(){try{await refreshFromServer()}catch(e){$("dailyQuestion").textContent="تعذر تحميل سؤال اليوم";$("dailyContext").textContent="تحقق من الاتصال ثم أعد تحميل الصفحة."; $("feed").innerHTML='<div class="empty">تعذر تحميل المشاركات الآن.</div>';toast("تعذر الاتصال بمختبر الآراء")}}
-setInterval(()=>{if(document.visibilityState==="visible")refreshFromServer().catch(()=>{})},4000);
+setInterval(()=>{if(document.visibilityState==="visible")refreshFromServer().catch(()=>{})},2500);
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")refreshFromServer().catch(()=>{})});
 if(uploadedAvatar){$("avatarPreview").src=uploadedAvatar;$("avatarPreview").hidden=false;document.querySelectorAll(".avatar-pick").forEach(x=>x.classList.remove("selected"))}else{document.querySelectorAll(".avatar-pick").forEach(x=>x.classList.toggle("selected",x.dataset.avatar===selectedAvatar))}
 init();
