@@ -62,7 +62,7 @@ $('#avatarFile').addEventListener('change',async e=>{const file=e.target.files?.
 $('#review').addEventListener('input',()=>$('#count').textContent=$('#review').value.length);
 $('#submitBtn').addEventListener('click',async()=>{const name=$('#displayName').value.trim(),review=$('#review').value.trim();if(score<1)return toast('اختر عدد النجوم أولًا');if(name.length<2)return toast('اكتب اسم المستخدم');if(review.length<8)return toast('اكتب مراجعة من 8 أحرف على الأقل');const btn=$('#submitBtn');btn.disabled=true;btn.textContent='جارٍ إرسال تقييمك…';try{await engine('submit_rating',{display_name:name,rating:score,review,avatar_key:avatarKey,avatar_data:avatarData});$('#thanksModal').classList.add('show')}catch(e){toast(e.message==='already_rated'?'سبق وأرسلت تقييمًا من هذا الجهاز. شكرًا لك!':e.message==='rate_limited'?'انتظر قليلًا قبل المحاولة مرة أخرى':'تعذر إرسال التقييم الآن. حاول مرة أخرى.')}finally{btn.disabled=false;btn.textContent='إرسال التقييم ✦'}});
 $('#closeModal').onclick=()=>{location.href='https://alqurmanix.com/ask-world-friends.html'};
-$('#backBtn').onclick=()=>{if(document.referrer&&history.length>1)history.back();else location.href=ASK};
+$('#backBtn').onclick=()=>{location.href='https://aqx-alqurmani.blogspot.com/2026/12/ask-world-secrets-today-aqx.html?m=1'};
 })();
 </script>
 </body></html>
