@@ -61,6 +61,57 @@ async function pollSummary(questionId: number, actorHash: string) {
   }
   return { choices: POLL_CHOICES, counts, total: counts.reduce((a,b)=>a+b,0), my_vote };
 }
+function telegramHtml(value: string) {
+  return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+async function notifyOpinionReview(opinion: {
+  id: string; displayName: string; body: string; question: string; questionId: number;
+}) {
+  const token = Deno.env.get("AQX_TELEGRAM_BOT_TOKEN")?.trim();
+  const chatId = Deno.env.get("AQX_TELEGRAM_CHAT_ID")?.trim();
+  if (!token || !chatId) {
+    console.error("[opinion-lab-engine] telegram_not_configured", {
+      token_present: !!token, chat_present: !!chatId
+    });
+    return;
+  }
+  const message = [
+    "📝 <b>مشاركة جديدة تنتظر المراجعة — مختبر الآراء</b>",
+    "👤 <b>الاسم:</b> " + telegramHtml(opinion.displayName),
+    "❓ <b>السؤال:</b> " + telegramHtml(opinion.question),
+    "💬 <b>المشاركة:</b> " + telegramHtml(opinion.body),
+    "🆔 <b>رقم المشاركة:</b> " + telegramHtml(opinion.id),
+    "📌 <b>الحالة:</b> قيد المراجعة"
+  ].join("\n\n");
+  try {
+    const response = await fetch("https://api.telegram.org/bot" + token + "/sendMessage", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        chat_id: chatId, text: message, parse_mode: "HTML",
+        disable_web_page_preview: true
+      })
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || result?.ok !== true) {
+      console.error("[opinion-lab-engine] telegram_delivery_failed", {
+        http_status: response.status,
+        telegram_error_code: result?.error_code || null,
+        description: result?.description || "unknown_telegram_error",
+        opinion_id: opinion.id
+      });
+      return;
+    }
+    console.log("[opinion-lab-engine] telegram_delivery_ok", {
+      opinion_id: opinion.id, message_id: result?.result?.message_id || null
+    });
+  } catch (error) {
+    console.error("[opinion-lab-engine] telegram_delivery_exception", {
+      opinion_id: opinion.id,
+      message: error instanceof Error ? error.message : String(error)
+    });
+  }
+}
 async function loadOpinions(questionId: number, actorHash: string) {
   const { data, error } = await db.from("opinion_lab_opinions")
     .select("id,question_id,display_name,avatar_key,avatar_data,body,likes_count,dislikes_count,created_at,source,approved_at")
@@ -113,6 +164,10 @@ Deno.serve(async (req: Request) => {
         avatar_data: avatarData || null, body, moderation_status: "pending", source: "member"
       }).select("id,created_at").single();
       if (error) return json({ error: "save_failed" }, 400);
+      await notifyOpinionReview({
+        id: data.id, displayName, body, question: daily.question.question,
+        questionId: daily.question.id
+      });
       return json({ ok: true, pending: true, submitted_id: data.id });
     }
 
