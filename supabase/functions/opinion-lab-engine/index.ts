@@ -64,7 +64,7 @@ async function pollSummary(questionId: number, actorHash: string) {
 function telegramHtml(value: string) {
   return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
-const base64url = (value: string) => btoa(value).replace(/=/g, "").replace(/\\+/g, "-").replace(/\\//g, "_");
+const base64url = (value: string) => btoa(value).replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_");
 const fromBase64url = (value: string) => atob(value.replace(/-/g, "+").replace(/_/g, "/") + "=".repeat((4 - value.length % 4) % 4));
 async function reviewSignature(payload: string) {
   const secret = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
