@@ -41,11 +41,11 @@ async function rateLimit(actorHash: string, action: string, max: number, hours: 
 async function dailyQuestion() {
   const today = cairoDate();
   const base = dayNumber("2026-12-24");
-  const index = ((dayNumber(today) - base) % data.length + data.length) % data.length;
   const { data, error } = await db.from("opinion_lab_questions")
     .select("id,question,context").eq("is_active", true).order("id");
   if (error || !data?.length) return { error: "questions_unavailable" };
-  return { date: today, question: data[index % data.length], question_count: data.length };
+  const index = ((dayNumber(today) - base) % data.length + data.length) % data.length;
+  return { date: today, question: data[index], question_count: data.length };
 }
 const POLL_CHOICES = ["مع الحقيقة", "مع مراعاة المشاعر", "يعتمد على الحالة"];
 async function pollSummary(questionId: number, actorHash: string) {
@@ -119,7 +119,7 @@ Deno.serve(async (req: Request) => {
     if (action === "vote_poll") {
       const questionId = Number(input.question_id);
       const choice = Number(input.choice);
-      if (!Number.isInteger(questionId) || questionId < 1 || questionId > 100 || !Number.isInteger(choice) || choice < 1 || choice > 3)
+      if (!Number.isInteger(questionId) || questionId < 1 || questionId > 32767 || !Number.isInteger(choice) || choice < 1 || choice > 3)
         return json({ error: "invalid_poll_vote" }, 400);
       const daily = await dailyQuestion();
       if ("error" in daily || daily.question.id !== questionId) return json({ error: "poll_closed" }, 409);
