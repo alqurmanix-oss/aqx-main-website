@@ -31,7 +31,7 @@ header{display:flex;align-items:center;justify-content:space-between;padding:22p
 </div><div class="toast" id="toast"></div>
 <script>
 (()=> {
-const SB_URL='https://uwsqbpwukkbcmtedamwc.supabase.co',SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InV3c3FicHd1a2tiY210ZWRhbXdjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc4NTE4MzgsImV4cCI6MjExMzQyNzgzOH0.lUOuap6lx9zby9pvzOXdvdUQSnhubtTAbBVcwZUUTdo',FN=SB_URL+'/functions/v1/ask-world-engine',ASK='https://alqurmanix-oss.github.io/-AQX-Content-Lab-TEST/aqx-ask/';
+const SB_URL='https://uwsqbpwukkbcmtedamwc.supabase.co',SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InV3c3FicHd1a2tiY210ZWRhbXdjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc4NTE4MzgsImV4cCI6MjExMzQyNzgzOH0.lUOuap6lx9zby9pvzOXdvdUQSnhubtTAbBVcwZUUTdo',FN=SB_URL+'/functions/v1/ask-world-engine',ASK='https://alqurmanix-oss.github.io/-AQX-Content-Lab-TEST/aqx-ask/';
 const $=s=>document.querySelector(s);let guestToken=localStorage.getItem('aqx_guest_token');if(!guestToken){guestToken=crypto.randomUUID()+crypto.randomUUID();localStorage.setItem('aqx_guest_token',guestToken)}
 const headers={apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'};
 const icons={spark:'✨',moon:'🌙',sun:'☀️',flower:'🌸',fox:'🦊',owl:'🦉',cat:'🐈',planet:'🪐',leaf:'🍃',star:'⭐',book:'📚'};
