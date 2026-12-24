@@ -79,7 +79,7 @@ document.getElementById('contactForm').addEventListener('submit',async function(
   const response=await fetch('https://uwsqbpwukkbcmtedamwc.supabase.co/functions/v1/aqx-contact-message',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
   const result=await response.json();
   if(!response.ok||!result.ok)throw new Error(result.error||'send_failed');
-  status.textContent=result.email_sent?'تم إرسال رسالتك إلى فريق AQX عبر تليجرام والبريد الإلكتروني.':'وصلت رسالتك إلى بوت تليجرام، لكن إرسال البريد يحتاج إعداد خدمة البريد.';
+  status.textContent='تم استلام رسالتك بنجاح. شكرًا لتواصلك مع AQX.';
   this.reset();replyTo.type='text';replyLabel.textContent='رقم واتساب أو البريد الإلكتروني';
  }catch(err){status.textContent='تعذر إرسال الرسالة الآن. حاول مرة أخرى لاحقًا.';}
  finally{button.disabled=false;button.innerHTML='إرسال الرسالة <span aria-hidden="true">↗</span>';}
