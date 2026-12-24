@@ -109,7 +109,7 @@ Deno.serve(async (req: Request) => {
       const daily = await dailyQuestion();
       if ("error" in daily) return json(daily, 503);
       const { data, error } = await db.from("opinion_lab_opinions").insert({
-        question_id: daily.question.id, display_name, avatar_key: avatarKey,
+        question_id: daily.question.id, display_name: displayName, avatar_key: avatarKey,
         avatar_data: avatarData || null, body, moderation_status: "pending", source: "member"
       }).select("id,created_at").single();
       if (error) return json({ error: "save_failed" }, 400);
