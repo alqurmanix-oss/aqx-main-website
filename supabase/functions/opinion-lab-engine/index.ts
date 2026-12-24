@@ -47,7 +47,7 @@ async function dailyQuestion() {
   if (error || !data?.length) return { error: "questions_unavailable" };
   return { date: today, question: data[index % data.length] };
 }
-const POLL_CHOICES = ["مدعوم بالأدلة", "غير مدعوم بالأدلة", "الأدلة غير حاسمة"];
+const POLL_CHOICES = ["مع الحقيقة", "مع مراعاة المشاعر", "يعتمد على الحالة"];
 async function pollSummary(questionId: number, actorHash: string) {
   const { data, error } = await db.from("opinion_lab_poll_votes")
     .select("choice,actor_hash").eq("question_id", questionId);
