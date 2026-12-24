@@ -40,31 +40,49 @@ footer{text-align:center;padding:22px 12px 34px;color:var(--muted);font-size:.85
 <div class="contact-card"><span class="ico">✉</span><span><strong>الرسائل والاستفسارات</strong><small>اكتب رسالتك من النموذج وسنجهزها للإرسال عبر واتساب.</small></span></div>
 <div class="contact-card"><span class="ico">✧</span><span><strong>الأفكار والشراكات</strong><small>نرحب بالمقترحات وفرص التعاون.</small></span></div>
 </section>
-<section class="panel"><h2>أرسل رسالتك</h2><p class="sub">املأ التفاصيل التالية، ثم اضغط إرسال لفتح واتساب برسالتك جاهزة.</p>
+<section class="panel"><h2>أرسل رسالتك</h2><p class="sub">املأ بياناتك واختر الطريقة التي تفضل أن نرد عليك بها. ستصل رسالتك مباشرة إلى فريق AQX.</p>
 <form id="contactForm">
 <div class="fields">
 <div class="field"><label for="name">الاسم</label><input id="name" name="name" autocomplete="name" placeholder="اسمك" required></div>
 <div class="field"><label for="email">البريد الإلكتروني</label><input id="email" name="email" type="email" autocomplete="email" placeholder="name@example.com"></div>
+<div class="field full"><label for="replyMethod">طريقة التواصل للرد</label><select id="replyMethod" name="reply_method" required><option value="">اختر طريقة الرد</option><option value="whatsapp">واتساب</option><option value="email">البريد الإلكتروني</option></select></div>
+<div class="field full"><label for="replyTo" id="replyToLabel">رقم واتساب أو البريد الإلكتروني</label><input id="replyTo" name="reply_to" placeholder="اختر طريقة التواصل أولاً" required></div>
 <div class="field full"><label for="topic">موضوع الرسالة</label><select id="topic" name="topic" required><option value="">اختر موضوع التواصل</option><option>استفسار عام</option><option>الدعم والمساعدة</option><option>اقتراح أو فكرة</option><option>شراكة وتعاون</option><option>مشكلة تقنية</option><option>موضوع آخر</option></select></div>
 <div class="field full"><label for="message">تفاصيل الرسالة</label><textarea id="message" name="message" placeholder="اكتب رسالتك هنا..." required></textarea></div>
 </div>
-<button type="submit">إرسال عبر واتساب <span aria-hidden="true">↗</span></button>
-<p class="hint">بالضغط على الزر ستنتقل إلى واتساب لمراجعة الرسالة وإرسالها بنفسك. لا يتم إرسال النموذج أو تخزين بياناته داخل هذه الصفحة.</p>
+<button type="submit" id="sendButton">إرسال الرسالة <span aria-hidden="true">↗</span></button>
+<p class="hint">ستُرسل رسالتك إلى فريق AQX عبر تليجرام والبريد الإلكتروني.</p>
 </form></section>
 </main>
 <footer>© <span id="year"></span> القرماني إكس AQX — عالم رقمي واحد، إمكانات بلا حدود.</footer>
 </div>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
-document.getElementById('contactForm').addEventListener('submit',function(e){
-e.preventDefault();
-const name=document.getElementById('name').value.trim();
-const email=document.getElementById('email').value.trim();
-const topic=document.getElementById('topic').value;
-const message=document.getElementById('message').value.trim();
-if(!name||!topic||!message){return;}
-const body='مرحباً فريق القرماني إكس AQX 👋\n\nالاسم: '+name+'\nالبريد الإلكتروني: '+(email||'لم يذكر')+'\nموضوع التواصل: '+topic+'\n\nتفاصيل الرسالة:\n'+message;
-window.open('https://wa.me/201027834695?text='+encodeURIComponent(body),'_blank','noopener');
+const method=document.getElementById('replyMethod');
+const replyTo=document.getElementById('replyTo');
+const replyLabel=document.getElementById('replyToLabel');
+method.addEventListener('change',()=>{
+ const isEmail=method.value==='email';
+ replyLabel.textContent=isEmail?'عنوان البريد الإلكتروني للرد':'رقم واتساب للرد';
+ replyTo.type=isEmail?'email':'tel';
+ replyTo.placeholder=isEmail?'name@example.com':'+201xxxxxxxxx';
+ replyTo.value='';
+});
+document.getElementById('contactForm').addEventListener('submit',async function(e){
+ e.preventDefault();
+ const button=document.getElementById('sendButton');
+ const status=document.getElementById('formStatus');
+ const payload={name:document.getElementById('name').value.trim(),reply_method:method.value,reply_to:replyTo.value.trim(),topic:document.getElementById('topic').value,message:document.getElementById('message').value.trim()};
+ if(!payload.name||!payload.reply_method||!payload.reply_to||!payload.topic||!payload.message){status.textContent='يرجى استكمال جميع الحقول.';return;}
+ button.disabled=true;button.textContent='جارٍ إرسال الرسالة...';status.textContent='يتم إرسال رسالتك بأمان...';
+ try{
+  const response=await fetch('https://uwsqbpwukkbcmtedamwc.supabase.co/functions/v1/aqx-contact-message',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+  const result=await response.json();
+  if(!response.ok||!result.ok)throw new Error(result.error||'send_failed');
+  status.textContent=result.email_sent?'تم إرسال رسالتك إلى فريق AQX عبر تليجرام والبريد الإلكتروني.':'وصلت رسالتك إلى بوت تليجرام، لكن إرسال البريد يحتاج إعداد خدمة البريد.';
+  this.reset();replyTo.type='text';replyLabel.textContent='رقم واتساب أو البريد الإلكتروني';
+ }catch(err){status.textContent='تعذر إرسال الرسالة الآن. حاول مرة أخرى لاحقًا.';}
+ finally{button.disabled=false;button.innerHTML='إرسال الرسالة <span aria-hidden="true">↗</span>';}
 });
 </script>
 </body>
