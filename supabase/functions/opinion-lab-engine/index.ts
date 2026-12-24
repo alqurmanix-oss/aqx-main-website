@@ -105,7 +105,7 @@ Deno.serve(async (req: Request) => {
         return json({ error: "invalid_opinion" }, 400);
       if (avatarData && (!avatarData.startsWith("data:image/jpeg;base64,") || avatarData.length > 120000))
         return json({ error: "invalid_avatar" }, 400);
-      if (!await rateLimit(actorHash, "submit", 5, 1)) return json({ error: "rate_limited" }, 429);
+      if (!await rateLimit(actorHash, "submit", 30, 1)) return json({ error: "rate_limited" }, 429);
       const daily = await dailyQuestion();
       if ("error" in daily) return json(daily, 503);
       const { data, error } = await db.from("opinion_lab_opinions").insert({
