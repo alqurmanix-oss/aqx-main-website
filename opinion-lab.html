@@ -101,8 +101,8 @@ const $=id=>document.getElementById(id);
 let actor=localStorage.getItem("aqx_opinion_actor");
 if(!actor){actor=crypto.randomUUID();localStorage.setItem("aqx_opinion_actor",actor)}
 let question=null,selectedAvatar=localStorage.getItem("aqx_opinion_avatar")||"spark",uploadedAvatar=localStorage.getItem("aqx_opinion_avatar_data")||"",opinions=[];
-const POLL_CHOICES=["أوافق","لا أوافق","أوافق جزئيًا","يعتمد على الظروف"];
-let pollState={counts:[0,0,0,0],total:0,my_vote:0};
+const POLL_CHOICES=["مدعوم بالأدلة","غير مدعوم بالأدلة","الأدلة غير حاسمة"];
+let pollState={counts:[0,0,0],total:0,my_vote:0};
 $("displayName").value=localStorage.getItem("aqx_opinion_name")||"";
 function toast(message){const el=$("toast");el.textContent=message;el.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove("show"),2600)}
 async function api(action,payload={}){const response=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY,"Authorization":"Bearer "+KEY,"x-aqx-actor":actor},body:JSON.stringify({action,...payload})});const data=await response.json().catch(()=>({}));if(!response.ok||!data.ok)throw new Error(data.error||"تعذر إتمام العملية");return data}
