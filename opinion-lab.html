@@ -9,8 +9,7 @@
 :root{--ink:#292044;--muted:#77718b;--purple:#7353d6;--purple2:#9b82f0;--gold:#c49a4a;--rose:#e88aa6;--mint:#55b99a;--paper:#fbfaff;--line:#e9e3f5;--white:#fff;--shadow:0 18px 55px #45316d12}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#eee8ff 0,transparent 34%),radial-gradient(ellipse at 0% 45%,#fff0f4 0,transparent 27%),var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
 a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(1120px,calc(100% - 28px));margin:auto}
-.top{display:flex;align-items:center;justify-content:space-between;padding:19px 0}.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.04em}.brandmark{width:42px;height:42px;border-radius:15px;background:linear-gradient(145deg,#8e74e8,#5e42bd);display:grid;place-items:center;color:#fff;box-shadow:0 8px 20px #7353d633;font-size:21px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.16em;font-weight:700}.back{border:1px solid var(--line);background:#ffffffbd;padding:10px 16px;border-radius:30px;color:var(--purple);font-weight:750}
-.hero{position:relative;overflow:hidden;border:1px solid #e7def8;border-radius:32px;padding:clamp(25px,5vw,54px);background:linear-gradient(115deg,#fff 0%,#f5f0ff 58%,#fff4f6 100%);box-shadow:var(--shadow)}.hero:before{content:"";position:absolute;width:260px;height:260px;border:1px solid #b9a5ef66;border-radius:50%;left:-80px;top:-110px;box-shadow:0 0 0 24px #b9a5ef0c,0 0 0 48px #b9a5ef09;pointer-events:none}
+.top{display:flex;align-items:center;justify-content:space-between;padding:19px 0}.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.04em}.brandmark{width:42px;height:42px;border-radius:15px;background:linear-gradient(145deg,#8e74e8,#5e42bd);display:grid;place-items:center;color:#fff;box-shadow:0 8px 20px #7353d633;font-size:21px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.16em;font-weight:700}.hero{position:relative;overflow:hidden;border:1px solid #e7def8;border-radius:32px;padding:clamp(25px,5vw,54px);background:linear-gradient(115deg,#fff 0%,#f5f0ff 58%,#fff4f6 100%);box-shadow:var(--shadow)}.hero:before{content:"";position:absolute;width:260px;height:260px;border:1px solid #b9a5ef66;border-radius:50%;left:-80px;top:-110px;box-shadow:0 0 0 24px #b9a5ef0c,0 0 0 48px #b9a5ef09;pointer-events:none}
 .kicker{display:inline-flex;align-items:center;gap:8px;border:1px solid #e7ddfa;background:#fff9;padding:7px 13px;border-radius:30px;color:#7557c9;font-size:12px;font-weight:800}.spark{width:7px;height:7px;background:var(--gold);border-radius:50%;box-shadow:0 0 0 5px #c49a4a20}
 h1{font-size:clamp(34px,6vw,60px);line-height:1.14;margin:19px 0 12px;letter-spacing:-.04em}.hero p{max-width:670px;color:#706982;line-height:2;font-size:clamp(15px,2vw,18px);margin:0}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:23px}
 .btn{border:0;border-radius:14px;padding:12px 18px;font-weight:850;transition:.2s}.btn:hover{transform:translateY(-2px)}.primary{color:white;background:linear-gradient(120deg,#795bd8,#9b7ae9);box-shadow:0 9px 22px #795bd833}.soft{background:#fff;color:#7353d6;border:1px solid #e7def8}
@@ -31,7 +30,6 @@ textarea{width:100%;min-height:115px;resize:vertical;border:1px solid var(--line
 <div class="wrap">
 <header class="top">
  <a class="brand" href="https://alqurmanix.com/"><span class="brandmark">⚖</span><span>AQX <small>IDEAS • PERSPECTIVES • DIALOGUE</small></span></a>
- <a class="back" href="https://alqurmanix.com/">العودة إلى AQX ↗</a>
 </header>
 <section class="hero">
  <span class="kicker"><i class="spark"></i> مساحة حرة… بعقل منفتح</span>
@@ -44,7 +42,7 @@ textarea{width:100%;min-height:115px;resize:vertical;border:1px solid var(--line
  <div class="stat"><b id="statOpinions">—</b><span>وجهة نظر منشورة</span></div>
  <div class="stat"><b id="statReactions">—</b><span>تفاعل من المجتمع</span></div>
 </div>
-<div class="section-head"><div><h2>سؤال اليوم</h2><p>يتجدد تلقائيًا كل يوم وفق توقيت القاهرة.</p></div><span class="tag" id="todayDate">سؤال يومي</span></div>
+<div class="section-head"><div><h2>سؤال اليوم</h2></div><span class="tag" id="todayDate">سؤال يومي</span></div>
 <div class="layout" id="question">
  <main>
   <article class="feature">
