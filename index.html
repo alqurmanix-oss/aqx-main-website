@@ -473,7 +473,7 @@ const doSearch=v=>{v=v.trim().toLowerCase();$('#qr').innerHTML=v?IDX.filter(x=>(
 let priceRequest=0;
 const priceItems=[['USD','USD'],['EUR','EUR'],['GBP','GBP'],['SAR','SAR'],['ذهب 24','GOLD24'],['ذهب 21','GOLD21'],['ذهب 18','GOLD18'],['أوقية الذهب','XAUUSD'],['الفضة','XAGUSD']];
 const priceFlag=code=>/^[A-Z]{2}$/.test(code||'')?[...code].map(c=>String.fromCodePoint(127397+c.charCodeAt(0))).join(''):'🌍';
-const priceNumber=(v,locale)=>Number.isFinite(v)?new Intl.NumberFormat(locale,{minimumFractionDigits:2,maximumFractionDigits:2}).format(v):'—';
+const priceNumber=(v,locale)=>Number.isFinite(v)?new Intl.NumberFormat('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}).format(v):'—';
 const priceRpc=async(currency)=>{
   const r=await fetch(AQX_MARKET_API+'/rest/v1/rpc/aqx_market_fx_quote',{
     method:'POST',headers:{'apikey':AQX_MARKET_KEY,'Content-Type':'application/json'},
