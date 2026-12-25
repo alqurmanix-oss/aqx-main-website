@@ -14,3 +14,36 @@ main,.poster{display:none!important}
 .modal{padding:82px 12px 16px}
 .card{max-height:calc(100dvh - 100px)}
 @media(max-width:699px){.modal{padding:82px 10px 12px}.card{max-height:calc(100dvh - 96px);width:100%;padding:18px}}
+
+/* AQX HOTFIX: converter is the landing screen, never the poster */
+html,body{min-height:100%;background:linear-gradient(135deg,#f7fbff 0%,#e8f0ff 48%,#fff9ed 100%)!important;color:#10245c}
+body:before{display:none!important}
+main,.poster{display:none!important}
+.modal,.modal.on{
+ position:fixed!important;inset:0!important;z-index:50!important;
+ display:block!important;overflow:auto!important;
+ padding:88px 14px 18px!important;
+ opacity:1!important;visibility:visible!important;
+ pointer-events:auto!important;background:transparent!important;
+}
+.card{
+ position:relative!important;margin:0 auto!important;
+ width:min(600px,100%)!important;
+ max-height:calc(100dvh - 108px)!important;
+ overflow:auto!important;
+ transform:none!important;
+}
+.fab{
+ position:fixed!important;top:calc(12px + env(safe-area-inset-top))!important;
+ bottom:auto!important;z-index:110!important;
+}
+#menuBtn{right:14px!important;left:auto!important}
+#backBtn{left:14px!important;right:auto!important}
+#muteBtn{left:78px!important;right:auto!important}
+#upBtn{display:none!important}
+.veil{z-index:115!important}
+.side{z-index:120!important}
+@media(max-width:699px){
+ .modal,.modal.on{padding:86px 10px 14px!important}
+ .card{width:100%!important;max-height:calc(100dvh - 100px)!important;padding:18px!important}
+}
