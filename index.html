@@ -530,7 +530,7 @@ const renderAqxMarketTicker=rows=>{
 const loadAqxMarketTicker=async()=>{
   try{
     const response=await fetch(AQX_MARKET_API+'/rest/v1/rpc/aqx_home_market_ticker',{
-      method:'GET',headers:{'apikey':AQX_MARKET_KEY,'Authorization':'Bearer '+AQX_MARKET_KEY},cache:'no-store'
+      method:'GET',headers:{'apikey':AQX_MARKET_KEY},cache:'no-store'
     });
     if(!response.ok)throw new Error('Market feed unavailable');
     const rows=await response.json();
