@@ -24,7 +24,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23b9a3f5'/><stop offset='.5' stop-color='%237a4df0'/><stop offset='1' stop-color='%234fc3f7'/></linearGradient></defs><rect width='64' height='64' rx='16' fill='url(%23g)'/><path d='M32 8 54 32 32 56 10 32Z' fill='none' stroke='white' stroke-width='3'/><text x='32' y='39' font-size='17' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'>AQX</text></svg>">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
 <!-- ===== الحماية (frame-src لأجل الخريطة الحية) ===== -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; font-src 'self'; frame-src https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://qxycgdtjzlebccrswwwc.supabase.co; font-src 'self'; frame-src https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"القرماني إكس AQX","alternateName":"ALQURMANI X","url":"https://www.example.com/","telephone":"+201027834695","address":{"@type":"PostalAddress","addressLocality":"Aswan","addressCountry":"EG"}},{"@type":"WebSite","name":"ALQURMANI X AQX","url":"https://www.example.com/","inLanguage":["ar","en"],"potentialAction":{"@type":"SearchAction","target":"https://www.example.com/#search","query-input":"required name=q"}}]}</script>
 <style>
@@ -505,8 +505,44 @@ $('#soc').innerHTML=`<a href="${waLink()}" target="_blank" rel="noopener norefer
 $('#wafoot').innerHTML=waHTML('wab');
 $('#fbk').innerHTML=[['⭐','قيّم تجربتك مع AQX','rate'],['📨','أرسل ملاحظاتك','feedback'],['💡','اقترح تطويرًا جديدًا','suggest'],['📊','شارك في استطلاعات الرأي','polls'],['🚩','أبلغ عن مشكلة في الموقع','report']].map(a=>`<li><a href="feedback-${a[2]}.html">${a[0]} ${a[1]}</a></li>`).join('');
 $('#prf').innerHTML=[['🌍','اللغة المفضلة','language'],['🕒','الدولة والمنطقة الزمنية','region'],['↔️','اتجاه العرض RTL / LTR','direction'],['🍪','إدارة ملفات تعريف الارتباط','cookies'],['🔔','تفضيلات الإشعارات','notifications'],['✨','المؤثرات والحركة','motion'],['♿','سهولة الوصول','accessibility']].map(a=>`<li><a href="preferences-${a[2]}.html">${a[0]} ${a[1]}</a></li>`).join('');
-const mkh=MK.map(m=>`<a href="market-${encodeURIComponent(m[0])}.html">${m[0]} <b>${m[1]}</b> <span class="${m[2]?'up':'dn'}">${m[2]?'▲':'▼'}</span></a>`).join('');
-$('#mk').innerHTML=`<span>📈 AQX LIVE MARKET · ${FLAG} ${cur} (${T('تجريبي','demo')})</span>`+mkh+mkh+mkh;
+/* ===== AQX market ticker: read-only feed from the existing market database ===== */
+const AQX_MARKET_API='https://qxycgdtjzlebccrswwwc.supabase.co';
+const AQX_MARKET_KEY='sb_publishable_MWDWFIDBPLOZT7xDRJRRfQ_sHTsLzvj';
+const AQX_MARKET_LABELS={
+  USDEGP:'USD / EGP',USDEUR:'USD / EUR',USDGBP:'USD / GBP',USDSAR:'USD / SAR',USDJPY:'USD / JPY',
+  XAUUSD:T('الذهب','Gold'),XAGUSD:T('الفضة','Silver'),XPTUSD:T('البلاتين','Platinum'),XPDUSD:T('البلاديوم','Palladium')
+};
+const renderAqxMarketTicker=rows=>{
+  const items=rows.map(r=>{
+    const value=Number(r.price),change=Number(r.change_pct),validChange=Number.isFinite(change);
+    const price=Number.isFinite(value)?value.toLocaleString(AR?'ar-EG':'en-US',{maximumFractionDigits:r.asset_type==='forex'?4:2}):'—';
+    const changeText=validChange?(change>0?'+':'')+change.toFixed(2)+'%':'—';
+    const cls=validChange?(change>=0?'up':'dn'):'';
+    const arrow=validChange?(change>0?'▲':change<0?'▼':'↔'):'';
+    const label=AQX_MARKET_LABELS[r.symbol]||r.symbol;
+    const stamp=r.observed_at?new Date(r.observed_at).toLocaleString(AR?'ar-EG':'en-US'):'';
+    const hint=[r.display_name||label,r.provider_code||'AQX',stamp].filter(Boolean).join(' · ');
+    return `<a href="market-${encodeURIComponent(r.symbol)}.html" title="${esc(hint)}" data-say="${esc(label)}"><span>${esc(label)}</span> <b>${esc(price)} ${esc(r.currency_code||'')}</b> <span class="${cls}">${arrow} ${esc(changeText)}</span></a>`;
+  }).join('');
+  const head=`<span>📈 AQX MARKET · ${T('بيانات مباشرة من قاعدة السوق','Market database feed')}</span>`;
+  $('#mk').innerHTML=head+items+items+items;
+};
+const loadAqxMarketTicker=async()=>{
+  try{
+    const response=await fetch(AQX_MARKET_API+'/rest/v1/rpc/aqx_home_market_ticker',{
+      method:'POST',headers:{'Content-Type':'application/json','apikey':AQX_MARKET_KEY,'Authorization':'Bearer '+AQX_MARKET_KEY},
+      body:'{}',cache:'no-store'
+    });
+    if(!response.ok)throw new Error('Market feed unavailable');
+    const rows=await response.json();
+    if(!Array.isArray(rows)||!rows.length)throw new Error('No market rows');
+    renderAqxMarketTicker(rows);
+  }catch(error){
+    $('#mk').innerHTML=`<span>⚠️ AQX MARKET · ${T('بيانات السوق غير متاحة حالياً','Market data temporarily unavailable')}</span>`;
+  }
+};
+loadAqxMarketTicker();
+setInterval(loadAqxMarketTicker,60000);
 
 /* ================= شريط البنوك والمحافظ بالشعارات ================= */
 const tx=(t,sz,f,y=30,x='')=>`<text x="24" y="${y}" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="${sz}" fill="${f}" ${x}>${t}</text>`;
