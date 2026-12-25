@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17122d"><meta name="description" content="حاسبة AQX لمعرفة أسعار الذهب والفضة والبلاتين والبلاديوم حسب الوزن والعيار والعملة.">
+<title>AQX | حاسبة أسعار المعادن والأوزان</title>
+<style>
+:root{--bg:#111027;--panel:#1d1938;--line:#40365f;--violet:#a78bfa;--cyan:#62d9e8;--text:#f8f6ff;--muted:#b9b2d0;--gold:#e7c779}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#463477 0,transparent 48%),linear-gradient(145deg,#111027,#171832 65%,#102c3a);color:var(--text);font-family:system-ui,Tahoma,Arial,sans-serif;line-height:1.65}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit}button{cursor:pointer}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px max(4vw,16px);border-bottom:1px solid #ffffff16;background:#17142ee8;position:sticky;top:0;z-index:5;backdrop-filter:blur(16px)}
+.logo{font-weight:950;letter-spacing:2px;color:var(--violet);font-size:1.35rem}.logo span{color:var(--cyan)}nav{display:flex;gap:9px;flex-wrap:wrap}.navbtn,.btn{border:1px solid var(--line);border-radius:12px;padding:9px 15px;background:#282244;color:var(--text);font-weight:750}.btn.primary{border:0;background:linear-gradient(120deg,#7959d7,#3c9eb9)}
+main{width:min(1120px,92vw);margin:auto;padding:28px 0 70px}.hero{text-align:center;padding:25px 10px}.eyebrow{color:var(--cyan);font-weight:850;letter-spacing:1px}.hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.2;margin:8px 0}.hero p{max-width:760px;margin:0 auto;color:var(--muted)}
+.panel{background:linear-gradient(145deg,#211d3eeb,#1a2037ee);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 18px 55px #07071844;margin:16px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field label{display:block;color:#dcd5f0;font-size:.9rem;margin:0 0 7px}.field input,.field select{width:100%;min-height:49px;padding:11px 13px;border-radius:13px;border:1px solid #51466e;background:#12132a;color:var(--text);outline:none}.field input:focus,.field select:focus{border-color:var(--cyan)}
+.result{margin-top:18px;padding:22px;border-radius:18px;background:linear-gradient(120deg,#34294f,#163a4b);border:1px solid #79659f;text-align:center}.result small{color:#d2c8ec}.result strong{display:block;font-size:clamp(2rem,6vw,3.2rem);color:#fff;direction:ltr;overflow-wrap:anywhere}.sub{color:#d8d0e9;direction:ltr}
+.metals{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.metal{border:1px solid var(--line);border-radius:17px;padding:16px;background:#211d3d}.metal .symbol{font-size:1.6rem}.metal strong{display:block;font-size:1.4rem;direction:ltr}.metal small{color:var(--muted)}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:15px;margin-top:18px}table{width:100%;border-collapse:collapse;min-width:480px}th,td{padding:12px 14px;text-align:right;border-bottom:1px solid #ffffff14}th{background:#292345;color:#e6dcff}td:nth-child(n+2){direction:ltr;text-align:left;font-variant-numeric:tabular-nums}tr:last-child td{border-bottom:0}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.status{margin:12px 0;padding:10px 13px;border-radius:12px;background:#282342;color:#e7e0f8;font-size:.9rem}.status.error{border:1px solid #8e4758;color:#ffc0ca}.status.ok{border:1px solid #39785f;color:#baf1d7}.hint{color:var(--muted);font-size:.88rem}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.sectionhead h2{margin:0;font-size:1.25rem}
+footer{text-align:center;color:#948ba9;padding:24px;border-top:1px solid #ffffff16;font-size:.85rem}
+@media(max-width:650px){header{align-items:flex-start;flex-direction:column}.grid{grid-template-columns:1fr}.panel{padding:16px}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="https://alqurmanix.com/">AQX <span>TOOLS</span></a><nav><a class="navbtn" href="https://alqurmanix.com/">الرئيسية</a><a class="navbtn" href="currency-converter.html">تحويل العملات</a></nav></header>
+<main>
+<section class="hero"><div class="eyebrow">AQX • PRECIOUS METALS LAB</div><h1>حاسبة أسعار المعادن</h1><p>اعرف قيمة أي كمية من الذهب أو الفضة أو البلاتين أو البلاديوم، من أجزاء الجرام إلى الكيلوجرام والأوزان العالمية الشائعة.</p></section>
+<section class="panel">
+<div class="grid">
+<div class="field"><label for="metal">اختر المعدن</label><select id="metal"><option value="XAUUSD">🥇 الذهب Gold</option><option value="XAGUSD">🥈 الفضة Silver</option><option value="XPTUSD">⚪ البلاتين Platinum</option><option value="XPDUSD">🔘 البلاديوم Palladium</option></select></div>
+<div class="field"><label for="currency">عملة عرض السعر</label><select id="currency"></select></div>
+<div class="field"><label for="quantity">الكمية</label><input id="quantity" type="number" min="0" step="any" value="1" inputmode="decimal"></div>
+<div class="field"><label for="unit">وحدة الوزن</label><select id="unit"></select></div>
+<div class="field" id="purityField"><label for="purity">العيار / النقاوة</label><select id="purity"></select></div>
+</div>
+<div class="result" aria-live="polite"><small id="resultTitle">القيمة التقديرية للكمية</small><strong id="total">—</strong><div class="sub" id="unitPrice">—</div></div>
+<div class="actions"><button class="btn primary" id="refresh" type="button">تحديث أسعار المعادن</button><button class="btn" id="copy" type="button">نسخ السعر</button></div>
+<div class="status" id="status" role="status">جارٍ تحميل أسعار المعادن…</div>
+<p class="hint">الأسعار المرجعية في قاعدة بيانات AQX مسجلة للأونصة الترويسية (Troy Ounce = 31.1034768 g). الحساب لا يشمل المصنعية أو الضرائب أو فروق البيع والشراء.</p>
+</section>
+<section class="panel"><div class="sectionhead"><h2>أسعار المعدن حسب وحدات الوزن</h2><span class="hint" id="tableCurrency"></span></div><div class="tablewrap"><table><thead><tr><th>وحدة الوزن</th><th>ما يعادلها بالجرام</th><th>السعر</th></tr></thead><tbody id="weightRows"><tr><td colspan="3">جارٍ تحميل البيانات…</td></tr></tbody></table></div></section>
+<section class="panel"><div class="sectionhead"><h2>أسعار المعادن الأربعة</h2><span class="hint" id="stamp"></span></div><div class="metals" id="metalCards"></div></section>
+</main>
+<footer>© AQX — أدوات مالية ذكية</footer>
+<script>
+const API='https://qxycgdtjzlebccrswwwc.supabase.co',KEY='sb_publishable_MWDWFIDBPLOZT7xDRJRRfQ_sHTsLzvj',OZ=31.1034768;
+const $=id=>document.getElementById(id),fmt=(n,d=4)=>Number(n).toLocaleString('en-US',{maximumFractionDigits:d});
+const metalInfo={XAUUSD:{name:'الذهب',icon:'🥇'},XAGUSD:{name:'الفضة',icon:'🥈'},XPTUSD:{name:'البلاتين',icon:'⚪'},XPDUSD:{name:'البلاديوم',icon:'🔘'}};
+const units=[['mg','مليجرام (mg)',0.001],['g','جرام (g)',1],['kg','كيلوجرام (kg)',1000],['troy_oz','أونصة ترويسية (ozt)',OZ],['oz','أونصة عادية (oz)',28.349523125],['tola','تولة (Tola)',11.6638038],['baht','بات تايلاندي (Baht)',15.244],['dwt','بنس وزن (Pennyweight)',1.55517384],['grain','جرين (Grain)',0.06479891]];
+const currencies=[['USD','دولار أمريكي'],['EGP','جنيه مصري'],['EUR','يورو'],['GBP','جنيه إسترليني'],['SAR','ريال سعودي'],['AED','درهم إماراتي'],['KWD','دينار كويتي'],['QAR','ريال قطري'],['BHD','دينار بحريني'],['OMR','ريال عماني'],['JOD','دينار أردني'],['JPY','ين ياباني'],['CNY','يوان صيني'],['INR','روبية هندية'],['CAD','دولار كندي'],['AUD','دولار أسترالي'],['CHF','فرنك سويسري'],['TRY','ليرة تركية'],['MAD','درهم مغربي'],['TND','دينار تونسي'],['DZD','دينار جزائري'],['ZAR','راند جنوب أفريقي']];
+const puritySets={XAUUSD:[['24','24 قيراط (نقاء 999.9) ',1],['22','22 قيراط',22/24],['21','21 قيراط',21/24],['18','18 قيراط',18/24],['14','14 قيراط',14/24]],XAGUSD:[['999','فضة نقاء 999',.999],['925','فضة إسترليني 925',.925],['900','فضة 900',.9]],XPTUSD:[['999','بلاتين نقاء 999',.999],['950','بلاتين 950',.95]],XPDUSD:[['999','بلاديوم نقاء 999',.999],['950','بلاديوم 950',.95]]};
+const rates={USD:1},prices={};let stamps=[];
+async function rpc(name,body){const r=await fetch(API+'/rest/v1/rpc/'+name,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(body||{})});if(!r.ok)throw Error('تعذر قراءة قاعدة بيانات AQX ('+r.status+')');return r.json();}
+function status(t,k=''){ $('status').textContent=t;$('status').className='status '+k; }
+function init(){ $('currency').innerHTML=currencies.map(c=>'<option value="'+c[0]+'">'+c[0]+' — '+c[1]+'</option>').join('');$('unit').innerHTML=units.map(u=>'<option value="'+u[0]+'">'+u[1]+'</option>').join('');$('currency').value='USD';$('unit').value='g';setPurity();}
+function setPurity(){const m=$('metal').value;$('purity').innerHTML=puritySets[m].map(p=>'<option value="'+p[0]+'">'+p[1]+'</option>').join('');}
+function factor(){const m=$('metal').value,p=$('purity').value;return (puritySets[m].find(x=>x[0]===p)||[0,0,1])[2];}
+function pricePerGram(){const p=prices[$('metal').value];return p?Number(p.price)/OZ*factor():null;}
+function rateFor(c){return rates[c]||null;}
+function amountPrice(grams){const pg=pricePerGram(),r=rateFor($('currency').value);return pg===null||!r?null:pg*grams*r;}
+function render(){const m=$('metal').value,unit=units.find(u=>u[0]===$('unit').value),q=Number($('quantity').value),grams=unit?unit[2]*q:0,total=amountPrice(grams),pg=amountPrice(1);$('total').textContent=total===null?'غير متاح':fmt(total,Math.max(2,total<1?6:4))+' '+$('currency').value;$('unitPrice').textContent=pg===null?'سعر الجرام غير متاح':'سعر الجرام: '+fmt(pg,6)+' '+$('currency').value+' • '+fmt(q,6)+' '+(unit?unit[0]:'');$('resultTitle').textContent='القيمة التقديرية لـ '+fmt(q,6)+' '+(unit?unit[1]:'');$('tableCurrency').textContent='جميع الأسعار بـ '+$('currency').value;renderTable();renderCards();}
+function renderTable(){const m=$('metal').value,pg=amountPrice(1);$('weightRows').innerHTML=units.map(u=>{const v=pg===null?'—':fmt(pg*u[2],Math.max(4,pg*u[2]<1?7:4))+' '+$('currency').value;return '<tr><td>'+u[1]+'</td><td>'+fmt(u[2],8)+' g</td><td>'+v+'</td></tr>';}).join('');}
+function renderCards(){$('metalCards').innerHTML=Object.keys(metalInfo).map(k=>{const p=prices[k],r=rateFor($('currency').value),v=p&&r?Number(p.price)/OZ*r:null;return '<article class="metal"><div class="symbol">'+metalInfo[k].icon+'</div><b>'+metalInfo[k].name+'</b><strong>'+(v===null?'—':fmt(v,4)+' '+$('currency').value)+'</strong><small>سعر الأونصة الترويسية</small></article>';}).join('');}
+async function load(){status('جارٍ تحديث أسعار المعادن والعملات…');try{const rows=await rpc('aqx_home_market_ticker');for(const x of rows||[]){if(x.asset_type==='commodity'&&metalInfo[x.symbol])prices[x.symbol]={price:Number(x.price),observed_at:x.observed_at,currency:x.currency_code||'USD'};if(x.asset_type==='forex'&&String(x.symbol).startsWith('USD')&&Number(x.price)>0)rates[x.symbol.slice(3)]=Number(x.price);if(x.observed_at)stamps.push(x.observed_at);}
+const missing=currencies.map(c=>c[0]).filter(c=>!rates[c]&&c!=='USD');if(missing.length){try{const r=await fetch('https://api.frankfurter.dev/v1/latest?base=USD&symbols='+missing.join(','));if(r.ok){const j=await r.json();Object.assign(rates,j.rates||{});stamps.push(j.date);}}catch(e){}}
+if(!Object.keys(prices).length)throw Error('لا توجد أسعار معادن متاحة في قاعدة البيانات.');$('stamp').textContent='آخر تحديث: '+(stamps.sort().pop()||'—');status('تم تحميل الأسعار المتاحة.','ok');render();
+}catch(e){status(e.message||'تعذر تحميل الأسعار.','error');render();}}
+async function detect(){try{const r=await fetch('https://ipapi.co/json/');if(r.ok){const j=await r.json();if(j.currency&&currencies.some(c=>c[0]===j.currency))$('currency').value=j.currency;}}catch(e){}render();}
+['metal','currency','quantity','unit','purity'].forEach(id=>$(id).addEventListener('input',()=>{if(id==='metal')setPurity();render();}));
+$('refresh').addEventListener('click',load);
+$('copy').addEventListener('click',async()=>{const v=amountPrice(Number($('quantity').value)*units.find(u=>u[0]===$('unit').value)[2]);if(v===null)return status('لا يوجد سعر متاح للنسخ.','error');try{await navigator.clipboard.writeText(fmt(v,8)+' '+$('currency').value);status('تم نسخ السعر.','ok');}catch(e){status('تعذر النسخ من المتصفح.','error');}});
+init();load().then(detect);
+</script>
+</body></html>
