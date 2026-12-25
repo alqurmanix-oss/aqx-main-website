@@ -55,11 +55,14 @@ header a.b{padding:6px 12px;border-radius:20px;background:linear-gradient(135deg
 #px{position:absolute;top:8px;inset-inline-end:10px;background:none;border:0;color:#fff;font-size:1.1rem;cursor:pointer}
 #st{position:fixed;bottom:0;inset-inline:0;z-index:5;padding-bottom:env(safe-area-inset-bottom,0px);background:rgba(8,4,28,.85);backdrop-filter:blur(12px)}
 .bar{overflow:hidden;white-space:nowrap;border-top:1px solid #b9a3f533}
-.tr{display:inline-flex;gap:26px;padding:8px 0;animation:mq 45s linear infinite;--d:50%}
+.tr{display:inline-flex;gap:26px;padding:8px 0;animation:mq 75s linear infinite;--d:50%}
 [dir=ltr] .tr{--d:-50%}
 @keyframes mq{to{transform:translateX(var(--d))}}
 .bar:hover .tr{animation-play-state:paused}
 .up{color:#4be08b}.dn{color:#ff6b7a}
+#mk .mk-brand{font-weight:800;letter-spacing:.04em;margin-inline-end:10px}
+#mk a{display:inline-flex;align-items:center;gap:7px}
+#mk .mk-item-icon{font-size:1.12em;line-height:1;filter:drop-shadow(0 0 5px #b9a3f555)}
 #st footer{text-align:center;font-size:.72rem;opacity:.75;padding:6px;border-top:1px solid #b9a3f533}
 /* التبويبات */
 .tab{position:fixed;left:0;right:0;top:var(--th);bottom:var(--bh);overflow:auto;display:none;z-index:1;padding:22px 5vw 60px;scroll-behavior:smooth}
@@ -512,6 +515,7 @@ const AQX_MARKET_LABELS={
   USDEGP:'USD / EGP',USDEUR:'USD / EUR',USDGBP:'USD / GBP',USDSAR:'USD / SAR',USDJPY:'USD / JPY',
   XAUUSD:T('الذهب','Gold'),XAGUSD:T('الفضة','Silver'),XPTUSD:T('البلاتين','Platinum'),XPDUSD:T('البلاديوم','Palladium')
 };
+const AQX_MARKET_ICONS={USDEGP:'🇪🇬',USDEUR:'🇪🇺',USDGBP:'🇬🇧',USDSAR:'🇸🇦',USDJPY:'🇯🇵',XAUUSD:'🥇',XAGUSD:'🥈',XPTUSD:'⚪',XPDUSD:'🔘'};
 const renderAqxMarketTicker=rows=>{
   const items=rows.map(r=>{
     const value=Number(r.price),change=Number(r.change_pct),validChange=Number.isFinite(change);
@@ -522,9 +526,9 @@ const renderAqxMarketTicker=rows=>{
     const label=AQX_MARKET_LABELS[r.symbol]||r.symbol;
     const stamp=r.observed_at?new Date(r.observed_at).toLocaleString(AR?'ar-EG':'en-US'):'';
     const hint=[r.display_name||label,r.provider_code||'AQX',stamp].filter(Boolean).join(' · ');
-    return `<a href="market-${encodeURIComponent(r.symbol)}.html" title="${esc(hint)}" data-say="${esc(label)}"><span>${esc(label)}</span> <b>${esc(price)} ${esc(r.currency_code||'')}</b> <span class="${cls}">${arrow} ${esc(changeText)}</span></a>`;
+    return `<a href="market-${encodeURIComponent(r.symbol)}.html" title="${esc(hint)}" data-say="${esc(label)}"><span class="mk-item-icon" aria-hidden="true">${AQX_MARKET_ICONS[r.symbol]||'📌'}</span><span>${esc(label)}</span> <b>${esc(price)} ${esc(r.currency_code||'')}</b> <span class="${cls}">${arrow} ${esc(changeText)}</span></a>`;
   }).join('');
-  const head=`<span>📈 AQX MARKET · ${T('بيانات مباشرة من قاعدة السوق','Market database feed')}</span>`;
+  const head=`<span class="mk-brand">📊 AQX MARKET</span>`;
   $('#mk').innerHTML=head+items+items+items;
 };
 const loadAqxMarketTicker=async()=>{
