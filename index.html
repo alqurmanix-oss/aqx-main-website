@@ -470,8 +470,79 @@ const rPass=()=>{
 const IDX=[];Object.keys(D).forEach(k=>D[k][7].forEach(i=>IDX.push([i[0],i[1],i[3]||'',`${k}-${i[2]}.html`])));S.forEach(a=>IDX.push([a[0],AR?a[1]:a[2],'','#'+a[3]]));
 const rSearch=()=>{$('#p-search').innerHTML=`${hd('search')}<p class="tg">${T('ابحث في كل أقسام AQX من مكان واحد.','Search everything in AQX.')}</p><div class="sbx"><input class="in" id="qs" placeholder="${T('🔎 اكتب ما تبحث عنه…','🔎 Type to search…')}" maxlength="60" autocomplete="off" aria-label="search"><div id="qr"></div></div>`;const q=$('#qs');q.focus()};
 const doSearch=v=>{v=v.trim().toLowerCase();$('#qr').innerHTML=v?IDX.filter(x=>(x[1]+' '+x[2]).toLowerCase().includes(v)).slice(0,30).map(x=>`<a class="rs" href="${x[3]}" data-say="${esc(x[1])}"><span class="e" style="font-size:1.5rem">${x[0]}</span><span><b>${esc(x[1])}</b><br><small>${esc(x[2])}</small></span></a>`).join('')||`<p>${T('لا نتائج.','No results.')}</p>`:''};
-const MK=[['USD','48.2',1],['EUR','52.1',0],['GBP','61.3',1],['SAR','12.8',1],['ذهب 24','—',1],['ذهب 21','—',0],['ذهب 18','—',1],['أوقية الذهب','—',1],['الفضة','—',0]]; // قيم تجريبية — اربطها بمصدر أسعار فعلي
-const rPrices=()=>{$('#p-prices').innerHTML=`${hd('prices')}<p class="tg">${T('عملتك المحلية:','Your currency:')} <b>${FLAG} ${cur}</b> · ${T('القيم تجريبية لحين ربط مصدر أسعار فعلي.','Sample values until a live feed is connected.')}</p><div class="tm">${MK.map((m,n)=>`<a class="r" href="market-${encodeURIComponent(m[0])}.html" data-say="${esc(m[0])}"><b>${esc(m[0])}</b><span>${m[1]}</span><span class="${m[2]?'up':'dn'}">${m[2]?'▲':'▼'}</span><span class="bars">${[0,1,2,3,4,5,6,7,8,9].map(j=>`<i style="height:${25+((n*41+j*29)%75)}%"></i>`).join('')}</span></a>`).join('')}</div>`};
+let priceRequest=0;
+const priceItems=[['USD','USD'],['EUR','EUR'],['GBP','GBP'],['SAR','SAR'],['ذهب 24','GOLD24'],['ذهب 21','GOLD21'],['ذهب 18','GOLD18'],['أوقية الذهب','XAUUSD'],['الفضة','XAGUSD']];
+const priceFlag=code=>/^[A-Z]{2}$/.test(code||'')?[...code].map(c=>String.fromCodePoint(127397+c.charCodeAt(0))).join(''):'🌍';
+const priceNumber=(v,locale)=>Number.isFinite(v)?new Intl.NumberFormat(locale,{minimumFractionDigits:2,maximumFractionDigits:2}).format(v):'—';
+const priceRpc=async(currency)=>{
+  const u=AQX_MARKET_API+'/rest/v1/rpc/aqx_market_fx_quote?p_base_currency=USD&p_quote_currency='+encodeURIComponent(currency);
+  const r=await fetch(u,{headers:{'apikey':AQX_MARKET_KEY},cache:'no-store'});
+  if(!r.ok)throw new Error('FX quote unavailable');
+  const a=await r.json();return Array.isArray(a)&&a.length?Number(a[0].rate):null;
+};
+const rPrices=async()=>{
+  const request=++priceRequest;
+  const fallbackCountry=RG||'US';
+  let countryCode=fallbackCountry,localCurrency=CUR[fallbackCountry]||'USD';
+  try{
+    const geoResponse=await fetch('https://ipapi.co/json/',{cache:'no-store'});
+    if(geoResponse.ok){
+      const geo=await geoResponse.json();
+      if(geo&&/^[A-Z]{2}$/.test(geo.country_code||''))countryCode=geo.country_code;
+      if(geo&&/^[A-Z]{3}$/.test(geo.currency||''))localCurrency=geo.currency;
+    }
+  }catch(e){}
+  const locale=AR?'ar-EG':(LNG[0]||'en-US');
+  let countryName=countryCode;
+  try{countryName=new Intl.DisplayNames([locale],{type:'region'}).of(countryCode)||countryCode}catch(e){}
+  const flag=priceFlag(countryCode);
+  $('#p-prices').innerHTML=`${hd('prices')}<p class="tg">${T('الدولة:','Country:')} <b>${flag} ${esc(countryName)}</b> · ${T('عملتك المحلية:','Local currency:')} <b>${esc(localCurrency)}</b></p><div class="tm">${priceItems.map(([label])=>`<a class="r" href="market-${encodeURIComponent(label)}.html" data-say="${esc(label)}"><b>${esc(label)}</b><span>—</span><span>↔</span><span class="bars">${[0,1,2,3,4,5,6,7,8,9].map(j=>`<i style="height:${25+((priceItems.findIndex(x=>x[0]===label)*41+j*29)%75)}%"></i>`).join('')}</span></a>`).join('')}</div>`;
+  try{
+    const [marketResponse,localRateRaw]=await Promise.all([
+      fetch(AQX_MARKET_API+'/rest/v1/rpc/aqx_home_market_ticker',{headers:{'apikey':AQX_MARKET_KEY},cache:'no-store'}),
+      localCurrency==='USD'?Promise.resolve(1):priceRpc(localCurrency).catch(()=>null)
+    ]);
+    if(!marketResponse.ok)throw new Error('Market data unavailable');
+    const marketRows=await marketResponse.json();
+    if(!Array.isArray(marketRows)||!marketRows.length)throw new Error('No market data');
+    const bySymbol=Object.fromEntries(marketRows.map(x=>[x.symbol,x]));
+    let localRate=Number(localRateRaw);
+    if(!Number.isFinite(localRate)||localRate<=0){
+      const reverse=localCurrency==='USD'?1:await (async()=>{try{const r=await fetch(AQX_MARKET_API+'/rest/v1/rpc/aqx_market_fx_quote?p_base_currency='+encodeURIComponent(localCurrency)+'&p_quote_currency=USD',{headers:{'apikey':AQX_MARKET_KEY},cache:'no-store'});if(!r.ok)return null;const a=await r.json();return Array.isArray(a)&&a.length&&Number(a[0].rate)>0?1/Number(a[0].rate):null}catch(e){return null}})();
+      localRate=reverse;
+    }
+    const quote=(symbol)=>Number(bySymbol[symbol]?.price);
+    const change=(symbol)=>Number(bySymbol[symbol]?.change_pct);
+    const usdEur=quote('USDEUR'),usdGbp=quote('USDGBP'),usdSar=quote('USDSAR');
+    const gold=quote('XAUUSD'),silver=quote('XAGUSD');
+    const gram24=Number.isFinite(gold)&&Number.isFinite(localRate)?gold*localRate/31.1034768:NaN;
+    const values={
+      USD:localRate,
+      EUR:Number.isFinite(usdEur)&&usdEur>0&&Number.isFinite(localRate)?localRate/usdEur:NaN,
+      GBP:Number.isFinite(usdGbp)&&usdGbp>0&&Number.isFinite(localRate)?localRate/usdGbp:NaN,
+      SAR:Number.isFinite(usdSar)&&usdSar>0&&Number.isFinite(localRate)?localRate/usdSar:NaN,
+      GOLD24:gram24,
+      GOLD21:gram24*21/24,
+      GOLD18:gram24*18/24,
+      XAUUSD:Number.isFinite(gold)&&Number.isFinite(localRate)?gold*localRate:NaN,
+      XAGUSD:Number.isFinite(silver)&&Number.isFinite(localRate)?silver*localRate:NaN
+    };
+    const changes={USD:change('USD'+localCurrency),EUR:change('USDEUR'),GBP:change('USDGBP'),SAR:change('USDSAR'),GOLD24:change('XAUUSD'),GOLD21:change('XAUUSD'),GOLD18:change('XAUUSD'),XAUUSD:change('XAUUSD'),XAGUSD:change('XAGUSD')};
+    const html=priceItems.map(([label,key],n)=>{
+      const value=values[key],pct=changes[key],valid=Number.isFinite(pct);
+      const direction=valid?(pct>0?'▲':pct<0?'▼':'↔'):'↔';
+      const cls=valid?(pct>=0?'up':'dn'):'';
+      const stamp=bySymbol[key]?.observed_at||bySymbol[key==='GOLD24'||key==='GOLD21'||key==='GOLD18'?'XAUUSD':key]?.observed_at||'';
+      const source=bySymbol[key]?.provider_code||'Frankfurter · AQX';
+      return `<a class="r" href="market-${encodeURIComponent(label)}.html" title="${esc([source,stamp].filter(Boolean).join(' · '))}" data-say="${esc(label)}"><b>${esc(label)}</b><span>${priceNumber(value,locale)} ${esc(localCurrency)}</span><span class="${cls}">${direction}</span><span class="bars">${[0,1,2,3,4,5,6,7,8,9].map(j=>`<i style="height:${25+((n*41+j*29)%75)}%"></i>`).join('')}</span></a>`;
+    }).join('');
+    if(request!==priceRequest)return;
+    $('#p-prices').innerHTML=`${hd('prices')}<p class="tg">${T('الدولة:','Country:')} <b>${flag} ${esc(countryName)}</b> · ${T('عملتك المحلية:','Local currency:')} <b>${esc(localCurrency)}</b></p><div class="tm">${html}</div>`;
+  }catch(error){
+    if(request!==priceRequest)return;
+    $('#p-prices').innerHTML=`${hd('prices')}<p class="tg">${T('الدولة:','Country:')} <b>${flag} ${esc(countryName)}</b> · ${T('عملتك المحلية:','Local currency:')} <b>${esc(localCurrency)}</b> · ${T('تعذر تحديث الأسعار حالياً.','Prices are temporarily unavailable.')}</p><div class="tm">${priceItems.map(([label],n)=>`<a class="r" href="market-${encodeURIComponent(label)}.html" data-say="${esc(label)}"><b>${esc(label)}</b><span>—</span><span>↔</span><span class="bars">${[0,1,2,3,4,5,6,7,8,9].map(j=>`<i style="height:${25+((n*41+j*29)%75)}%"></i>`).join('')}</span></a>`).join('')}</div>`;
+  }
+};
 const rAssist=()=>{$('#p-assistant').innerHTML=`${hd('assistant')}<p class="tg">${T('مساعد صوتي أنثوي ينطق اسم أي عنصر تضغط عليه، بلغتك تلقائيًا.','A female voice assistant that reads what you tap, in your language.')}</p><div class="vb">${Array.from({length:28},(_,i)=>`<i style="animation-delay:${(i*.07).toFixed(2)}s"></i>`).join('')}</div><div class="vc"><p>${T('اللغة المكتشفة:','Detected language:')} <b>${AR?'العربية (مصري)':'English'}</b> ${FLAG}</p><button class="btn" id="vtg">${vOn?T('🔊 المساعد يعمل','🔊 Assistant on'):T('🔇 المساعد متوقف','🔇 Assistant off')}</button><label>${T('الصوت','Voice')}<select id="vsel"></select></label><label>${T('السرعة','Speed')}<input type="range" id="vrt" min="0.6" max="1.3" step="0.02" value="${vRate}"></label><button class="btn o" id="vts">${T('جرّب الصوت','Test voice')}</button></div>`;fillV()};
 const fillV=()=>{const s=$('#vsel');if(!s||!window.speechSynthesis)return;const vs=speechSynthesis.getVoices().filter(v=>v.lang.slice(0,2).toLowerCase()==(AR?'ar':'en'));s.innerHTML=`<option value="">${T('تلقائي (أفضل صوت أنثوي)','Auto (best female voice)')}</option>`+vs.map(v=>`<option value="${esc(v.name)}" ${v.name==vName?'selected':''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('')};
 if(window.speechSynthesis)speechSynthesis.addEventListener('voiceschanged',()=>{if(tab=='assistant')fillV()});
