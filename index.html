@@ -507,7 +507,7 @@ $('#fbk').innerHTML=[['⭐','قيّم تجربتك مع AQX','rate'],['📨','أ
 $('#prf').innerHTML=[['🌍','اللغة المفضلة','language'],['🕒','الدولة والمنطقة الزمنية','region'],['↔️','اتجاه العرض RTL / LTR','direction'],['🍪','إدارة ملفات تعريف الارتباط','cookies'],['🔔','تفضيلات الإشعارات','notifications'],['✨','المؤثرات والحركة','motion'],['♿','سهولة الوصول','accessibility']].map(a=>`<li><a href="preferences-${a[2]}.html">${a[0]} ${a[1]}</a></li>`).join('');
 /* ===== AQX market ticker: read-only feed from the existing market database ===== */
 const AQX_MARKET_API='https://qxycgdtjzlebccrswwwc.supabase.co';
-const AQX_MARKET_KEY='sb_publishable_MWDWFIDBPLOZT7xDRJRRfQ_sHTsLzvj';
+const AQX_MARKET_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF4eWNnZHRqemxlYmNjcnN3d3djIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0Mjk5NTMsImV4cCI6MjExMjAwNTk1M30.QqJBGaMtUGpQ_BbDrOLSp2vdZAfPMOK3x79_H9KEt4Y';
 const AQX_MARKET_LABELS={
   USDEGP:'USD / EGP',USDEUR:'USD / EUR',USDGBP:'USD / GBP',USDSAR:'USD / SAR',USDJPY:'USD / JPY',
   XAUUSD:T('الذهب','Gold'),XAGUSD:T('الفضة','Silver'),XPTUSD:T('البلاتين','Platinum'),XPDUSD:T('البلاديوم','Palladium')
@@ -530,8 +530,7 @@ const renderAqxMarketTicker=rows=>{
 const loadAqxMarketTicker=async()=>{
   try{
     const response=await fetch(AQX_MARKET_API+'/rest/v1/rpc/aqx_home_market_ticker',{
-      method:'POST',headers:{'Content-Type':'application/json','apikey':AQX_MARKET_KEY,'Authorization':'Bearer '+AQX_MARKET_KEY},
-      body:'{}',cache:'no-store'
+      method:'GET',headers:{'apikey':AQX_MARKET_KEY,'Authorization':'Bearer '+AQX_MARKET_KEY},cache:'no-store'
     });
     if(!response.ok)throw new Error('Market feed unavailable');
     const rows=await response.json();
