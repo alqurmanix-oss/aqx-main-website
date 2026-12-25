@@ -1,1 +1,1 @@
-<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>AQX Currency Converter</title><h1>محول العملات AQX</h1><script>document.querySelector('h1').textContent='محول العملات العالمي';</script></html>
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>AQX</title><h1 id="v">AQX</h1><script>fetch('https://qxycgdtjzlebccrswwwc.supabase.co/rest/v1/rpc/aqx_home_market_ticker',{method:'POST'}).then(r=>r.json()).then(x=>document.getElementById('v').textContent=JSON.stringify(x));</script></html>
