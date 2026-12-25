@@ -475,10 +475,12 @@ const priceItems=[['USD','USD'],['EUR','EUR'],['GBP','GBP'],['SAR','SAR'],['ذه
 const priceFlag=code=>/^[A-Z]{2}$/.test(code||'')?[...code].map(c=>String.fromCodePoint(127397+c.charCodeAt(0))).join(''):'🌍';
 const priceNumber=(v,locale)=>Number.isFinite(v)?new Intl.NumberFormat(locale,{minimumFractionDigits:2,maximumFractionDigits:2}).format(v):'—';
 const priceRpc=async(currency)=>{
-  const u=AQX_MARKET_API+'/rest/v1/rpc/aqx_market_fx_quote?p_base_currency=USD&p_quote_currency='+encodeURIComponent(currency);
-  const r=await fetch(u,{headers:{'apikey':AQX_MARKET_KEY},cache:'no-store'});
+  const r=await fetch(AQX_MARKET_API+'/rest/v1/rpc/aqx_market_fx_quote',{
+    method:'POST',headers:{'apikey':AQX_MARKET_KEY,'Content-Type':'application/json'},
+    body:JSON.stringify({p_base_currency:'USD',p_quote_currency:currency}),cache:'no-store'
+  });
   if(!r.ok)throw new Error('FX quote unavailable');
-  const a=await r.json();return Array.isArray(a)&&a.length?Number(a[0].rate):null;
+  const a=await r.json();return Array.isArray(a)&&a.length&&Number(a[0].rate)>0?Number(a[0].rate):null;
 };
 const rPrices=async()=>{
   const request=++priceRequest;
@@ -498,21 +500,20 @@ const rPrices=async()=>{
   const flag=priceFlag(countryCode);
   $('#p-prices').innerHTML=`${hd('prices')}<p class="tg">${T('الدولة:','Country:')} <b>${flag} ${esc(countryName)}</b> · ${T('عملتك المحلية:','Local currency:')} <b>${esc(localCurrency)}</b></p><div class="tm">${priceItems.map(([label])=>`<a class="r" href="market-${encodeURIComponent(label)}.html" data-say="${esc(label)}"><b>${esc(label)}</b><span>—</span><span>↔</span><span class="bars">${[0,1,2,3,4,5,6,7,8,9].map(j=>`<i style="height:${25+((priceItems.findIndex(x=>x[0]===label)*41+j*29)%75)}%"></i>`).join('')}</span></a>`).join('')}</div>`;
   try{
-    const [marketResponse,localRateRaw]=await Promise.all([
-      fetch(AQX_MARKET_API+'/rest/v1/rpc/aqx_home_market_ticker',{headers:{'apikey':AQX_MARKET_KEY},cache:'no-store'}),
-      localCurrency==='USD'?Promise.resolve(1):priceRpc(localCurrency).catch(()=>null)
-    ]);
+    const marketResponse=await fetch(AQX_MARKET_API+'/rest/v1/rpc/aqx_home_market_ticker',{headers:{'apikey':AQX_MARKET_KEY},cache:'no-store'});
     if(!marketResponse.ok)throw new Error('Market data unavailable');
     const marketRows=await marketResponse.json();
     if(!Array.isArray(marketRows)||!marketRows.length)throw new Error('No market data');
     const bySymbol=Object.fromEntries(marketRows.map(x=>[x.symbol,x]));
-    let localRate=Number(localRateRaw);
-    if(!Number.isFinite(localRate)||localRate<=0){
-      const reverse=localCurrency==='USD'?1:await (async()=>{try{const r=await fetch(AQX_MARKET_API+'/rest/v1/rpc/aqx_market_fx_quote?p_base_currency='+encodeURIComponent(localCurrency)+'&p_quote_currency=USD',{headers:{'apikey':AQX_MARKET_KEY},cache:'no-store'});if(!r.ok)return null;const a=await r.json();return Array.isArray(a)&&a.length&&Number(a[0].rate)>0?1/Number(a[0].rate):null}catch(e){return null}})();
-      localRate=reverse;
-    }
     const quote=(symbol)=>Number(bySymbol[symbol]?.price);
     const change=(symbol)=>Number(bySymbol[symbol]?.change_pct);
+    let localRate=localCurrency==='USD'?1:quote('USD'+localCurrency);
+    if(!Number.isFinite(localRate)||localRate<=0)localRate=await priceRpc(localCurrency).catch(()=>null);
+    if(!Number.isFinite(localRate)||localRate<=0){
+      const reverse=await (async()=>{try{const r=await fetch(AQX_MARKET_API+'/rest/v1/rpc/aqx_market_fx_quote',{method:'POST',headers:{'apikey':AQX_MARKET_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_base_currency:localCurrency,p_quote_currency:'USD'}),cache:'no-store'});if(!r.ok)return null;const a=await r.json();return Array.isArray(a)&&a.length&&Number(a[0].rate)>0?1/Number(a[0].rate):null}catch(e){return null}})();
+      localRate=reverse;
+    }
+    if(!Number.isFinite(localRate)||localRate<=0)throw new Error('Local currency rate unavailable');
     const usdEur=quote('USDEUR'),usdGbp=quote('USDGBP'),usdSar=quote('USDSAR');
     const gold=quote('XAUUSD'),silver=quote('XAGUSD');
     const gram24=Number.isFinite(gold)&&Number.isFinite(localRate)?gold*localRate/31.1034768:NaN;
