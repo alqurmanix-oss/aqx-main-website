@@ -184,46 +184,21 @@ h2.t{font-size:clamp(1.6rem,4vw,2.6rem);margin:0 0 6px;text-shadow:0 0 24px #7a4
 #gb{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));inset-inline-end:16px;background:rgba(255,255,255,.18);border:1px solid #fff8;color:#fff;border-radius:30px;padding:8px 16px;cursor:pointer}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 
-/* AQX navigation visibility: reserve a permanent top navigation row on every inner tab */
-/* محفوظاتي فقط: تثبيت شريط التبويبات أعلى الشاشة */
+/* محفوظاتي فقط: شريط التبويبات العلوي */
 body.saved-view #dock{
-  display:flex!important;visibility:visible!important;opacity:1!important;
-  position:fixed!important;top:env(safe-area-inset-top,0px)!important;
-  left:0!important;right:0!important;width:100%!important;
-  height:56px!important;min-height:56px!important;max-height:56px!important;
-  box-sizing:border-box!important;align-items:center!important;
-  overflow-x:auto!important;overflow-y:hidden!important;
-  z-index:2147483000!important;pointer-events:auto!important;
+ display:flex!important;visibility:visible!important;opacity:1!important;
+ position:fixed!important;top:env(safe-area-inset-top,0px)!important;
+ left:0!important;right:0!important;width:100%!important;
+ height:56px!important;min-height:56px!important;max-height:56px!important;
+ box-sizing:border-box!important;align-items:center!important;
+ overflow-x:auto!important;overflow-y:hidden!important;
+ z-index:2147483000!important;pointer-events:auto!important;
+ background:rgba(10,5,35,.98)!important;
+ border-bottom:1px solid rgba(185,163,245,.45)!important;
 }
+body.saved-view #dock a{color:#fff!important;background:rgba(20,10,60,.92)!important;flex:none!important}
+body.saved-view #dock a.on{background:linear-gradient(135deg,#7a4df0,#4fc3f7)!important;color:#fff!important}
 body.saved-view .tab{top:calc(env(safe-area-inset-top,0px) + 56px)!important}
-
-body:not(.hm) #dock{
-  display:flex!important;
-  visibility:visible!important;
-  opacity:1!important;
-  position:fixed!important;
-  top:env(safe-area-inset-top,0px)!important;
-  inset-inline:0!important;
-  width:100%!important;
-  height:56px!important;
-  min-height:56px!important;
-  max-height:56px!important;
-  box-sizing:border-box!important;
-  align-items:center!important;
-  overflow-x:auto!important;
-  overflow-y:hidden!important;
-  z-index:10000!important;
-  pointer-events:auto!important;
-  background:rgba(10,5,35,.98)!important;
-  border-bottom:1px solid rgba(185,163,245,.45)!important;
-  backdrop-filter:blur(14px)!important;
-  -webkit-backdrop-filter:blur(14px)!important;
-}
-body:not(.hm) .tab{
-  top:calc(env(safe-area-inset-top,0px) + 56px)!important;
-}
-body:not(.hm) #dock a{color:#fff!important;background:rgba(20,10,60,.92)!important;flex:none!important}
-body:not(.hm) #dock a.on{background:linear-gradient(135deg,#7a4df0,#4fc3f7)!important;color:#fff!important}
 
 </style>
 <style id="home-v2">
@@ -772,6 +747,15 @@ const show=k=>{
   if(!$('#p-'+k))k='home';tab=k;addV(k);
   document.body.classList.toggle('hm',k=='home');
   document.body.classList.toggle('saved-view',k=='saved');
+  const dock=$('#dock');
+  if(k=='saved'){
+    ['display','visibility','opacity','position','top','left','right','width','height','min-height','max-height','box-sizing','align-items','overflow-x','overflow-y','z-index','pointer-events','background','border-bottom'].forEach(p=>dock.style.setProperty(p,({display:'flex',visibility:'visible',opacity:'1',position:'fixed',top:'env(safe-area-inset-top,0px)',left:'0',right:'0',width:'100%',height:'56px','min-height':'56px','max-height':'56px','box-sizing':'border-box','align-items':'center','overflow-x':'auto','overflow-y':'hidden','z-index':'2147483000','pointer-events':'auto',background:'rgba(10,5,35,.98)','border-bottom':'1px solid rgba(185,163,245,.45)'})[p],'important'));
+    $('.tab').forEach(t=>t.style.setProperty('top','calc(env(safe-area-inset-top,0px) + 56px)','important'));
+  }else if(document.body.classList.contains('saved-view')||dock.dataset.savedFix==='1'){
+    dock.removeAttribute('style');$('.tab').forEach(t=>t.style.removeProperty('top'));
+  }
+  dock.dataset.savedFix='1';
+
   $$('.tab').forEach(e=>e.classList.toggle('on',e.id=='p-'+k));
   $$('#dock a').forEach(a=>{const on=a.dataset.k==k;a.classList.toggle('on',on);if(on)a.scrollIntoView({inline:'center',block:'nearest'})});
   $$('.lb').forEach(b=>b.style.display='none');$('#c').style.visibility=k=='eco'?'visible':'hidden';
