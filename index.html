@@ -456,18 +456,7 @@ contact:(k,d)=>`<div class="ct"><div>${d[7].map(i=>cd(k,i)).join('')}<p>📍 ${T
 warm:(k,d)=>`<div class="g wm">${d[7].map(i=>cd(k,i)).join('')}</div>`,
 path:(k,d)=>d[7].map((i,n)=>`<a class="stp" href="${k}-${i[2]}.html" data-say="${esc(i[1])}"><span class="e" style="font-size:2rem">${i[0]}</span><span style="flex:1"><b>${esc(i[1])}</b><br><small>${esc(i[3])} · ${T('المرحلة','Stage')} ${n+1}</small><div class="b2"><i data-w="${(n+1)*16}"></i></div></span></a>`).join(''),
 feed:(k,d)=>`<div class="fd">${d[7].map(i=>`<a class="post" href="${k}-${i[2]}.html" data-say="${esc(i[1])}"><span class="av">${i[0]}</span><span><b>${esc(i[1])}</b><br><small>${esc(i[3])}</small></span></a>`).join('')}</div>`,
-vault:()=>`<div id="aqxSavedGuest" style="width:100%;max-width:1180px;margin:0 auto;padding:8px 0 34px">
- <div style="text-align:center;padding:18px 14px 22px;border:1px solid #e5dcff;border-radius:26px;background:radial-gradient(circle at 15% 0%,#fff 0,transparent 46%),linear-gradient(135deg,#fff,#f1f7ff);box-shadow:0 16px 42px #59409a18">
-  <div style="font-size:30px">✨</div><h3 style="margin:4px 0;color:#5130a4;font-size:clamp(20px,4vw,28px)">مكتبتك المحفوظة</h3><p id="aqxSavedStatus" style="margin:4px 0 0;color:#665b82;line-height:1.8">اتصل بمكتبة الضيف لعرض محفوظاتك الحقيقية مباشرة.</p>
- </div>
- <iframe id="aqxSavedBridge" src="https://favorites.alqurmaniX.com/guest/embed.html?mode=bridge" title="الاتصال الآمن بمكتبة الضيف" loading="eager" referrerpolicy="strict-origin" allow="storage-access" style="display:block;width:100%;height:142px;margin:14px 0;border:0;border-radius:22px;background:transparent"></iframe>
- <div id="aqxSavedCards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin:18px 0"></div>
- <div id="aqxSavedSentinel" style="height:24px;text-align:center;color:#75699a"></div>
- <div id="aqxSavedEnd" hidden style="text-align:center;margin:28px auto 8px;padding:26px 16px;border:1px solid #e4d8ff;border-radius:28px;background:linear-gradient(145deg,#fff,#f2edff);box-shadow:0 14px 36px #59409a18">
-  <div style="font-size:42px;color:#20a36b">✓</div><h3 style="margin:8px 0;color:#5130a4">وصلت إلى نهاية محفوظاتك</h3><p style="color:#71658f;margin:0 0 16px">كل ما حفظته هنا في مكان واحد.</p><a href="https://favorites.alqurmaniX.com/guest/index.html" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:9px;padding:13px 24px;border-radius:28px;background:linear-gradient(120deg,#7a4df0,#4fc3f7);color:#fff;text-decoration:none;font-weight:800;box-shadow:0 8px 22px #7a4df044">📚 الدخول إلى مكتبتي</a>
- </div>
- <div class="g" id="vl" hidden></div>
-</div>`
+vault:()=>`<div class="guest-favorites-shell" style="width:100%;max-width:1480px;margin:0 auto"><iframe class="guest-favorites-frame" src="https://favorites.alqurmanix.com/guest/index.html" title="واجهة مفضلة الضيف من AQX Favorites" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="storage-access" style="display:block;width:100%;height:calc(100dvh - var(--th) - 170px);min-height:680px;max-height:1100px;border:1px solid rgba(122,77,240,.16);border-radius:24px;background:#f7f5ff;box-shadow:0 14px 38px rgba(36,20,71,.12)"></iframe><p style="text-align:center;margin:12px 0 18px;color:#d8cff2;font-size:12px"><a href="https://favorites.alqurmanix.com/guest/index.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">فتح المفضلة في نافذة مستقلة ↗</a></p><div class="g" id="vl" hidden></div></div>`
 };
 $('#app').insertAdjacentHTML('beforeend',Object.keys(D).map(k=>{const d=D[k];return `<section class="tab ${d[6]?'lt':''}" id="p-${k}" style="background:${d[5]}"><h2 class="t">${d[0]} ${esc(AR?d[1]:d[2])}</h2><p class="tg">${esc(d[3])}</p>${LY[d[4]](k,d)}</section>`}).join(''));
 const XS=[['passport','radial-gradient(circle at 70% 10%,#2a1766,#0a0620)',0],['search','linear-gradient(160deg,#fff,#ffeaf7,#e6f0ff)',1],['prices','linear-gradient(160deg,#06251d,#0a3d30)',0],['assistant','linear-gradient(160deg,#2b0a3d,#6b1d5c)',0],['journey','linear-gradient(160deg,#241a05,#5a4310)',0]];
@@ -482,58 +471,6 @@ const vault=()=>{const a=gS().filter(x=>Array.isArray(x)&&x.length==3&&/^[\w-]+\
 document.addEventListener('click',e=>{const b=e.target.closest('.sv');if(!b)return;const a=gS(),k=b.dataset.k,i=a.findIndex(x=>x.join('|')==k);i>=0?a.splice(i,1):a.push(k.split('|'));sS(a);mark();vault()});
 mark();vault();
 
-/* ================= محفوظاتي: قراءة مكتبة الضيف على دفعات ================= */
-let aqxSavedOffset=0,aqxSavedBusy=false,aqxSavedMore=true,aqxSavedObserver=null,aqxSavedConnected=false;
-const loadSavedGuest=()=>{
- const frame=$('#aqxSavedBridge'),status=$('#aqxSavedStatus'),cards=$('#aqxSavedCards'),sentinel=$('#aqxSavedSentinel'),end=$('#aqxSavedEnd');
- if(!frame||!status||!cards)return;
- aqxSavedOffset=0;aqxSavedBusy=false;aqxSavedMore=true;aqxSavedConnected=false;cards.replaceChildren();end.hidden=true;frame.style.display='block';status.textContent='اضغط «عرض محفوظاتي» داخل النافذة للسماح بالاتصال الآمن بمكتبتك.';
- if(aqxSavedObserver)aqxSavedObserver.disconnect();
- aqxSavedObserver=new IntersectionObserver(entries=>{if(entries.some(x=>x.isIntersecting))requestSavedPage()},{rootMargin:'260px'});
- aqxSavedObserver.observe(sentinel);
-};
-const requestSavedPage=()=>{
- const frame=$('#aqxSavedBridge'),status=$('#aqxSavedStatus');
- if(!aqxSavedConnected||aqxSavedBusy||!aqxSavedMore||!frame?.contentWindow)return;
- aqxSavedBusy=true;status.textContent='جارٍ تحميل خمس محفوظات…';
- frame.contentWindow.postMessage({type:'aqx-saved-load-page',offset:aqxSavedOffset},'https://favorites.alqurmaniX.com');
-};
-const finishSaved=()=>{
- const status=$('#aqxSavedStatus'),end=$('#aqxSavedEnd');
- status.textContent='تم عرض جميع المحفوظات.';
- end.hidden=false;$('#aqxSavedSentinel').textContent='';
- if(aqxSavedObserver)aqxSavedObserver.disconnect();
-};
-window.addEventListener('message',event=>{
- const frame=$('#aqxSavedBridge');
- if(!frame||event.origin!=='https://favorites.alqurmaniX.com'||event.source!==frame.contentWindow)return;
- const data=event.data||{};
- if(data.type==='aqx-saved-bridge-ready'){
-  aqxSavedConnected=true;frame.style.display='none';$('#aqxSavedStatus').textContent='تم الاتصال بمكتبتك. جارٍ عرض المحفوظات…';requestSavedPage();return;
- }
- if(data.type==='aqx-saved-error'){
-  aqxSavedBusy=false;$('#aqxSavedStatus').textContent=data.message||'تعذر تحميل المحفوظات.';return;
- }
- if(data.type!=='aqx-saved-items')return;
- aqxSavedBusy=false;
- const items=Array.isArray(data.items)?data.items:[];
- const host=$('#aqxSavedCards');
- items.forEach((item,index)=>{
-  const card=document.createElement('article');
-  card.style.cssText='position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:210px;padding:16px;border:1px solid #e4dcf7;border-radius:24px;background:linear-gradient(150deg,#fff,#f7f4ff);box-shadow:0 12px 30px #47317d12;transition:transform .2s,box-shadow .2s';
-  const top=document.createElement('div');top.style.cssText='display:flex;align-items:center;gap:10px;margin-bottom:12px';
-  const icon=document.createElement('span');icon.textContent=['✦','◇','✧','❖','✺'][((aqxSavedOffset+index)%5)];icon.style.cssText='display:grid;place-items:center;width:42px;height:42px;flex:none;border-radius:15px;background:linear-gradient(135deg,#eee6ff,#e3f5ff);color:#6544b7;font-size:23px';
-  const label=document.createElement('small');label.textContent='محفوظ '+(aqxSavedOffset+index+1);label.style.cssText='color:#8a7ba8;font-weight:700';
-  top.append(icon,label);
-  const title=document.createElement('b');title.textContent=item.title||item.url;title.style.cssText='font-size:16px;line-height:1.7;color:#30204f;overflow-wrap:anywhere;margin-bottom:8px';
-  const url=document.createElement('small');url.textContent=item.url;url.style.cssText='color:#887c9f;direction:ltr;text-align:left;overflow-wrap:anywhere;margin-bottom:16px';
-  const link=document.createElement('a');link.href=item.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='فتح المحفوظ ←';link.style.cssText='margin-top:auto;align-self:flex-start;text-decoration:none;font-weight:800;color:#6544b7;padding:8px 14px;border-radius:18px;background:#eee8ff';
-  card.append(top,title,url,link);host.append(card);
- });
- aqxSavedOffset+=items.length;aqxSavedMore=items.length===5&&data.hasMore!==false;
- $('#aqxSavedStatus').textContent=items.length?'يعرض '+aqxSavedOffset+' من محفوظاتك.':'لا توجد محفوظات في مكتبتك حتى الآن.';
- if(!aqxSavedMore)finishSaved();else $('#aqxSavedSentinel').textContent='مرّر لأسفل لتحميل المزيد…';
-});
 /* ================= التبويبات الإضافية ================= */
 const fmt=o=>{try{return new Intl.DateTimeFormat(LF,o).format(new Date())}catch(e){return new Date().toLocaleString()}};
 const CUR={EG:'EGP',SA:'SAR',AE:'AED',KW:'KWD',QA:'QAR',BH:'BHD',OM:'OMR',IQ:'IQD',JO:'JOD',LB:'LBP',SY:'SYP',TN:'TND',DZ:'DZD',MA:'MAD',LY:'LYD',SD:'SDG',PS:'ILS',YE:'YER',US:'USD',GB:'GBP',FR:'EUR',DE:'EUR',TR:'TRY',JP:'JPY',CN:'CNY',IN:'INR',RU:'RUB',ES:'EUR',IT:'EUR',BR:'BRL',PK:'PKR',NG:'NGN'};
@@ -825,7 +762,7 @@ const show=k=>{
   $('#card').hidden=true;foc=-1;td=105;$('#up').classList.remove('on');
   const s=S.find(a=>a[3]==k);document.title=(AR?s[1]:s[2])+' | AQX — القرماني إكس';
   meas();
-  if(k=='home')count();if(k=='saved'){mark();vault();loadSavedGuest()}
+  if(k=='home')count();if(k=='saved'){mark();vault()}
   if(RN[k])RN[k]();
   if(k=='academy'){$$('#p-academy .b2 i').forEach(i=>{i.style.width=0;setTimeout(()=>i.style.width=i.dataset.w+'%',100)})}
 };
