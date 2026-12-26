@@ -481,26 +481,19 @@ const doSearch=async value=>{
   if(!term){box.innerHTML='';return}
   const local=IDX.filter(x=>(x[1]+' '+x[2]).toLocaleLowerCase().includes(term)).slice(0,12);
   box.innerHTML=local.map(x=>'<a class="rs" href="'+x[3]+'" data-say="'+esc(x[1])+'"><span class="e" style="font-size:1.5rem">'+x[0]+'</span><span><b>'+esc(x[1])+'</b><br><small>'+esc(x[2])+'</small></span></a>').join('');
-  const safeTerm=raw.replace(/[(),.*%_\\]/g,' ').replace(/\s+/g,' ').trim().slice(0,60);
+  const safeTerm=raw.replace(/[^\p{L}\p{N}\s-]/gu,' ').replace(/\s+/g,' ').trim().slice(0,60);
   if(!safeTerm)return;
   try{
-    const params=new URLSearchParams();
-    params.set('select','title,description,original_url,canonical_url,resource_type,source_type,tags,domain');
-    params.set('or','(title.ilike.*'+safeTerm+'*,description.ilike.*'+safeTerm+'*,domain.ilike.*'+safeTerm+'*)');
-    params.set('resource_status','eq.active');
-    params.set('deleted_at','is.null');
-    params.set('password_protected','eq.false');
-    params.set('order','title.asc');
-    params.set('limit','18');
-    const response=await fetch(AQX_SEARCH_API+'/rest/v1/aqx_resources?'+params.toString(),{
+    const response=await fetch(AQX_SEARCH_API+'/functions/v1/aqx-link-search?q='+encodeURIComponent(safeTerm),{
       headers:{'apikey':AQX_SEARCH_KEY,'Authorization':'Bearer '+AQX_SEARCH_KEY,'Accept':'application/json'},
       cache:'no-store'
     });
     if(!response.ok)throw new Error('AQX search unavailable');
-    const rows=await response.json();
+    const payload=await response.json();
     if(request!==aqxSearchRequest||!$('#qr'))return;
     const existing=new Set(local.map(x=>String(x[3])));
-    const results=(Array.isArray(rows)?rows:[]).filter(row=>{
+    const rows=Array.isArray(payload.results)?payload.results:[];
+    const results=rows.filter(row=>{
       const url=row.canonical_url||row.original_url;
       return typeof url==='string'&&/^https?:\/\//i.test(url)&&!existing.has(url);
     });
