@@ -183,6 +183,25 @@ h2.t{font-size:clamp(1.6rem,4vw,2.6rem);margin:0 0 6px;text-shadow:0 0 24px #7a4
 #gs{position:absolute;bottom:calc(8% + env(safe-area-inset-bottom,0px));width:100%;text-align:center;font-size:clamp(1.3rem,4.5vw,2.5rem);font-weight:700;text-shadow:0 0 20px #b9a3f5,0 0 40px #4fc3f7}
 #gb{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));inset-inline-end:16px;background:rgba(255,255,255,.18);border:1px solid #fff8;color:#fff;border-radius:30px;padding:8px 16px;cursor:pointer}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+
+/* AQX navigation visibility: keep the top tabs visible above every section, including Saved */
+body:not(.hm) #dock{
+  display:flex!important;
+  visibility:visible!important;
+  opacity:1!important;
+  position:fixed!important;
+  top:env(safe-area-inset-top,0px)!important;
+  inset-inline:0!important;
+  z-index:9999!important;
+  pointer-events:auto!important;
+  background:rgba(10,5,35,.96)!important;
+  border-bottom:1px solid rgba(185,163,245,.35)!important;
+  backdrop-filter:blur(14px)!important;
+  -webkit-backdrop-filter:blur(14px)!important;
+}
+body:not(.hm) #dock a{color:#fff!important;background:rgba(20,10,60,.92)!important}
+body:not(.hm) #dock a.on{background:linear-gradient(135deg,#7a4df0,#4fc3f7)!important;color:#fff!important}
+
 </style>
 <style id="home-v2">
 /* ===== الرئيسية v2: هيدر وتبويبات وشرائط فاتحة ===== */
