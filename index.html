@@ -772,10 +772,10 @@ const dockLayout=()=>{
     d.style.setProperty('overflow-x','auto','important');
     d.style.setProperty('overflow-y','hidden','important');
     d.style.setProperty('background','rgba(10,5,35,.98)','important');
-    $('.tab').forEach(el=>el.style.setProperty('top','calc(64px + env(safe-area-inset-top,0px))','important'));
+    $$('.tab').forEach(el=>el.style.setProperty('top','calc(64px + env(safe-area-inset-top,0px))','important'));
   }else{
     ['display','visibility','opacity','position','top','left','right','width','height','min-height','max-height','z-index','pointer-events','align-items','overflow-x','overflow-y','background'].forEach(p=>d.style.removeProperty(p));
-    $('.tab').forEach(el=>el.style.removeProperty('top'));
+    $$('.tab').forEach(el=>el.style.removeProperty('top'));
   }
 };
 const meas=()=>{const R=document.documentElement.style,hm=document.body.classList.contains('hm');
@@ -788,7 +788,7 @@ const show=k=>{
   if(!$('#p-'+k))k='home';tab=k;addV(k);
   document.body.classList.toggle('hm',k=='home');
   dockLayout();
-  $('.tab').forEach(e=>e.classList.toggle('on',e.id=='p-'+k));
+  $$('.tab').forEach(e=>e.classList.toggle('on',e.id=='p-'+k));
   $$('#dock a').forEach(a=>{const on=a.dataset.k==k;a.classList.toggle('on',on);if(on)a.scrollIntoView({inline:'center',block:'nearest'})});
   $$('.lb').forEach(b=>b.style.display='none');$('#c').style.visibility=k=='eco'?'visible':'hidden';
   $('#card').hidden=true;foc=-1;td=105;$('#up').classList.remove('on');
@@ -799,7 +799,7 @@ const show=k=>{
   if(k=='academy'){$$('#p-academy .b2 i').forEach(i=>{i.style.width=0;setTimeout(()=>i.style.width=i.dataset.w+'%',100)})}
 };
 addEventListener('hashchange',()=>show(location.hash.slice(1)||'home'));
-$$('.tab').forEach(t=>t.addEventListener('scroll',()=>{if(t.classList.contains('on'))$('#up').classList.toggle('on',t.scrollTop>300)},{passive:true}));
+$$$('.tab').forEach(t=>t.addEventListener('scroll',()=>{if(t.classList.contains('on'))$('#up').classList.toggle('on',t.scrollTop>300)},{passive:true}));
 $('#up').onclick=()=>{const u=$('#up');u.classList.remove('fl');void u.offsetWidth;u.classList.add('fl');tone(880);$('.tab.on').scrollTo({top:0,behavior:'smooth'})};
 
 /* ================= بوابة الدخول (قصيرة) ================= */
