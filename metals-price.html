@@ -69,7 +69,7 @@ select{width:100%;padding:13px;margin-top:10px;border-radius:30px;border:2px sol
 .find-result:last-child{border-bottom:0}.find-result strong,.find-result small{display:block}.find-result strong{font-weight:900}.find-result small{margin-top:4px;color:#777;line-height:1.5}
 .find-result:active,.find-result:hover{background:#fff6dc}.find-empty{margin:0;padding:12px;text-align:center;color:#777;font-size:13px}
 
-.aqx-ad-wrap{display:block;clear:both;width:100%;max-width:100%;min-height:0;margin:26px auto;padding:10px 8px;border:1px solid #e5d7b3;border-radius:16px;background:linear-gradient(135deg,#fffdf7,#fff8e8);box-shadow:0 8px 22px #8a6a1c12;overflow:hidden;text-align:center}.aqx-ad-wrap ins{display:block;width:100%;min-height:0;margin:auto}@media(min-width:900px){.aqx-ad-wrap{max-width:720px;margin:32px auto;padding:12px 18px}}
+.aqx-ad-wrap{display:none;clear:both;width:100%;max-width:100%;min-height:0;margin:26px auto;padding:10px 8px;border:1px solid #e5d7b3;border-radius:16px;background:linear-gradient(135deg,#fffdf7,#fff8e8);box-shadow:0 8px 22px #8a6a1c12;overflow:hidden;text-align:center}.aqx-ad-wrap ins{display:block;width:100%;min-height:0;margin:auto} .aqx-ad-wrap.is-filled{display:block}@media(min-width:900px){.aqx-ad-wrap{max-width:720px;margin:32px auto;padding:12px 18px}}
 </style></head><body><button class="fab" id="mb" data-a="menu" aria-label="القائمة"><i></i><i></i><i></i></button>
 <main><h1>خزينة المعادن AQX</h1><p>اختار السبيكة واعرف قيمتها فوراً</p><div id="bars"></div><div class="aqx-ad-wrap" aria-label="إعلان"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2824609624742379" data-ad-slot="1326759493" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
 <section class="note" id="n2"><input id="qty" class="big" type="number" min="0" value="1" aria-label="الوزن"><button class="sl" id="b_unit" data-a="open" data-v="unit"></button><select id="unit" aria-label="الوحدة"></select><button class="sl" id="b_kar" data-a="open" data-v="kar"></button><select id="kar" aria-label="العيار"></select><button class="sl" id="b_cur" data-a="open" data-v="cur"></button><select id="cur" aria-label="العملة"></select><output id="out" class="big">—</output><small id="rate"></small></section>
@@ -179,4 +179,19 @@ select{width:100%;padding:13px;margin-top:10px;border-radius:30px;border:2px sol
   });
   document.addEventListener("click",e=>{if(!e.target.closest("nav")){results.hidden=true}});
 })();
-</script></body></html>
+</script><script>
+(()=> {
+  const ads=document.querySelectorAll('.aqx-ad-wrap ins.adsbygoogle');
+  const sync=ins=>{
+    const wrap=ins.closest('.aqx-ad-wrap');
+    if(!wrap)return;
+    const status=(ins.getAttribute('data-ad-status')||'').toLowerCase();
+    wrap.classList.toggle('is-filled',status==='filled');
+  };
+  ads.forEach(ins=>{
+    sync(ins);
+    new MutationObserver(()=>sync(ins)).observe(ins,{attributes:true,attributeFilter:['data-ad-status']});
+  });
+})();
+</script>
+</body></html>
