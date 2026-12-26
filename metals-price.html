@@ -94,7 +94,77 @@ var API='https://qxycgdtjzlebccrswwwc.supabase.co/rest/v1/rpc/';
 var KEY='sb_publishable_MWDWFIDBPLOZT7xDRJRRfQ_sHTsLzvj';
 var defs=[
 {code:'EGP',name:'الجنيه المصري',symbol:'ج.م',flag:'🇪🇬',rate:'USDEGP'},
-{code:'USD',name:'الدولار الأمريكي',symbol:'</html>
+{code:'USD',name:'الدولار الأمريكي',symbol:',rate:null},
+{code:'EUR',name:'اليورو',symbol:'€',flag:'🇪🇺',rate:'USDEUR'},
+{code:'GBP',name:'الجنيه الإسترليني',symbol:'£',flag:'🇬🇧',rate:'USDGBP'},
+{code:'SAR',name:'الريال السعودي',symbol:'ر.س',flag:'🇸🇦',rate:'USDSAR'},
+{code:'JPY',name:'الين الياباني',symbol:'¥',flag:'🇯🇵',rate:'USDJPY'}
+];
+var S={ticker:[],forecast:[],selected:'XAUUSD',currencies:['EGP','USD','EUR','GBP','SAR','JPY'],rates:{USD:1},loading:false};
+function el(id){return document.getElementById(id)}
+function fmt(v,d){return Number(v).toLocaleString('en-US',{maximumFractionDigits:d||2,minimumFractionDigits:d||2})}
+async function rpc(name){
+var r=await fetch(API+name,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF4eWNnZHRqemxlYmNjcnN3d3djIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0Mjk5NTMsImV4cCI6MjExMjAwNTk1M30.QqJBGaMtUGQp_BbDrOLSp2vdZAfPMOK3x79_H9KEt4Y','Content-Type':'application/json'},body:'{}',cache:'no-store'});
+if(!r.ok)throw Error('AQX '+r.status);return r.json()
+}
+function metal(){return S.ticker.find(function(x){return x.symbol===S.selected})||S.ticker[0]}
+function currencyOptions(){
+var sel=el('cur');if(!sel)return;var old=sel.value;
+sel.innerHTML=S.currencies.map(function(code){var x=defs.find(function(c){return c.code===code});return '<option value="'+x.code+'">'+x.flag+' '+x.name+' ('+x.code+')</option>'}).join('');
+sel.value=S.currencies.indexOf(old)>=0?old:(S.currencies.indexOf('EGP')>=0?'EGP':S.currencies[0])
+}
+function rates(){
+S.rates={USD:1};S.ticker.filter(function(x){return x.asset_type==='forex'}).forEach(function(x){S.rates[x.symbol.slice(3)]=Number(x.price)})
+}
+function renderBars(){
+var names={XAUUSD:['🥇','الذهب'],XAGUSD:['🥈','الفضة'],XPTUSD:['⚪','البلاتين'],XPDUSD:['💠','البلاديوم']};
+el('bars').innerHTML=S.ticker.filter(function(x){return names[x.symbol]}).map(function(x){return '<button class="bar '+(x.symbol===S.selected?'on':'')+'" type="button" data-aqx-metal="'+x.symbol+'"><b>'+names[x.symbol][0]+'</b>'+names[x.symbol][1]+'<small style="display:block;direction:ltr">'+fmt(x.price,2)+' USD</small></button>'}).join('');
+el('board').innerHTML=S.ticker.filter(function(x){return names[x.symbol]}).map(function(x){return '<button class="mini" type="button" data-aqx-metal="'+x.symbol+'"><strong>'+names[x.symbol][0]+' '+names[x.symbol][1]+'</strong><small>'+fmt(x.price,2)+' USD / oz</small></button>'}).join('')
+}
+function renderForecast(){
+var names={XAUUSD:'الذهب',XAGUSD:'الفضة',XPTUSD:'البلاتين',XPDUSD:'البلاديوم'};
+el('fore').innerHTML=S.forecast.map(function(f){var up=Number(f.predicted_change_pct)>=0;return '<div class="aqx-forecast-card"><strong>'+(names[f.symbol]||f.display_name)+'</strong><b>'+fmt(f.predicted_price,2)+' $</b><span class="'+(up?'aqx-forecast-up':'aqx-forecast-down')+'">'+(up?'▲':'▼')+' '+fmt(Math.abs(f.predicted_change_pct),2)+'%</span><small style="display:block">عينة '+f.sample_count+' قراءة</small></div>'}).join('');
+el('aqxForecastMeta').textContent='محرك AQX: انحدار خطي على آخر '+(S.forecast[0]?S.forecast[0].sample_count:0)+' قراءة محفوظة لكل معدن.'
+}
+function renderChart(){
+var f=S.forecast.find(function(x){return x.symbol===S.selected});if(!f||!Array.isArray(f.history))return;
+var vals=f.history.map(function(p){return Number(p.price)}).filter(Number.isFinite);if(vals.length<2)return;
+var min=Math.min.apply(null,vals),max=Math.max.apply(null,vals),range=max-min||1;
+var pts=vals.map(function(v,i){return (i/(vals.length-1))*640+','+(150-((v-min)/range)*125)}).join(' ');
+el('chart').innerHTML='<svg viewBox="0 0 640 170" role="img" aria-label="الرسم التاريخي من بيانات AQX" style="width:100%;height:auto;background:#fffaf0;border:1px solid #c99a2e;border-radius:14px"><polyline points="'+pts+'" fill="none" stroke="#152a7a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><small>آخر '+vals.length+' قراءة تاريخية محفوظة في AQX</small>'
+}
+function recalc(){
+var m=metal();if(!m)return;var qty=Math.max(0,Number(el('qty').value)||0),unit=el('unit').value||'g',ut=el('unit').selectedOptions[0]?el('unit').selectedOptions[0].textContent:'',oz=qty;
+if(/g|gram|جرام|غرام/i.test(unit+' '+ut))oz=qty/31.1034768;else if(/kg|كيلو/i.test(unit+' '+ut))oz=qty*1000/31.1034768;else if(/tola|تولة/i.test(unit+' '+ut))oz=qty/2.6667;
+var kt=el('kar').selectedOptions[0]?el('kar').selectedOptions[0].textContent:'',kar=Number((kt.match(/(?:24|22|21|18|14|9)/)||[])[0])||24;
+var code=el('cur').value||'EGP',purity=m.symbol==='XAUUSD'?kar/24:1,total=oz*Number(m.price)*purity*(S.rates[code]||1),cur=defs.find(function(x){return x.code===code});
+el('out').textContent=fmt(total,2)+' '+(cur?cur.symbol:code);el('rate').textContent=fmt(m.price,2)+' USD / أونصة • '+(cur?cur.name:code)+' • بيانات AQX'
+}
+function renderModal(){
+el('aqxCurrencyList').innerHTML=defs.map(function(c){return '<label class="aqx-currency-option"><input type="checkbox" value="'+c.code+'" '+(S.currencies.indexOf(c.code)>=0?'checked':'')+'><span>'+c.flag+'</span><span>'+c.name+'<small style="display:block;opacity:.65;direction:ltr">'+c.code+'</small></span></label>'}).join('')
+}
+function saveCurrencies(){
+var p=Array.from(el('aqxCurrencyList').querySelectorAll('input:checked')).map(function(x){return x.value});
+if(!p.length){alert('اختار عملة واحدة على الأقل');return}S.currencies=p;currencyOptions();recalc();el('aqxCurrencyDialog').close()
+}
+async function loadAQX(){
+if(S.loading)return;S.loading=true;
+try{
+var result=await Promise.all([rpc('aqx_home_market_ticker'),rpc('aqx_metals_forecast')]);S.ticker=result[0]||[];S.forecast=result[1]||[];
+rates();renderBars();renderForecast();renderChart();currencyOptions();recalc();
+el('aqxFeedStatus').innerHTML='<span class="aqx-feed-dot"></span> متصل بمنظومة AQX • آخر تحديث: '+new Date().toLocaleTimeString('ar-EG')
+}catch(e){el('aqxFeedStatus').textContent='تعذر الاتصال بمنظومة AQX حالياً؛ لن يتم عرض أسعار بديلة أو خارجية.'}
+finally{S.loading=false}
+}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-aqx-metal]');if(!b)return;S.selected=b.getAttribute('data-aqx-metal');renderBars();renderChart();recalc()});
+el('aqxCurrencyOpen').addEventListener('click',function(){el('aqxCurrencyDialog').showModal()});
+el('aqxCurrencyDone').addEventListener('click',saveCurrencies);
+['qty','unit','kar','cur'].forEach(function(id){el(id).addEventListener('input',recalc)});
+el('aqxCurrencyDialog').addEventListener('click',function(e){if(e.target===el('aqxCurrencyDialog'))el('aqxCurrencyDialog').close()});
+var meta=document.createElement('p');meta.id='aqxForecastMeta';el('fore').after(meta);
+renderModal();loadAQX();setInterval(loadAQX,60000)
+})();
+</script></body></html>
 ,flag:'🇺🇸',rate:null},
 {code:'EUR',name:'اليورو',symbol:'€',flag:'🇪🇺',rate:'USDEUR'},
 {code:'GBP',name:'الجنيه الإسترليني',symbol:'£',flag:'🇬🇧',rate:'USDGBP'},
