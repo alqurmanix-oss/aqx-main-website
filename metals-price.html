@@ -101,6 +101,7 @@ var defs=[
 {code:'JPY',name:'الين الياباني',symbol:'¥',flag:'🇯🇵',rate:'USDJPY'}
 ];
 var S={ticker:[],forecast:[],selected:'XAUUSD',currencies:['EGP','USD','EUR','GBP','SAR','JPY'],rates:{USD:1},loading:false};
+try{var saved=JSON.parse(localStorage.getItem('aqx-metal-currencies')||'null');if(Array.isArray(saved)){S.currencies=saved.filter(function(code){return defs.some(function(x){return x.code===code})})}}catch(e){}
 function el(id){return document.getElementById(id)}
 function fmt(v,d){return Number(v).toLocaleString('en-US',{maximumFractionDigits:d||2,minimumFractionDigits:d||2})}
 async function rpc(name){
@@ -135,7 +136,7 @@ el('chart').innerHTML='<svg viewBox="0 0 640 170" role="img" aria-label="الر�
 }
 function recalc(){
 var m=metal();if(!m)return;var qty=Math.max(0,Number(el('qty').value)||0),unit=el('unit').value||'g',ut=el('unit').selectedOptions[0]?el('unit').selectedOptions[0].textContent:'',oz=qty;
-if(/g|gram|جرام|غرام/i.test(unit+' '+ut))oz=qty/31.1034768;else if(/kg|كيلو/i.test(unit+' '+ut))oz=qty*1000/31.1034768;else if(/tola|تولة/i.test(unit+' '+ut))oz=qty/2.6667;
+if(/kg|كيلو/i.test(unit+' '+ut))oz=qty*1000/31.1034768;else if(/g|gram|جرام|غرام/i.test(unit+' '+ut))oz=qty/31.1034768;else if(/tola|تولة/i.test(unit+' '+ut))oz=qty/2.6667;
 var kt=el('kar').selectedOptions[0]?el('kar').selectedOptions[0].textContent:'',kar=Number((kt.match(/(?:24|22|21|18|14|9)/)||[])[0])||24;
 var code=el('cur').value||'EGP',purity=m.symbol==='XAUUSD'?kar/24:1,total=oz*Number(m.price)*purity*(S.rates[code]||1),cur=defs.find(function(x){return x.code===code});
 el('out').textContent=fmt(total,2)+' '+(cur?cur.symbol:code);el('rate').textContent=fmt(m.price,2)+' USD / أونصة • '+(cur?cur.name:code)+' • بيانات AQX'
@@ -145,7 +146,7 @@ el('aqxCurrencyList').innerHTML=defs.map(function(c){return '<label class="aqx-c
 }
 function saveCurrencies(){
 var p=Array.from(el('aqxCurrencyList').querySelectorAll('input:checked')).map(function(x){return x.value});
-if(!p.length){alert('اختار عملة واحدة على الأقل');return}S.currencies=p;currencyOptions();recalc();el('aqxCurrencyDialog').close()
+if(!p.length){alert('اختار عملة واحدة على الأقل');return}S.currencies=p;try{localStorage.setItem('aqx-metal-currencies',JSON.stringify(p))}catch(e){}currencyOptions();recalc();el('aqxCurrencyDialog').close()
 }
 async function loadAQX(){
 if(S.loading)return;S.loading=true;
