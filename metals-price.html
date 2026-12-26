@@ -57,7 +57,47 @@ select{width:100%;padding:13px;margin-top:10px;border-radius:30px;border:2px sol
 .draw{stroke-dasharray:1;animation:dr 2s ease-out}@keyframes dr{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 #bag p{padding:8px;margin:6px 0;border:1px dashed #b98a22;border-radius:30px;background:#fffaf0}#bag button{background:none}.in{width:100%;padding:12px;border-radius:30px;border:2px solid #b98a22;text-align:center}
 #rd{overflow-x:hidden;background:radial-gradient(circle at 50% 0,#fff3c4,#fffaf0 45%,#eef1ff);border:0;outline:0;border-radius:40px;box-shadow:0 0 0 4px #c99a2e,0 0 0 10px #fffaf0,0 0 0 13px #152a7a,0 0 90px 20px #ffd45e99}
-#pic{clear:both;filter:drop-shadow(0 16px 14px #0004);animation:float 3s ease-in-out infinite}@keyframes float{50%{translate:0 -10px;scale:1.08}}#res{font:700 clamp(36px,11vw,56px) 'Reem Kufi',Cairo}</style></head><body><button class="fab" id="mb" data-a="menu" aria-label="القائمة"><i></i><i></i><i></i></button>
+#pic{clear:both;filter:drop-shadow(0 16px 14px #0004);animation:float 3s ease-in-out infinite}@keyframes float{50%{translate:0 -10px;scale:1.08}}#res{font:700 clamp(36px,11vw,56px) 'Reem Kufi',Cairo}
+/* AQX signature popup experience */
+dialog{
+  position:fixed;inset:0;margin:auto;width:min(590px,calc(100vw - 28px));
+  max-height:min(86dvh,820px);overflow:auto;overscroll-behavior:contain;
+  padding:clamp(24px,5vw,42px) clamp(18px,5vw,38px) 28px;
+  color:#17275e;text-align:center;border:1px solid #f2d58a;border-radius:34px;
+  background:
+    radial-gradient(ellipse at 50% -12%,#fff0bd 0,transparent 48%),
+    radial-gradient(circle at 0 100%,#dce8ff88,transparent 42%),
+    linear-gradient(145deg,#fffefa 0%,#fff8e8 48%,#f4f6ff 100%);
+  box-shadow:0 0 0 1px #fff9 inset,0 0 0 5px #c99a2c,0 0 0 9px #fff9,
+    0 35px 100px #07163c88,0 0 70px #e7b94b55;
+  scrollbar-width:thin;scrollbar-color:#c99a2c #f8f0d9;
+}
+dialog[open]{animation:aqxModalIn .72s cubic-bezier(.16,1,.3,1),aqxGoldGlow 4s ease-in-out infinite alternate}
+@keyframes aqxModalIn{0%{opacity:0;transform:translateY(38px) scale(.88) rotateX(12deg);filter:blur(10px)}70%{opacity:1;transform:translateY(-5px) scale(1.015)}100%{transform:none;filter:none}}
+@keyframes aqxGoldGlow{from{box-shadow:0 0 0 1px #fff9 inset,0 0 0 5px #c99a2c,0 0 0 9px #fff9,0 35px 100px #07163c88,0 0 42px #e7b94b33}to{box-shadow:0 0 0 1px #fff9 inset,0 0 0 5px #e6bd58,0 0 0 9px #fff9,0 35px 100px #07163c99,0 0 75px #e7b94b77}}
+dialog::backdrop{background:radial-gradient(ellipse at 50% 35%,#263d78a8,#07132de8);backdrop-filter:blur(15px) saturate(1.35)}
+dialog::before{content:"✦  AQX  ✦";display:block;width:max-content;margin:0 auto 18px;padding:7px 22px;border:1px solid #d5ae52;border-radius:99px;color:#89621a;background:linear-gradient(110deg,#fff8df,#fff,#f8e8b8);font:900 12px Cairo;letter-spacing:3px;box-shadow:0 5px 18px #b98a2222}
+dialog h2{font:900 clamp(23px,5vw,31px) 'Reem Kufi',Cairo;color:#17275e;line-height:1.55;text-shadow:0 2px #fff;margin:8px 0 12px}
+dialog p{line-height:1.9}
+dialog .x{position:absolute;top:14px;left:14px;float:none;width:42px;height:42px;border:1px solid #e5cf98;background:#fffdf6;color:#725019;box-shadow:0 5px 16px #14234a22;transition:.25s}
+dialog .x:hover{transform:rotate(90deg);background:#17275e;color:#fff}
+#rd #pic{min-height:76px;display:grid;place-items:center;margin:4px auto 12px;filter:drop-shadow(0 12px 15px #bd8d2855)}
+#rd #res{margin:12px auto;padding:10px 8px;font:900 clamp(38px,11vw,64px) 'Reem Kufi',Cairo;line-height:1.25;direction:ltr;color:#95640b;background:linear-gradient(100deg,#81530c,#e6bd58,#8a5b0b,#d7a62d);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+#rd #det{margin:12px 0 18px;padding:15px;border:1px solid #e5ce91;border-radius:20px;background:linear-gradient(135deg,#fff,#fff8e7);color:#273768;box-shadow:inset 0 1px #fff,0 10px 24px #152a7a0d}
+dialog .acts{gap:12px;margin:8px 0 12px}
+dialog .acts button{min-height:48px;border:1px solid #d2ad5d;border-radius:16px;background:linear-gradient(145deg,#fff,#fff4d7);color:#5e4515;box-shadow:0 7px 18px #9a752022;transition:transform .25s,box-shadow .25s}
+dialog .acts button:hover{transform:translateY(-3px);box-shadow:0 12px 24px #9a752044}
+dialog .go{min-height:54px;margin-top:10px;border:1px solid #f2d58a;border-radius:18px;background:linear-gradient(110deg,#12265e,#25469a 45%,#9a6b17 100%);box-shadow:0 10px 24px #152a7a44,inset 0 1px #ffffff55;letter-spacing:.3px}
+nav{box-shadow:-28px 0 90px #07132d55,0 0 0 1px #e2bd67 inset;backdrop-filter:blur(18px)}
+nav .head{position:relative;overflow:hidden}
+nav .head:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#ffffff30 48%,transparent 65%);transform:translateX(100%);animation:aqxMenuShine 6s ease-in-out infinite;pointer-events:none}
+@keyframes aqxMenuShine{55%,100%{transform:translateX(-100%)}}
+nav a{border:1px solid #ead7a8;box-shadow:0 5px 16px #16285b0b}
+nav a:active{transform:scale(.98)}
+@media(max-width:480px){dialog{width:calc(100vw - 22px);max-height:88dvh;border-radius:27px;padding:24px 15px 20px}dialog::before{margin-bottom:14px}dialog .acts{gap:8px}dialog .acts button{font-size:14px;padding:10px 6px}#rd #det{padding:12px}}
+@media(prefers-reduced-motion:reduce){dialog[open],nav .head:after{animation:none!important}}
+
+</style></head><body><button class="fab" id="mb" data-a="menu" aria-label="القائمة"><i></i><i></i><i></i></button>
 <main><h1>خزينة المعادن AQX</h1><p>اختار السبيكة واعرف قيمتها فوراً</p><div id="bars"></div>
 <section class="note" id="n2"><input id="qty" class="big" type="number" min="0" value="1" aria-label="الوزن"><select id="unit" aria-label="الوحدة"></select><select id="kar" aria-label="العيار"></select><select id="cur" aria-label="العملة"></select><output id="out" class="big">—</output><small id="rate"></small></section>
 <button class="go" data-a="go">شهادة التقييم 📜</button><button class="go" data-a="add">➕ أضف لمحفظتي</button><h2 class="t">📈 الرسم البياني</h2><div id="chart"></div><div id="stats" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px"></div><h2 class="t">🔮 المتوقع والتنبؤ</h2><div id="fore" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px"></div><p><small>حساب آلي بمد اتجاه آخر 4 نقاط. ليس توصية بالبيع أو الشراء، والسعر الفعلي ممكن يمشي عكسه.</small></p><h2 class="t">🏛️ كل المعادن</h2><div id="board"></div><h2 class="t">👜 محفظتي</h2><div id="bag"></div><h2 class="t">🔔 تنبيه سعر (دولار للأونصة)</h2><input id="target" class="in" type="number" min="0"><button class="go" data-a="alert">فعّل التنبيه</button><p id="almsg"></p><h2 class="t">⚖️ نسبة الذهب للفضة</h2><p id="ratio"></p><h2 class="t">🕌 نصاب الزكاة</h2><p id="zak"></p><p style="margin-top:20px">أسعار استرشادية بدون مصنعية. المعادن الصناعية متوسط نوفمبر 2026 وليست لحظية.</p></main><nav><button class="x" style="float:none" data-a="x" aria-label="إغلاق">✕</button><div class="head"><div class="o"><i></i><i></i><i></i>AQX</div><p id="clk"></p></div><input id="find" placeholder="🔍 ابحث عن أداة" aria-label="بحث في القائمة"><h3>التحويل</h3><a href="index.html" style="--i:0"><b>💱</b><span>محول العملات</span><em>‹</em></a><a href="metals.html" style="--i:1"><b>🥇</b><span>محول المعادن</span><em>‹</em></a><a href="gold.html" style="--i:2"><b>💍</b><span>أسعار الذهب</span><em>‹</em></a><a href="crypto.html" style="--i:3"><b>₿</b><span>العملات الرقمية</span><em>‹</em></a><h3>أدوات مالية</h3><a href="zakat.html" style="--i:4"><b>🕌</b><span>حاسبة الزكاة</span><em>‹</em></a><a href="loan.html" style="--i:5"><b>🏦</b><span>حاسبة القروض</span><em>‹</em></a><a href="savings.html" style="--i:6"><b>🐷</b><span>مخطط الادخار</span><em>‹</em></a><a href="vat.html" style="--i:7"><b>🧾</b><span>حاسبة الضريبة</span><em>‹</em></a><a href="discount.html" style="--i:8"><b>🏷️</b><span>حاسبة الخصم</span><em>‹</em></a><a href="salary.html" style="--i:9"><b>💼</b><span>حاسبة الراتب</span><em>‹</em></a><a href="tip.html" style="--i:10"><b>🍽️</b><span>تقسيم الفاتورة</span><em>‹</em></a><h3>أدوات ذكية</h3><a href="units.html" style="--i:11"><b>📏</b><span>محول الوحدات</span><em>‹</em></a><a href="calculator.html" style="--i:12"><b>🧮</b><span>الحاسبة</span><em>‹</em></a><a href="world-clock.html" style="--i:13"><b>🌍</b><span>الساعة العالمية</span><em>‹</em></a><a href="date.html" style="--i:14"><b>📅</b><span>محول التاريخ</span><em>‹</em></a><a href="age.html" style="--i:15"><b>🎂</b><span>حاسبة العمر</span><em>‹</em></a><h3>AQX</h3><a href="about.html" style="--i:16"><b>👑</b><span>من نحن</span><em>‹</em></a><a href="contact.html" style="--i:17"><b>✉️</b><span>تواصل معنا</span><em>‹</em></a><a href="privacy.html" style="--i:18"><b>🛡️</b><span>الخصوصية</span><em>‹</em></a></nav>
