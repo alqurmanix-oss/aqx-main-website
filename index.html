@@ -24,7 +24,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23b9a3f5'/><stop offset='.5' stop-color='%237a4df0'/><stop offset='1' stop-color='%234fc3f7'/></linearGradient></defs><rect width='64' height='64' rx='16' fill='url(%23g)'/><path d='M32 8 54 32 32 56 10 32Z' fill='none' stroke='white' stroke-width='3'/><text x='32' y='39' font-size='17' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'>AQX</text></svg>">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
 <!-- ===== الحماية (frame-src لأجل الخريطة الحية) ===== -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://qxycgdtjzlebccrswwwc.supabase.co https://ipapi.co; font-src 'self'; frame-src https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://qxycgdtjzlebccrswwwc.supabase.co https://vuszqzgldbsscuxdfhdz.supabase.co https://ipapi.co; font-src 'self'; frame-src https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"القرماني إكس AQX","alternateName":"ALQURMANI X","url":"https://www.example.com/","telephone":"+201027834695","address":{"@type":"PostalAddress","addressLocality":"Aswan","addressCountry":"EG"}},{"@type":"WebSite","name":"ALQURMANI X AQX","url":"https://www.example.com/","inLanguage":["ar","en"],"potentialAction":{"@type":"SearchAction","target":"https://www.example.com/#search","query-input":"required name=q"}}]}</script>
 <style>
@@ -469,7 +469,54 @@ const rPass=()=>{
   $('#p-passport').innerHTML=`${hd('passport')}<p class="tg">${T('بطاقتك الشخصية داخل AQX — تُحسب على جهازك فقط ولا تُرسل لأي مكان.','Your personal AQX card — computed on your device only.')}</p><div class="pc"><div style="display:flex;gap:16px;align-items:center"><span class="fg">${FLAG}</span><div><small style="opacity:.7">${T('الدولة','Country')}</small><h3 style="margin:0;font-size:1.6rem">${esc(cn||'—')}</h3></div><span style="margin-inline-start:auto;text-align:center"><small style="opacity:.7">ID</small><br><b>${vid}</b></span></div><p id="pk" style="font-size:2.2rem;text-align:center;margin:16px 0 0;letter-spacing:.08em"></p><div class="pg">${it.map(x=>`<div><small>${x[0]} ${esc(x[1])}</small><b>${esc(x[2])}</b></div>`).join('')}</div></div>`;tickP()};
 const IDX=[];Object.keys(D).forEach(k=>D[k][7].forEach(i=>IDX.push([i[0],i[1],i[3]||'',`${k}-${i[2]}.html`])));S.forEach(a=>IDX.push([a[0],AR?a[1]:a[2],'','#'+a[3]]));
 const rSearch=()=>{$('#p-search').innerHTML=`${hd('search')}<p class="tg">${T('ابحث في كل أقسام AQX من مكان واحد.','Search everything in AQX.')}</p><div class="sbx"><input class="in" id="qs" placeholder="${T('🔎 اكتب ما تبحث عنه…','🔎 Type to search…')}" maxlength="60" autocomplete="off" aria-label="search"><div id="qr"></div></div>`;const q=$('#qs');q.focus()};
-const doSearch=v=>{v=v.trim().toLowerCase();$('#qr').innerHTML=v?IDX.filter(x=>(x[1]+' '+x[2]).toLowerCase().includes(v)).slice(0,30).map(x=>`<a class="rs" href="${x[3]}" data-say="${esc(x[1])}"><span class="e" style="font-size:1.5rem">${x[0]}</span><span><b>${esc(x[1])}</b><br><small>${esc(x[2])}</small></span></a>`).join('')||`<p>${T('لا نتائج.','No results.')}</p>`:''};
+const AQX_SEARCH_API='https://vuszqzgldbsscuxdfhdz.supabase.co';
+const AQX_SEARCH_KEY='sb_publishable_cI7C0sL9M4OLvsa-JGAAFQ_KfqlkI7X';
+let aqxSearchRequest=0;
+const doSearch=async value=>{
+  const request=++aqxSearchRequest;
+  const raw=String(value||'').trim();
+  const term=raw.toLocaleLowerCase();
+  const box=$('#qr');
+  if(!box)return;
+  if(!term){box.innerHTML='';return}
+  const local=IDX.filter(x=>(x[1]+' '+x[2]).toLocaleLowerCase().includes(term)).slice(0,12);
+  box.innerHTML=local.map(x=>'<a class="rs" href="'+x[3]+'" data-say="'+esc(x[1])+'"><span class="e" style="font-size:1.5rem">'+x[0]+'</span><span><b>'+esc(x[1])+'</b><br><small>'+esc(x[2])+'</small></span></a>').join('');
+  const safeTerm=raw.replace(/[(),.*%_\\]/g,' ').replace(/\s+/g,' ').trim().slice(0,60);
+  if(!safeTerm)return;
+  try{
+    const params=new URLSearchParams();
+    params.set('select','title,description,original_url,canonical_url,resource_type,source_type,tags,domain');
+    params.set('or','(title.ilike.*'+safeTerm+'*,description.ilike.*'+safeTerm+'*,domain.ilike.*'+safeTerm+'*)');
+    params.set('resource_status','eq.active');
+    params.set('deleted_at','is.null');
+    params.set('password_protected','eq.false');
+    params.set('order','title.asc');
+    params.set('limit','18');
+    const response=await fetch(AQX_SEARCH_API+'/rest/v1/aqx_resources?'+params.toString(),{
+      headers:{'apikey':AQX_SEARCH_KEY,'Authorization':'Bearer '+AQX_SEARCH_KEY,'Accept':'application/json'},
+      cache:'no-store'
+    });
+    if(!response.ok)throw new Error('AQX search unavailable');
+    const rows=await response.json();
+    if(request!==aqxSearchRequest||!$('#qr'))return;
+    const existing=new Set(local.map(x=>String(x[3])));
+    const results=(Array.isArray(rows)?rows:[]).filter(row=>{
+      const url=row.canonical_url||row.original_url;
+      return typeof url==='string'&&/^https?:\/\//i.test(url)&&!existing.has(url);
+    });
+    const html=results.map(row=>{
+      const url=row.canonical_url||row.original_url;
+      const title=String(row.title||row.domain||url);
+      const desc=String(row.description||row.domain||row.source_type||'');
+      return '<a class="rs" href="'+esc(url)+'" data-say="'+esc(title)+'"><span class="e" style="font-size:1.5rem">🌐</span><span><b>'+esc(title)+'</b><br><small>'+esc(desc)+'</small></span></a>';
+    }).join('');
+    if(html)box.innerHTML+=(local.length?'<div class="tg" style="margin:12px 4px 6px">'+T('من قاعدة الروابط والزحف','From the links and crawl database')+'</div>':'')+html;
+    if(!local.length&&!html)box.innerHTML='<p>'+T('لا توجد نتائج مطابقة.','No matching results.')+'</p>';
+  }catch(error){
+    if(request!==aqxSearchRequest)return;
+    if(!local.length)box.innerHTML='<p>'+T('تعذر تحميل اقتراحات قاعدة الروابط حاليًا.','Could not load database suggestions right now.')+'</p>';
+  }
+};
 let priceRequest=0;
 const priceItems=[['USD','USD'],['EUR','EUR'],['GBP','GBP'],['SAR','SAR'],['ذهب 24','GOLD24'],['ذهب 21','GOLD21'],['ذهب 18','GOLD18'],['أوقية الذهب','XAUUSD'],['الفضة','XAGUSD']];
 const priceFlag=code=>/^[A-Z]{2}$/.test(code||'')?[...code].map(c=>String.fromCodePoint(127397+c.charCodeAt(0))).join(''):'🌍';
