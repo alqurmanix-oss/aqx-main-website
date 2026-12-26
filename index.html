@@ -419,10 +419,10 @@ academy:['🎓','أكاديمية AQX','AQX Academy','تعلّم اليوم.. و
 community:['👥','مجتمع AQX','AQX Community','مجتمع واحد.. أفكار تصنع المستقبل.','feed','linear-gradient(180deg,#f6f0ff,#e8f0ff)',1,I('📝|منشورات المجتمع|posts|شارك أفكارك وتجاربك.;💬|النقاشات|discussions|افتح موضوعات وناقشها.;❓|سؤال وجواب|qa|اسأل واحصل على إجابات.;👥|المجموعات|groups|مجتمعات حسب الاهتمام.;🏅|الأعضاء المميزون|featured|أبرز المساهمين.;🔥|الأكثر تفاعلًا|trending|الموضوعات الرائجة.')]
 };
 /* ================= التخطيطات ================= */
-const pageHref=(k,i)=>k==='tools'&&i[2]==='currency'?'currency-converter.html':k==='tools'&&i[2]==='metals'?'metals-price.html':`${k}-${i[2]}.html`;
+const pageHref=(k,i)=>k==='tools'&&i[2]==='currency'?'currency-converter.html':k==='tools'&&i[2]==='metals'?'metals-price.html':k==='policies'&&i[2]==='privacy'?'privacy-policy.html':k==='policies'&&i[2]==='terms'?'terms-and-conditions.html':`${k}-${i[2]}.html`;
 const cd=(k,i,x='',at='')=>{const f=pageHref(k,i);return `<div class="card ${x}" ${at}><a class="lk" href="${f}" data-say="${esc(i[1])}"><span class="e">${i[0]}</span><b>${esc(i[1])}</b><small>${esc(i[3]||'')}</small>${i[4]?`<p><span class="st${/نشطة|قيد التشغيل|رسمي/.test(i[4])?'':' d'}">${esc(i[4])}</span></p>`:''}</a><button class="sv" data-k="${esc(k+'|'+i[1]+'|'+f)}" aria-label="${T('حفظ','Save')}">☆</button></div>`};
 const LY={
-acc:(k,d)=>d[7].map(i=>`<details class="ac"><summary>${i[0]} ${esc(i[1])}</summary><div>${esc(i[3])}<p><a class="btn" href="${k}-${i[2]}.html">${T('اقرأ كاملة','Read')}</a></p></div></details>`).join(''),
+acc:(k,d)=>d[7].map(i=>`<details class="ac"><summary>${i[0]} ${esc(i[1])}</summary><div>${esc(i[3])}<p><a class="btn" href="${pageHref(k,i)}">${T('اقرأ كاملة','Read')}</a></p></div></details>`).join(''),
 time:(k,d)=>`<div class="tl">${d[7].map(i=>cd(k,i)).join('')}</div>`,
 snap:(k,d)=>`<div class="sn">${d[7].map(i=>cd(k,i)).join('')}</div>`,
 chips:(k,d)=>`<div class="ch"><a href="services-free.html">🎁 ${T('مجانية','Free')}</a><a href="services-paid.html">💳 ${T('مدفوعة','Paid')}</a><a href="services-business.html">📈 ${T('خدمات الأعمال','Business')}</a></div><div class="g">${d[7].map(i=>cd(k,i)).join('')}</div>`,
