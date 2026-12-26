@@ -750,44 +750,15 @@ addEventListener('pageshow',()=>{warp.on=0;const o=$('#wp');if(o)o.remove()});
 
 /* ================= التنقل بين التبويبات ================= */
 let tab='home',foc=-1,td=105;
-/* Force the primary navigation above every inner section, independent of CSS timing */
-const dockLayout=()=>{
-  const d=$('#dock'),inner=!document.body.classList.contains('hm');
-  if(!d)return;
-  if(inner){
-    d.style.setProperty('display','flex','important');
-    d.style.setProperty('visibility','visible','important');
-    d.style.setProperty('opacity','1','important');
-    d.style.setProperty('position','fixed','important');
-    d.style.setProperty('top','0px','important');
-    d.style.setProperty('left','0px','important');
-    d.style.setProperty('right','0px','important');
-    d.style.setProperty('width','100%','important');
-    d.style.setProperty('height','64px','important');
-    d.style.setProperty('min-height','64px','important');
-    d.style.setProperty('max-height','64px','important');
-    d.style.setProperty('z-index','2147483647','important');
-    d.style.setProperty('pointer-events','auto','important');
-    d.style.setProperty('align-items','center','important');
-    d.style.setProperty('overflow-x','auto','important');
-    d.style.setProperty('overflow-y','hidden','important');
-    d.style.setProperty('background','rgba(10,5,35,.98)','important');
-    $$('.tab').forEach(el=>el.style.setProperty('top','calc(64px + env(safe-area-inset-top,0px))','important'));
-  }else{
-    ['display','visibility','opacity','position','top','left','right','width','height','min-height','max-height','z-index','pointer-events','align-items','overflow-x','overflow-y','background'].forEach(p=>d.style.removeProperty(p));
-    $$('.tab').forEach(el=>el.style.removeProperty('top'));
-  }
-};
 const meas=()=>{const R=document.documentElement.style,hm=document.body.classList.contains('hm');
   R.setProperty('--ht',hm?$('header').offsetHeight+'px':'env(safe-area-inset-top,0px)');
   R.setProperty('--th',Math.ceil($('#dock').getBoundingClientRect().bottom)+'px');
   R.setProperty('--bh',hm?$('#st').offsetHeight+'px':'0px')};
-addEventListener('resize',()=>{meas();dockLayout()});
+addEventListener('resize',meas);
 const RN={passport:rPass,search:rSearch,assistant:rAssist,prices:rPrices,journey:rJourney};
 const show=k=>{
   if(!$('#p-'+k))k='home';tab=k;addV(k);
   document.body.classList.toggle('hm',k=='home');
-  dockLayout();
   $$('.tab').forEach(e=>e.classList.toggle('on',e.id=='p-'+k));
   $$('#dock a').forEach(a=>{const on=a.dataset.k==k;a.classList.toggle('on',on);if(on)a.scrollIntoView({inline:'center',block:'nearest'})});
   $$('.lb').forEach(b=>b.style.display='none');$('#c').style.visibility=k=='eco'?'visible':'hidden';
@@ -799,7 +770,7 @@ const show=k=>{
   if(k=='academy'){$$('#p-academy .b2 i').forEach(i=>{i.style.width=0;setTimeout(()=>i.style.width=i.dataset.w+'%',100)})}
 };
 addEventListener('hashchange',()=>show(location.hash.slice(1)||'home'));
-$$$('.tab').forEach(t=>t.addEventListener('scroll',()=>{if(t.classList.contains('on'))$('#up').classList.toggle('on',t.scrollTop>300)},{passive:true}));
+$$('.tab').forEach(t=>t.addEventListener('scroll',()=>{if(t.classList.contains('on'))$('#up').classList.toggle('on',t.scrollTop>300)},{passive:true}));
 $('#up').onclick=()=>{const u=$('#up');u.classList.remove('fl');void u.offsetWidth;u.classList.add('fl');tone(880);$('.tab.on').scrollTo({top:0,behavior:'smooth'})};
 
 /* ================= بوابة الدخول (قصيرة) ================= */
