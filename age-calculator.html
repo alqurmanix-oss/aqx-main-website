@@ -583,7 +583,7 @@ let ageVoteData={likes:0,dislikes:0,current:0};
 let ageVoteVisitor=store.get("ageVoteVisitor","");
 if(!ageVoteVisitor){ageVoteVisitor=(crypto.randomUUID?crypto.randomUUID():("aqx"+Date.now().toString(36)+Math.random().toString(36).slice(2)));store.set("ageVoteVisitor",ageVoteVisitor)}
 function paintVote(){
-  $("[data-vote]").forEach(b=>{
+  $$("[data-vote]").forEach(b=>{
     const v=+b.dataset.vote,active=ageVoteData.current===v;
     b.classList.toggle("on",active);
     b.innerHTML=(v===1?"👍 أعجبني ":"👎 لم يعجبني ")+`<b>${v===1?ageVoteData.likes:ageVoteData.dislikes}</b>`;
@@ -603,7 +603,7 @@ async function syncAgeVotes(){
     const d=await r.json();if(r.ok&&d.ok){ageVoteData={likes:d.likes,dislikes:d.dislikes,current:d.current};paintVote()}
   }catch{}
 }
-$("[data-vote]").forEach(b=>b.onclick=()=>voteAgeTool(+b.dataset.vote));paintVote();
+$$("[data-vote]").forEach(b=>b.onclick=()=>voteAgeTool(+b.dataset.vote));paintVote();
 
 /* ========== ديوان AQX — نظام مستقل على قاعدة اسأل العالم ========== */
 const DB=CONFIG.DB_URL.replace(/\/$/,"");
