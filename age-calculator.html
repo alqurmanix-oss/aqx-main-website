@@ -749,27 +749,41 @@ $("#write").onclick=()=>modal(m=>{
 loadComments();
 
 
-/* ========== عداد زوار حاسبة العمر — قراءة مباشرة من قاعدة AQX ========== */
+/* ========== عداد زوار حاسبة العمر — بث لحظي مباشر من قاعدة AQX ========== */
+const AQX_VISITOR_DB_URL="https://xzwbfnkwvxqgwctlfyvw.supabase.co";
+const AQX_VISITOR_DB_KEY="sb_publishable_DnPEfYfdRA44MK3vGjmM4A_0kVu2ouw";
+const aqxVisitorRealtime=window.supabase?.createClient
+  ? window.supabase.createClient(AQX_VISITOR_DB_URL,AQX_VISITOR_DB_KEY)
+  : null;
 async function refreshAgeVisitorCounter(){
   const output=$("#aqxVisitorCount");
   if(!output)return;
   try{
-    const response=await fetch(DIWAN_URL+"/rest/v1/rpc/aqx_age_calculator_visitor_stats",{
+    const response=await fetch(AQX_VISITOR_DB_URL+"/rest/v1/rpc/aqx_age_calculator_visitor_stats",{
       method:"POST",
-      headers:{apikey:DIWAN_KEY,Authorization:"Bearer "+DIWAN_KEY,"Content-Type":"application/json",Accept:"application/json"},
+      headers:{apikey:AQX_VISITOR_DB_KEY,Authorization:"Bearer "+AQX_VISITOR_DB_KEY,"Content-Type":"application/json",Accept:"application/json"},
       body:"{}",
       cache:"no-store"
     });
     if(!response.ok)throw new Error("visitor_stats_http_"+response.status);
     const stats=await response.json();
-    const total=Math.max(0,Number(stats?.visitors)||0);
-    output.textContent=total.toLocaleString("en-US");
+    output.textContent=Math.max(0,Number(stats?.visitors)||0).toLocaleString("en-US");
     output.title="إجمالي المشاهدات: "+Math.max(0,Number(stats?.views)||0).toLocaleString("en-US");
   }catch(error){console.warn("AQX visitor counter:",error)}
 }
 refreshAgeVisitorCounter();
-setInterval(()=>{if(!document.hidden)refreshAgeVisitorCounter()},15000);
-document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshAgeVisitorCounter()});
+if(aqxVisitorRealtime){
+  aqxVisitorRealtime.channel("aqx-age-calculator-counter",{
+    config:{broadcast:{self:false}}
+  }).on("broadcast",{event:"visitor_count_changed"},()=>{
+    refreshAgeVisitorCounter();
+  }).subscribe(status=>{
+    if(status==="SUBSCRIBED")refreshAgeVisitorCounter();
+  });
+}
+document.addEventListener("visibilitychange",()=>{
+  if(!document.hidden)refreshAgeVisitorCounter();
+});
 
 /* ========== عداد المتواجدين الحقيقي ========== */
 if(DB){const me=Math.random().toString(36).slice(2,12);
