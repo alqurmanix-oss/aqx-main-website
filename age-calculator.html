@@ -700,10 +700,9 @@ if(diwan){
     .on("postgres_changes",{event:"*",schema:"public",table:"aqx_diwan_entries"},payload=>{
       if((payload.eventType==="INSERT"&&payload.new?.status==="published")||(payload.eventType==="UPDATE"&&payload.new?.status==="published")||payload.eventType==="DELETE") loadComments();
     }).subscribe();
-}else{
-  // بديل تلقائي عند تعذر تحميل مكتبة Supabase: تحديث دوري عبر REST.
-  setInterval(loadComments,20000);
 }
+ // تحديث دوري احتياطي لضمان وصول تصويتات الزوار الآخرين حتى عند تعطل Realtime.
+setInterval(loadComments,15000);
 $("#write").onclick=()=>modal(m=>{
   let pick=AVS[0];const n=el("input"),t=el("textarea"),avs=el("div","avs"),file=el("input"),send=el("button","btn","🚀 انشر بصمتي");
   n.placeholder="اسمك المستعار";n.maxLength=30;t.placeholder="اكتب تعليقك الراقي...";t.rows=4;t.maxLength=500;file.type="file";file.accept="image/*";file.className="hide";
