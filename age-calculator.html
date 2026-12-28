@@ -162,6 +162,16 @@ body{background:radial-gradient(60% 40% at 10% 5%,#ffe3a3aa,transparent 70%),rad
 #up.show{opacity:1;pointer-events:auto;transform:none}
 #up.flip{animation:flip .9s}
 #back{left:14px}
+
+/* AQX visitor counter — read-only database display */
+.aqx-visitor-counter{width:min(420px,94%);margin:14px auto 4px;padding:11px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid #d5ad4b88;border-radius:20px;background:linear-gradient(125deg,#fffefa,#fff4d7 58%,#f4edff);box-shadow:0 8px 24px #8a5a121c,inset 0 1px #fff;direction:rtl}
+.aqx-visitor-info{display:grid;gap:1px;text-align:right}
+.aqx-visitor-title{font-size:.88rem;font-weight:900;color:#6f4a08}
+.aqx-visitor-sub{font-size:.69rem;color:var(--mut)}
+.aqx-visitor-number{direction:ltr;unicode-bidi:isolate;font-family:system-ui,sans-serif;font-size:1.75rem;font-weight:900;line-height:1.15;letter-spacing:1px;color:#087d91;font-variant-numeric:tabular-nums;text-shadow:0 2px 12px #0891b233;min-width:3ch;text-align:center}
+.aqx-visitor-live{display:inline-flex;align-items:center;gap:5px;font-size:.67rem;color:#26845c;white-space:nowrap}
+.aqx-visitor-live i{width:7px;height:7px;border-radius:50%;background:#20b879;box-shadow:0 0 9px #20b879;display:inline-block}
+
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2824609624742379" crossorigin="anonymous"></script>
 </head>
@@ -184,6 +194,15 @@ body{background:radial-gradient(60% 40% at 10% 5%,#ffe3a3aa,transparent 70%),rad
     <h1 class="gold">حاسبة العمر القرمانية</h1>
     <p>عمرك حكاية.. اقرأها بالثانية</p>
     <div class="live"><span class="dot"></span><span id="visitors">أهلاً بك في مجلس AQX</span></div>
+
+  <div class="aqx-visitor-counter" id="aqxVisitorCounter" role="status" aria-live="polite" aria-label="عدد زوار حاسبة العمر">
+    <div class="aqx-visitor-info">
+      <span class="aqx-visitor-title">✦ زوار حاسبة العمر</span>
+      <span class="aqx-visitor-sub">من قاعدة بيانات AQX</span>
+      <span class="aqx-visitor-live"><i></i> تحديث تلقائي</span>
+    </div>
+    <span class="aqx-visitor-number" id="aqxVisitorCount">1</span>
+  </div>
   </section>
 
   <section class="adsense-slot" data-adsense-slot aria-label="إعلان Google أعلى الحاسبة">
@@ -728,6 +747,29 @@ $("#write").onclick=()=>modal(m=>{
   m.append(el("h2","gold","🪶 دوّن بصمتك"),n,avs,file,t,send);
 });
 loadComments();
+
+
+/* ========== عداد زوار حاسبة العمر — قراءة مباشرة من قاعدة AQX ========== */
+async function refreshAgeVisitorCounter(){
+  const output=$("#aqxVisitorCount");
+  if(!output)return;
+  try{
+    const response=await fetch(DIWAN_URL+"/rest/v1/rpc/aqx_age_calculator_visitor_stats",{
+      method:"POST",
+      headers:{apikey:DIWAN_KEY,Authorization:"Bearer "+DIWAN_KEY,"Content-Type":"application/json",Accept:"application/json"},
+      body:"{}",
+      cache:"no-store"
+    });
+    if(!response.ok)throw new Error("visitor_stats_http_"+response.status);
+    const stats=await response.json();
+    const total=Math.max(0,Number(stats?.visitors)||0);
+    output.textContent=total.toLocaleString("en-US");
+    output.title="إجمالي المشاهدات: "+Math.max(0,Number(stats?.views)||0).toLocaleString("en-US");
+  }catch(error){console.warn("AQX visitor counter:",error)}
+}
+refreshAgeVisitorCounter();
+setInterval(()=>{if(!document.hidden)refreshAgeVisitorCounter()},15000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshAgeVisitorCounter()});
 
 /* ========== عداد المتواجدين الحقيقي ========== */
 if(DB){const me=Math.random().toString(36).slice(2,12);
