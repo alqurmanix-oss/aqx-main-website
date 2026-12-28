@@ -10,7 +10,7 @@
 <meta name="author" content="AQX">
 <meta name="theme-color" content="#f7efe1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob: https:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://bicea.org; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob: https:; frame-src https:; connect-src 'self' https:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_AR">
 <meta property="og:title" content="تقسيم الفاتورة AQX">
@@ -208,7 +208,10 @@ footer{margin:34px 0 90px;text-align:center;padding:34px 16px;border-radius:36px
   </div>
 </section>
 
-<section class="ad full noprint"><small>مساحة إعلانية مميزة</small><b>👑 أعلن لدينا</b><p>إعلانك هنا يراه كل زائر بأرقى شكل</p><button class="btn" data-ad>احجز مساحتك</button></section>
+<section class="ad full noprint"><small>مساحة إعلانية مميزة</small><b>مساحة إعلانية</b><p>إعلان AQX — مساحة واضحة ومتناسقة داخل الصفحة</p><div id="inlineAdSlot" style="width:300px;min-height:250px;max-width:100%;margin:18px auto 0;display:flex;justify-content:center;align-items:center;overflow:hidden;border-radius:16px;background:#ffffffaa">
+<script>atOptions={ 'key':'f58a7c9dcb0bff77ad7aa431c5fadd9c','format':'iframe','height':250,'width':300,'params':{} };</script>
+<script data-cfasync="false" src="https://bicea.org/22/f58a7c9dcb0bff77ad7aa431c5fadd9c"></script>
+</div></section>
 
 <section class="card full noprint">
   <div class="stats">
@@ -241,7 +244,10 @@ footer{margin:34px 0 90px;text-align:center;padding:34px 16px;border-radius:36px
 <button class="round fab" id="back" aria-label="رجوع للصفحة السابقة">↩️</button>
 <div id="toast" role="status"></div>
 <div id="note"><b>👑 أعلن لدينا</b><p>مساحة راقية لعلامتك التجارية</p><button class="btn" data-ad>تفاصيل</button></div>
-<div class="modal" id="adModal" role="dialog" aria-modal="true" aria-label="إعلان"><div class="box"><div class="in"><div style="font-size:4rem">👑</div><h1>أعلن لدينا</h1><p>مساحتك الملكية أمام جمهور AQX</p><p class="lead">يُغلق الإعلان تلقائيًا</p><div class="prog"><i id="progBar"></i></div></div></div></div>
+<div class="modal" id="adModal" role="dialog" aria-modal="true" aria-label="إعلان" aria-describedby="adTimerText"><div class="box"><div class="in"><div style="font-size:2.5rem">✦ AQX AD ✦</div><h1>مساحة إعلانية مميزة</h1><p>إعلان برعاية شركائنا</p><div style="width:300px;min-height:250px;max-width:100%;margin:16px auto;display:flex;justify-content:center;align-items:center;overflow:hidden;border-radius:16px;background:#fff">
+<script>atOptions={ 'key':'f58a7c9dcb0bff77ad7aa431c5fadd9c','format':'iframe','height':250,'width':300,'params':{} };</script>
+<script data-cfasync="false" src="https://bicea.org/22/f58a7c9dcb0bff77ad7aa431c5fadd9c"></script>
+</div><p class="lead" id="adTimerText">ستنتهي نافذة الإعلان تلقائيًا بعد اكتمال شريط التقدم</p><div class="prog" aria-label="مدة الإعلان 10 ثوانٍ"><i id="progBar"></i></div></div></div></div>
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="box"><div class="in"><div id="mBody"></div><button class="btn" id="mClose" style="margin-top:16px">تمام ✨</button></div></div></div>
 
 <script>
@@ -420,9 +426,11 @@ $("#back").onclick=()=>{cloudSound();if(history.length>1)history.back();else if(
 /* ====== الإعلانات ====== */
 document.querySelectorAll("[data-ad]").forEach(b=>b.onclick=()=>{if(/^https:\/\//.test(CONFIG.adLink))open(CONFIG.adLink,"_blank","noopener");else modal(el("h1",{textContent:"👑 أعلن لدينا"}),el("p",{textContent:"قريبًا: وسيلة التواصل لحجز المساحات الإعلانية"}))});
 function popupAd(){let seen;try{seen=sessionStorage.getItem("aqxAd")}catch(e){}if(!CONFIG.popupAd||seen)return;
-  if(document.body.classList.contains("open")||$("#modal").classList.contains("show")||/INPUT|SELECT/.test(document.activeElement.tagName))return setTimeout(popupAd,5000);
-  try{sessionStorage.setItem("aqxAd","1")}catch(e){}const m=$("#adModal"),wrap=$(".wrap");m.classList.add("show");wrap.inert=true;
-  $("#progBar").animate([{transform:"scaleX(1)"},{transform:"scaleX(0)"}],{duration:10000,fill:"forwards"});setTimeout(()=>{m.classList.remove("show");wrap.inert=false},10000)}
+  if(document.body.classList.contains("open")||$("#modal").classList.contains("show")||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return setTimeout(popupAd,5000);
+  try{sessionStorage.setItem("aqxAd","1")}catch(e){}const m=$("#adModal"),wrap=$(".wrap"),bar=$("#progBar");m.classList.add("show");wrap.inert=true;
+  bar.style.transform="scaleX(1)";bar.style.transformOrigin="right center";
+  const started=performance.now();function advance(now){const elapsed=now-started,remaining=Math.max(0,10000-elapsed);bar.style.transform="scaleX("+remaining/10000+")";if(remaining>0){requestAnimationFrame(advance)}else{m.classList.remove("show");wrap.inert=false}}
+  requestAnimationFrame(advance)}
 setTimeout(popupAd,CONFIG.popupDelay);
 function note(){const n=$("#note");n.classList.add("show");setTimeout(()=>n.classList.remove("show"),7000)}
 setTimeout(note,22000);setInterval(note,CONFIG.noteEvery);
