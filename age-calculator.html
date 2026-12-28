@@ -648,13 +648,29 @@ function paintComments(){
     card.append(top,el("p","",String(c.message)),r);box.append(card)
   });
 }
+let commentVoteVisitor=store.get("commentVoteVisitor","");
+if(!commentVoteVisitor){commentVoteVisitor=crypto.randomUUID?crypto.randomUUID():("aqx-cv-"+Date.now().toString(36)+Math.random().toString(36).slice(2));store.set("commentVoteVisitor",commentVoteVisitor)}
+async function syncCommentVotes(){
+  try{
+    const r=await fetch(DIWAN_API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"comment_vote_state",visitor_id:commentVoteVisitor})});
+    const d=await r.json();if(!r.ok||!d.ok)throw Error(d.error||"vote_state_failed");
+    const mine={};Object.entries(d.votes||{}).forEach(([id,v])=>mine[id]=Number(v));
+    store.set("cv",mine);paintComments();
+  }catch(error){console.warn("AQX comment vote state:",error)}
+}
 async function vote(c,val){
-  const mine=store.get("cv",{}),old=mine[c.id]||0,nw=old===val?0:val;
-  if(old===1)c.likes_count=Math.max(0,Number(c.likes_count||0)-1);
-  if(old===-1)c.dislikes_count=Math.max(0,Number(c.dislikes_count||0)-1);
-  if(nw===1)c.likes_count=Number(c.likes_count||0)+1;
-  if(nw===-1)c.dislikes_count=Number(c.dislikes_count||0)+1;
-  mine[c.id]=nw;store.set("cv",mine);paintComments();
+  const mine=store.get("cv",{}),old=Number(mine[c.id]||0),nw=old===val?0:val;
+  const buttons=[...$("#comments").querySelectorAll("button")];buttons.forEach(b=>b.disabled=true);
+  try{
+    const r=await fetch(DIWAN_API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"comment_vote",visitor_id:commentVoteVisitor,entry_id:c.id,vote:nw})});
+    const d=await r.json();if(!r.ok||!d.ok)throw Error(d.error||"vote_save_failed");
+    c.likes_count=Number(d.likes||0);c.dislikes_count=Number(d.dislikes||0);
+    if(d.current)mine[c.id]=Number(d.current);else delete mine[c.id];
+    store.set("cv",mine);paintComments();
+  }catch(error){
+    console.warn("AQX comment vote:",error);
+    notice("!","لم يُسجل التفاعل","تعذر حفظ تصويتك، حاول مرة أخرى.");
+  }finally{buttons.forEach(b=>b.disabled=false)}
 }
 async function loadComments(){
   try{
@@ -670,7 +686,7 @@ async function loadComments(){
       data=await response.json();
     }
     if(error)throw error;
-    comments=Array.isArray(data)?data:[];paintComments();$("#cmNote").textContent="";
+    comments=Array.isArray(data)?data:[];paintComments();$("#cmNote").textContent="";await syncCommentVotes();
   }catch(error){
     console.warn("AQX Diwan comments:",error);
     $("#cmNote").textContent="تعذر تحميل التعليقات حالياً";
