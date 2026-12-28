@@ -688,14 +688,38 @@ function paintTheme(){THEMES[th%4].forEach((c,i)=>document.documentElement.style
 $("#theme").onclick=()=>{th++;store.set("theme",th);paintTheme()};paintTheme();
 
 /* ========== الأيقونة العائمة ========== */
-const DUAS=["اللهم بارك لي في عمري وعملي ورزقي","ربِّ أوزعني أن أشكر نعمتك التي أنعمت عليّ","اللهم اجعل خير عمري آخره وخير عملي خواتمه","ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار","اللهم إني أسألك العفو والعافية","يا مقلب القلوب ثبت قلبي على دينك","ربِّ اشرح لي صدري ويسر لي أمري","اللهم ارزقني راحة البال وحسن الخاتمة","ربِّ زدني علماً","اللهم احفظ لي أهلي وأحبتي"];
-let di=Math.random()*DUAS.length|0,moved=false;
+const FOUNDER_CONTENT_API="https://uwsqbpwukkbcmtedamwc.supabase.co/functions/v1/aqx-founder-content";
+const FOUNDER_CONTENT_KEY="sb_publishable_PYvbVR-wbqEVXorD0dc-EA_NQyaeN1_";
+let moved=false;
 const dua=$("#dua");
 dua.onpointerdown=e=>{moved=false;const r=dua.getBoundingClientRect(),dx=e.clientX-r.left,dy=e.clientY-r.top,x0=e.clientX,y0=e.clientY;dua.setPointerCapture(e.pointerId);
   dua.onpointermove=m=>{if(Math.hypot(m.clientX-x0,m.clientY-y0)<7&&!moved)return;moved=true;
     dua.style.left=Math.max(0,Math.min(innerWidth-54,m.clientX-dx))+"px";dua.style.top=Math.max(0,Math.min(innerHeight-54,m.clientY-dy))+"px";dua.style.bottom="auto"};
   dua.onpointerup=dua.onpointercancel=()=>dua.onpointermove=null};
-dua.onclick=()=>{if(moved)return;modal(m=>{m.append(el("div","crown","🤲"),el("h2","gold","دعاء لك"),el("p","",DUAS[di++%DUAS.length]),el("h3","gold","كلمة المؤسس"),el("p","",CONFIG.FOUNDER),el("div","sign gold","Mohamed Bassiouny"))})};
+dua.onclick=async()=>{if(moved)return;
+  modal(m=>{m.append(el("div","crown","🤲"),el("h2","gold","دعاء لك"),el("p","","جارٍ تحميل دعائك وكلمة المؤسس..."))});
+  try{
+    const response=await fetch(FOUNDER_CONTENT_API+"?platform=aqx-age&lang=ar&v="+Date.now(),{
+      method:"GET",
+      headers:{apikey:FOUNDER_CONTENT_KEY,Authorization:"Bearer "+FOUNDER_CONTENT_KEY,Accept:"application/json"},
+      cache:"no-store"
+    });
+    if(!response.ok)throw new Error("HTTP "+response.status);
+    const data=await response.json();
+    if(!data?.ok||!data.dua?.text||!data.founder?.welcome)throw new Error("Content unavailable");
+    modal(m=>{m.append(
+      el("div","crown","🤲"),
+      el("h2","gold","دعاء لك"),
+      el("p","",data.dua.text),
+      el("h3","gold",data.founder.title||"كلمة المؤسس"),
+      el("p","",data.founder.welcome),
+      el("div","sign gold","Mohamed Bassiouny")
+    )});
+  }catch(error){
+    console.warn("AQX founder content unavailable:",error);
+    modal(m=>{m.append(el("div","crown","🤲"),el("h2","gold","دعاء لك"),el("p","","تعذر تحميل المحتوى الآن. حاول فتح الأيقونة مرة أخرى."))});
+  }
+};
 
 /* استرجاع آخر إدخال */
 const d=new Date();$("#bd").max=$("#other").max=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
