@@ -216,7 +216,7 @@ footer{margin:34px 0 90px;text-align:center;padding:34px 16px;border-radius:36px
 
 <section class="card full noprint">
   <div class="stats">
-    <div class="stat">👁️ زوار الصفحة (تجريبي)<b id="visits">0</b></div>
+    <div class="stat">👁️ زوار الصفحة من بلوجر AQX<b id="visits">—</b><small id="visitsMeta" style="display:block;font-size:11px;opacity:.7;margin-top:4px">جارٍ تحميل الإحصائيات الفعلية...</small></div>
     <div class="stat">🍽️ عدد الأصناف<b id="stItems">0</b></div>
     <div class="stat">👥 عدد الأشخاص<b id="stPeople">0</b></div>
     <div class="stat">📊 متوسط الفرد<b id="stAvg">0</b></div>
@@ -500,10 +500,30 @@ setTimeout(popupAd,CONFIG.popupDelay);
 function note(){const n=$("#note");n.classList.add("show");setTimeout(()=>n.classList.remove("show"),7000)}
 setTimeout(note,22000);setInterval(note,CONFIG.noteEvery);
 
-/* ====== عداد الزوار التجريبي: استبدل هذه الدالة بقاعدة بياناتك ======
-   ملاحظة: عند الربط أضف رابط القاعدة إلى connect-src في أعلى الصفحة */
-async function getVisits(){let v=Number(store.get("aqxVisits"))||0;store.set("aqxVisits",++v);return v}
-getVisits().then(v=>$("#visits").textContent=v.toLocaleString("ar-EG"));
+/* ====== زوار صفحة تقسيم الفاتورة على بلوجر: قراءة فعلية من قاعدة AQX ====== */
+const AQX_VISITORS_URL="https://xzwbfnkwvxqgwctlfyvw.supabase.co/functions/v1/aqx-invoice-visitors";
+async function getVisits(){
+  const response=await fetch(AQX_VISITORS_URL,{method:"GET",headers:{Accept:"application/json"},cache:"no-store"});
+  if(!response.ok)throw new Error("Visitor API HTTP "+response.status);
+  const data=await response.json();
+  if(!Number.isFinite(Number(data.total_views))||!Number.isFinite(Number(data.unique_visitors)))throw new Error("Invalid visitor statistics");
+  return data;
+}
+async function refreshVisits(){
+  const value=$("#visits"),meta=$("#visitsMeta");
+  try{
+    const data=await getVisits();
+    value.textContent=Number(data.total_views).toLocaleString("ar-EG");
+    meta.textContent="زائر فريد: "+Number(data.unique_visitors).toLocaleString("ar-EG")+" · المصدر: قاعدة AQX / بلوجر";
+    meta.title=data.last_visit_at?"آخر زيارة مسجلة: "+new Date(data.last_visit_at).toLocaleString("ar-EG"):"لا توجد زيارة مسجلة";
+  }catch(error){
+    value.textContent="—";
+    meta.textContent="تعذر تحميل إحصائيات الزوار حاليًا";
+    console.error("AQX visitor statistics",error);
+  }
+}
+refreshVisits();
+setInterval(refreshVisits,60000);
 
 
 /* ====== Google AdSense: collapse empty units, reveal only filled ads ====== */
