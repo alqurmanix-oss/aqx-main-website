@@ -612,7 +612,8 @@ const AVS=["🦁","🦅","🐺","🦄","🌹","👑","💎","🌙","🚀","🦋"
 const DIWAN_URL="https://uwsqbpwukkbcmtedamwc.supabase.co";
 const DIWAN_KEY="sb_publishable_PYvbVR-wbqEVXorD0dc-EA_NQyaeN1_";
 const DIWAN_API=DIWAN_URL+"/functions/v1/aqx-diwan";
-const diwan=window.supabase.createClient(DIWAN_URL,DIWAN_KEY);
+// تهيئة Supabase بشكل آمن حتى لا تتوقف بقية الصفحة إذا تعذر تحميل مكتبة المتصفح.
+const diwan=window.supabase?.createClient ? window.supabase.createClient(DIWAN_URL,DIWAN_KEY) : null;
 syncAgeVotes();
 $("#cmNote").textContent="";
 let comments=[];
@@ -639,14 +640,37 @@ async function vote(c,val){
   mine[c.id]=nw;store.set("cv",mine);paintComments();
 }
 async function loadComments(){
-  const {data,error}=await diwan.from("aqx_diwan_entries").select("id,display_name,message,avatar,likes_count,dislikes_count,created_at").eq("status","published").order("created_at",{ascending:false}).limit(100);
-  if(error){$("#cmNote").textContent="تعذر تحميل التعليقات حالياً";return}
-  comments=data||[];paintComments();
+  try{
+    let data,error;
+    if(diwan){
+      const result=await diwan.from("aqx_diwan_entries").select("id,display_name,message,avatar,likes_count,dislikes_count,created_at").eq("status","published").order("created_at",{ascending:false}).limit(100);
+      data=result.data;error=result.error;
+    }else{
+      const response=await fetch(DIWAN_URL+"/rest/v1/aqx_diwan_entries?select=id,display_name,message,avatar,likes_count,dislikes_count,created_at&status=eq.published&order=created_at.desc&limit=100",{
+        headers:{apikey:DIWAN_KEY,Authorization:"Bearer "+DIWAN_KEY,Accept:"application/json"},cache:"no-store"
+      });
+      if(!response.ok)throw Error("comments_http_"+response.status);
+      data=await response.json();
+    }
+    if(error)throw error;
+    comments=Array.isArray(data)?data:[];paintComments();$("#cmNote").textContent="";
+  }catch(error){
+    console.warn("AQX Diwan comments:",error);
+    $("#cmNote").textContent="تعذر تحميل التعليقات حالياً";
+    // لا نخفي مساحة التعليقات ولا نعطل نافذة إضافة البصمة عند تعذر الاتصال.
+    if(!comments.length)paintComments();
+  }
 }
-const diwanChannel=diwan.channel("aqx-diwan-live")
-  .on("postgres_changes",{event:"*",schema:"public",table:"aqx_diwan_entries"},payload=>{
-    if(payload.eventType==="INSERT"&&payload.new?.status==="published"||payload.eventType==="UPDATE"&&payload.new?.status==="published"||payload.eventType==="DELETE") loadComments();
-  }).subscribe();
+let diwanChannel=null;
+if(diwan){
+  diwanChannel=diwan.channel("aqx-diwan-live")
+    .on("postgres_changes",{event:"*",schema:"public",table:"aqx_diwan_entries"},payload=>{
+      if((payload.eventType==="INSERT"&&payload.new?.status==="published")||(payload.eventType==="UPDATE"&&payload.new?.status==="published")||payload.eventType==="DELETE") loadComments();
+    }).subscribe();
+}else{
+  // بديل تلقائي عند تعذر تحميل مكتبة Supabase: تحديث دوري عبر REST.
+  setInterval(loadComments,20000);
+}
 $("#write").onclick=()=>modal(m=>{
   let pick=AVS[0];const n=el("input"),t=el("textarea"),avs=el("div","avs"),file=el("input"),send=el("button","btn","🚀 انشر بصمتي");
   n.placeholder="اسمك المستعار";n.maxLength=30;t.placeholder="اكتب تعليقك الراقي...";t.rows=4;t.maxLength=500;file.type="file";file.accept="image/*";file.className="hide";
