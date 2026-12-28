@@ -734,7 +734,7 @@ async function searchSidebarDatabase(query){
   sidebarSearchController=new AbortController();
   try{
     const response=await fetch(SIDEBAR_SEARCH_API+"?q="+encodeURIComponent(query),{
-      method:"GET",headers:{Accept:"application/json"},cache:"no-store",signal:sidebarSearchController.signal
+      method:"GET",cache:"no-store",signal:sidebarSearchController.signal
     });
     if(!response.ok)throw new Error("Search HTTP "+response.status);
     const data=await response.json();
@@ -749,7 +749,7 @@ async function searchSidebarDatabase(query){
     }
   }
 }
-$("#q").oninput=e=>{
+$("#q").addEventListener("input",e=>{
   const query=e.target.value.trim(),q=norm(query),s=$("#sug");s.textContent="";
   if(sidebarSearchTimer)clearTimeout(sidebarSearchTimer);
   if(sidebarSearchController)sidebarSearchController.abort();
@@ -757,8 +757,8 @@ $("#q").oninput=e=>{
   LINKS.forEach((l,i)=>{if(norm(l[0]+" "+l[2].split("/").pop()).includes(q)){
     const a=el("a","item search-result");a.href=l[2];a.append(el("i","","🔎"),el("span","",l[0]));s.append(a);
   }});
-  sidebarSearchTimer=setTimeout(()=>searchSidebarDatabase(query),140);
-};
+  sidebarSearchTimer=setTimeout(()=>searchSidebarDatabase(query),120);
+});
 $("#q").onkeydown=e=>{if(e.key==="Enter")$("#sug a")?.click()};
 let going;
 function portal(i){
