@@ -637,7 +637,6 @@ $("#write").onclick=()=>modal(m=>{
       if(!res.ok||!data.ok)throw Error(data.error||"send_failed");
       tone(500,1500,.7,"triangle");
       notice("✓","وصلت بصمتك","تم إرسالها للمراجعة، وستظهر تلقائياً في الديوان بعد الموافقة.");
-      m.remove();
     }catch(e){
       send.disabled=false;send.textContent="تعذر الإرسال، حاول ثانية";
       if(String(e.message).includes("telegram_not_configured"))notice("!","تعذر الإرسال","خدمة المراجعة غير مهيأة حالياً.");
