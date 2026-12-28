@@ -123,7 +123,7 @@ input:focus,textarea:focus{border-color:var(--neon);box-shadow:0 0 18px #22e5ff4
 .item{--h:40;display:flex;align-items:center;gap:11px;width:100%;text-align:right;padding:11px 13px;margin:8px 0;border-radius:17px;border:1px solid hsl(var(--h) 90% 62%/.5);background:linear-gradient(270deg,hsl(var(--h) 90% 55%/.2),#0000);font-weight:800;text-decoration:none;color:var(--txt);transition:.25s}
 .item:hover{transform:translateX(-8px);box-shadow:0 0 22px hsl(var(--h) 90% 60%/.55)}
 .item i{font-style:normal;font-size:1.35rem}
-#sug .item{margin:4px 0;padding:6px 12px}
+#sug .item{margin:4px 0;padding:6px 12px}\n#sug .search-result{display:flex;align-items:flex-start}\n#sug .search-result span{display:grid;gap:2px;min-width:0}\n#sug .search-result b{font-size:.9rem}\n#sug .search-result small{font-size:.72rem;color:var(--mut);font-weight:600;line-height:1.45}
 /* portal */
 #portal{position:fixed;inset:0;z-index:100;display:none;place-items:center;background:#fdf4ffee;overflow:hidden}
 #portal.open{display:grid}
@@ -715,8 +715,38 @@ menu.addEventListener("touchend",e=>{if(sx-e.changedTouches[0].clientX>70)closeM
 function link([name,icon,url],i){const a=el("a","item");a.href=url;a.style.setProperty("--h",(i*47)%360);a.append(el("i","",icon),el("span","",name));a.onclick=e=>{e.preventDefault();portal(i)};return a}
 LINKS.forEach((l,i)=>$("#nav").append(link(l,i)));
 const norm=s=>s.replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").toLowerCase();
-$("#q").oninput=e=>{const q=norm(e.target.value.trim()),s=$("#sug");s.textContent="";if(!q)return;
-  LINKS.forEach((l,i)=>{if(norm(l[0]+" "+l[2].split("/").pop()).includes(q))s.append(link(l,i))});if(!s.children.length)s.append(el("p","","لا توجد نتيجة، جرّب كلمة أخرى"))};
+const SIDEBAR_SEARCH_API="https://xzwbfnkwvxqgwctlfyvw.supabase.co/functions/v1/aqx-sidebar-suggest";
+let sidebarSearchTimer=null,sidebarSearchController=null;
+function addDatabaseSuggestion(r){
+  if(!r?.url)return;
+  const a=el("a","item search-result");a.href=r.url;
+  a.append(el("i","","🔎"),el("span","",""));
+  const body=a.querySelector("span");body.append(el("b","",r.title||r.url));
+  if(r.description)body.append(el("small","",String(r.description).replace(/<[^>]*>/g," ").slice(0,110)));
+  $("#sug").append(a);
+}
+async function searchSidebarDatabase(q){
+  if(sidebarSearchController)sidebarSearchController.abort();
+  sidebarSearchController=new AbortController();
+  try{
+    const response=await fetch(SIDEBAR_SEARCH_API+"?q="+encodeURIComponent(q),{
+      method:"GET",headers:{Accept:"application/json"},cache:"no-store",signal:sidebarSearchController.signal
+    });
+    if(!response.ok)return;
+    const data=await response.json();
+    if(norm($("#q").value.trim())!==q)return;
+    (data.results||[]).forEach(addDatabaseSuggestion);
+    if(!$("#sug").children.length)$("#sug").append(el("p","","لا توجد نتيجة، جرّب كلمة أخرى"));
+  }catch(error){if(error.name!=="AbortError")console.warn("AQX sidebar search:",error)}
+}
+$("#q").oninput=e=>{
+  const q=norm(e.target.value.trim()),s=$("#sug");s.textContent="";
+  if(sidebarSearchTimer)clearTimeout(sidebarSearchTimer);
+  if(sidebarSearchController)sidebarSearchController.abort();
+  if(!q)return;
+  LINKS.forEach((l,i)=>{if(norm(l[0]+" "+l[2].split("/").pop()).includes(q))s.append(link(l,i))});
+  sidebarSearchTimer=setTimeout(()=>searchSidebarDatabase(q),140);
+};
 $("#q").onkeydown=e=>{if(e.key==="Enter")$("#sug a")?.click()};
 let going;
 function portal(i){
