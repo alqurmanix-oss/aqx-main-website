@@ -10,7 +10,7 @@
 <meta name="author" content="AQX">
 <meta name="theme-color" content="#f7efe1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://bicea.org https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob: https:; frame-src https:; connect-src 'self' https:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://esm.sh https://bicea.org https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob: https:; frame-src https:; connect-src 'self' https: wss:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_AR">
 <meta property="og:title" content="تقسيم الفاتورة AQX">
@@ -530,7 +530,13 @@ async function refreshVisitsLive(){
   visitsRefreshInFlight=true;
   try{await refreshVisits()}finally{visitsRefreshInFlight=false}
 }
-setInterval(refreshVisitsLive,3000);
+// اتصال WebSocket مباشر: كل زيارة جديدة تُرسل إشارة من قاعدة البيانات فور تسجيلها.
+import("https://esm.sh/@supabase/supabase-js@2").then(({createClient})=>{
+  const liveClient=createClient("https://xzwbfnkwvxqgwctlfyvw.supabase.co","sb_publishable_DnPEfYfdRA44MK3vGjmM4A_0kVu2ouw");
+  liveClient.channel("aqx:invoice-splitter:live")
+    .on("broadcast",{event:"aqx_invoice_pageview"},()=>refreshVisitsLive())
+    .subscribe(status=>{if(status==="SUBSCRIBED")refreshVisitsLive()});
+}).catch(error=>console.error("AQX live visitor channel",error));
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshVisitsLive()});
 
 
