@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>AQX | حاسبة العمر الملكية</title>
+<title>AQX | حاسبة العمر القرمانية</title>
 <meta name="description" content="احسب عمرك بالميلادي والهجري بالثانية، واكتشف أكثر من 200 معلومة عن رحلتك.">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&family=Aref+Ruqaa:wght@700&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
-:root{--g1:#fff1b8;--g2:#e6b84f;--g3:#8a5a12;--neon:#22e5ff;--neon2:#ff3df0;--bg:#05050a;--card:#0e0e19;--line:#ffffff17;--txt:#f5f1e6;--mut:#a9a5b8}
+:root{--g1:#e9bd4f;--g2:#b8860b;--g3:#7a5008;--neon:#0891b2;--neon2:#c026d3;--bg:#fffaf0;--card:#fffdf8;--line:#b8860b33;--txt:#2a1e4a;--mut:#6d6487}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
 body{font-family:Cairo,system-ui,sans-serif;background:var(--bg);color:var(--txt);line-height:1.7;overflow-x:hidden}
@@ -16,17 +16,17 @@ button{cursor:pointer;border:0;background:none}
 .wrap{max-width:980px;margin:auto;padding:16px 14px 40px}
 .gold{background:linear-gradient(110deg,var(--g3),var(--g2) 25%,var(--g1) 45%,var(--g2) 65%,var(--g3));background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
 @keyframes shine{to{background-position:-250% 0}}
-.frame{position:relative;background:linear-gradient(var(--card),var(--card)) padding-box,conic-gradient(from var(--a),var(--g3),var(--g1),var(--g3),var(--neon),var(--g3),var(--g2),var(--g3)) border-box;border:1.5px solid transparent;border-radius:24px;animation:turn 8s linear infinite;box-shadow:0 18px 50px #000a,0 0 30px #e6b84f18}
+.frame{position:relative;background:linear-gradient(var(--card),var(--card)) padding-box,conic-gradient(from var(--a),var(--g3),var(--g1),var(--g3),var(--neon),var(--g3),var(--g2),var(--g3)) border-box;border:1.5px solid transparent;border-radius:24px;animation:turn 8s linear infinite;box-shadow:0 16px 40px #8a5a1226,0 0 30px #e9bd4f33}
 @property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
 @keyframes turn{to{--a:360deg}}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 18px;border-radius:50px;font-weight:800;background:linear-gradient(135deg,var(--g1),var(--g2),#b07a1e);color:#1c1200;box-shadow:0 6px 22px #e6b84f44;transition:.25s;text-decoration:none}
 .btn:hover{transform:translateY(-3px) scale(1.03)}
-.btn.alt{background:#ffffff0d;color:var(--txt);border:1px solid #e6b84f66;box-shadow:none}
+.btn.alt{background:#ffffff;color:var(--txt);border:1px solid #e6b84f66;box-shadow:none}
 .btn.on{background:var(--neon);color:#00151a}
 .row{display:flex;flex-wrap:wrap;gap:9px;justify-content:center}
 header{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.aqx{font-weight:900;font-size:1.25rem;letter-spacing:4px;color:#fff;text-shadow:0 0 8px var(--neon),0 0 22px var(--neon),0 0 44px var(--neon2);border:1px solid var(--neon);border-radius:14px;padding:5px 16px;box-shadow:0 0 16px var(--neon),inset 0 0 12px #22e5ff66;animation:flick 3s infinite}
-@keyframes flick{50%{box-shadow:0 0 30px var(--neon2),inset 0 0 14px #ff3df066;border-color:var(--neon2)}}
+.aqx{font-weight:900;font-size:1.25rem;letter-spacing:4px;color:#fff;background:linear-gradient(120deg,#0891b2,#7c3aed,#c026d3);text-shadow:0 0 8px #fff9;border:1px solid var(--neon);border-radius:14px;padding:5px 16px;box-shadow:0 0 18px #22d3eeaa;animation:flick 3s infinite}
+@keyframes flick{50%{box-shadow:0 0 30px #e879f9aa;border-color:var(--neon2)}}
 .ico{width:44px;height:44px;border-radius:50%;border:1px solid #e6b84f66;display:grid;place-items:center;font-size:1.2rem;background:var(--card)}
 .hero{text-align:center;padding:30px 0 18px}
 .hero h1{font-family:'Aref Ruqaa',serif;font-size:clamp(2.6rem,11vw,5rem);line-height:1.5}
@@ -35,7 +35,7 @@ header{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .dot{width:9px;height:9px;border-radius:50%;background:#3dff9a;box-shadow:0 0 12px #3dff9a}
 .panel{padding:22px;margin:16px 0}
 label{display:block;font-weight:800;color:var(--g2);margin-bottom:5px}
-input,textarea{width:100%;background:#07070e;border:1px solid #e6b84f55;border-radius:15px;padding:12px 14px;outline:0;color-scheme:dark}
+input,textarea{width:100%;background:#fff;border:1px solid #e6b84f55;border-radius:15px;padding:12px 14px;outline:0;color-scheme:light}
 input:focus,textarea:focus{border-color:var(--neon);box-shadow:0 0 18px #22e5ff44}
 .g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:14px}
 .hide{display:none!important}
@@ -46,24 +46,24 @@ input:focus,textarea:focus{border-color:var(--neon);box-shadow:0 0 18px #22e5ff4
 #card{text-align:center;padding:26px 16px;overflow:hidden}
 .crown{font-size:2.8rem;filter:drop-shadow(0 0 14px #e6b84f)}
 .big{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px auto;max-width:560px}
-.unit{border:1px solid #e6b84f55;border-radius:18px;padding:10px 4px;background:linear-gradient(160deg,#ffffff0c,#0000)}
+.unit{border:1px solid #e6b84f55;border-radius:18px;padding:10px 4px;background:linear-gradient(160deg,#ffffff,#0000)}
 .unit b{display:block;font-size:clamp(1.6rem,7vw,2.6rem);font-weight:900;font-variant-numeric:tabular-nums;line-height:1.3}
 .unit span{color:var(--mut);font-size:.85rem}
 .tags{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:12px 0}
-.tag{border:1px solid var(--line);border-radius:30px;padding:4px 13px;font-size:.87rem;background:#ffffff08}
-.bar{height:9px;border-radius:9px;background:#ffffff14;overflow:hidden;margin:6px 0 16px}
+.tag{border:1px solid var(--line);border-radius:30px;padding:4px 13px;font-size:.87rem;background:#ffffffaa}
+.bar{height:9px;border-radius:9px;background:#7a500818;overflow:hidden;margin:6px 0 16px}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--neon),var(--g2),var(--neon2))}
 .facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px;margin-top:14px}
 .fact{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px 10px;text-align:center;transition:.3s;content-visibility:auto;contain-intrinsic-size:150px}
 .fact:hover{transform:translateY(-5px);border-color:var(--g2);box-shadow:0 0 22px #e6b84f33}
 .fact em{font-style:normal;font-size:1.6rem}
 .fact span{display:block;color:var(--mut);font-size:.8rem}
-.fact b{display:block;color:var(--g1);font-size:1.02rem;word-break:break-word}
+.fact b{display:block;color:var(--g3);font-size:1.02rem;word-break:break-word}
 .h{font-family:'Aref Ruqaa',serif;font-size:2rem;text-align:center;margin:26px 0 8px}
 /* comments */
 .cm{padding:16px;margin:12px 0}
 .cm .top{display:flex;gap:10px;align-items:center}
-.av{width:50px;height:50px;border-radius:50%;border:2px solid var(--g2);display:grid;place-items:center;font-size:1.6rem;object-fit:cover;background:#111;flex:none}
+.av{width:50px;height:50px;border-radius:50%;border:2px solid var(--g2);display:grid;place-items:center;font-size:1.6rem;object-fit:cover;background:#fff5dc;flex:none}
 .cm p{margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere}
 .cm .btn{padding:4px 14px;font-size:.85rem}
 .avs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
@@ -71,7 +71,7 @@ input:focus,textarea:focus{border-color:var(--neon);box-shadow:0 0 18px #22e5ff4
 .avs button.sel{border-color:var(--neon);box-shadow:0 0 16px var(--neon);transform:scale(1.12)}
 .avs img{width:100%;height:100%;object-fit:cover}
 /* modal */
-.ov{position:fixed;inset:0;z-index:80;background:#020206e6;backdrop-filter:blur(9px);display:none;place-items:center;padding:16px}
+.ov{position:fixed;inset:0;z-index:80;background:#f6ecd9e8;backdrop-filter:blur(9px);display:none;place-items:center;padding:16px}
 .ov.open{display:grid}
 .box{width:min(460px,100%);max-height:90vh;overflow:auto;padding:24px;text-align:center;animation:pop .55s cubic-bezier(.2,1.5,.4,1),turn 6s linear infinite}
 @keyframes pop{from{opacity:0;transform:scale(.4) rotateX(60deg)}}
@@ -80,23 +80,23 @@ input:focus,textarea:focus{border-color:var(--neon);box-shadow:0 0 18px #22e5ff4
 #adBar{height:100%;width:100%;transform-origin:right;background:linear-gradient(90deg,var(--neon2),var(--g2),var(--neon))}
 #adBar.run{animation:drain 10s linear forwards}
 @keyframes drain{to{transform:scaleX(0)}}
-.toast{position:fixed;z-index:70;bottom:18px;left:50%;transform:translate(-50%,200%);width:min(360px,92vw);padding:12px 16px;text-align:center;transition:.6s cubic-bezier(.2,1.3,.4,1);visibility:hidden;text-decoration:none;color:var(--txt)}
+.toast{position:fixed;z-index:70;top:14px;left:50%;transform:translate(-50%,-200%);width:min(360px,92vw);padding:12px 16px;text-align:center;transition:.6s cubic-bezier(.2,1.3,.4,1);visibility:hidden;text-decoration:none;color:var(--txt)}
 .toast.show{transform:translate(-50%,0);visibility:visible}
 /* menu */
-#shade{position:fixed;inset:0;background:#000b;z-index:40;opacity:0;visibility:hidden;transition:.5s}
-#menu{position:fixed;top:0;bottom:0;right:0;z-index:41;width:min(345px,90vw);overflow-y:auto;background:#090914f7;border-left:1px solid var(--neon);box-shadow:-10px 0 45px #22e5ff44;padding:18px;border-radius:26px 0 0 26px;transform:translate(calc(-50vw + 50%),0) scale(0);opacity:0;visibility:hidden;transition:transform .7s cubic-bezier(.2,.9,.25,1),opacity .6s,visibility .7s}
+#shade{position:fixed;inset:0;background:#6d4c9a44;z-index:40;opacity:0;visibility:hidden;transition:.5s}
+#menu{position:fixed;top:0;bottom:0;right:0;z-index:41;width:min(345px,90vw);overflow-y:auto;background:#fffaf0fa;border-left:1px solid var(--neon);box-shadow:-10px 0 45px #22e5ff44;padding:18px;border-radius:26px 0 0 26px;transform:translate(calc(-50vw + 50%),0) scale(0);opacity:0;visibility:hidden;transition:transform .7s cubic-bezier(.2,.9,.25,1),opacity .6s,visibility .7s}
 .mopen #menu{transform:none;opacity:1;visibility:visible}
 .mopen #shade{opacity:1;visibility:visible}
 #menu.gone{transform:translateX(-110vw) rotate(-8deg);opacity:0}
 .clock{text-align:center;margin:12px 0;border:1px solid var(--line);border-radius:18px;padding:8px;font-size:.88rem}
 .clock b{display:block;font-size:1.7rem;color:var(--neon);text-shadow:0 0 12px var(--neon);font-variant-numeric:tabular-nums}
 .search{position:relative;margin:18px 0;height:60px}
-.water{position:absolute;inset:6px;border-radius:30px;overflow:hidden;background:#03131c}
+.water{position:absolute;inset:6px;border-radius:30px;overflow:hidden;background:#e6f8ff}
 .water svg{position:absolute;bottom:0;left:0;width:200%;height:65%;animation:flow 4s linear infinite}
 .water svg+svg{animation-duration:7s;animation-direction:reverse;opacity:.55;height:80%}
 @keyframes flow{to{transform:translateX(-50%)}}
-.search input{position:absolute;inset:6px;width:calc(100% - 12px);height:48px;background:transparent;border:0;border-radius:30px;text-align:center;font-weight:800;text-shadow:0 1px 5px #000}
-.search input::placeholder{color:#fff}
+.search input{position:absolute;inset:6px;width:calc(100% - 12px);height:48px;background:transparent;border:0;border-radius:30px;text-align:center;font-weight:800;color:#06364a;text-shadow:0 1px 6px #fff}
+.search input::placeholder{color:#06364a}
 .snake{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;animation:hue 5s linear infinite}
 .snake rect{fill:none;stroke:#3dff9a;stroke-linecap:round;animation:slither 5s linear infinite}
 @keyframes slither{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
@@ -106,7 +106,7 @@ input:focus,textarea:focus{border-color:var(--neon);box-shadow:0 0 18px #22e5ff4
 .item i{font-style:normal;font-size:1.35rem}
 #sug .item{margin:4px 0;padding:6px 12px}
 /* portal */
-#portal{position:fixed;inset:0;z-index:100;display:none;place-items:center;background:#000e;overflow:hidden}
+#portal{position:fixed;inset:0;z-index:100;display:none;place-items:center;background:#fdf4ffee;overflow:hidden}
 #portal.open{display:grid}
 .ring{position:absolute;width:var(--s);height:var(--s);border-radius:var(--r);border:5px var(--st) hsl(var(--h) 100% 60%);box-shadow:0 0 30px hsl(var(--h) 100% 55%),inset 0 0 30px hsl(calc(var(--h) + 60) 100% 55%);animation:vortex 1.6s var(--d) linear both}
 @keyframes vortex{from{transform:scale(0) rotate(0)}60%{transform:scale(1) rotate(calc(var(--dir)*300deg))}to{transform:scale(1.5) rotate(calc(var(--dir)*560deg))}}
@@ -114,10 +114,7 @@ input:focus,textarea:focus{border-color:var(--neon);box-shadow:0 0 18px #22e5ff4
 @keyframes jump{30%{transform:translateY(-140px) rotate(360deg) scale(1.3)}65%{transform:translateY(20px) rotate(720deg) scale(.9)}to{transform:scale(0) rotate(1440deg);opacity:0}}
 /* floating */
 .float{position:fixed;z-index:30;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:1.5rem;box-shadow:0 0 24px #e6b84f88}
-#dua{left:14px;bottom:90px;background:radial-gradient(circle,#fff1b8,#b07a1e);touch-action:none;cursor:grab;animation:glow 2s infinite alternate}
-#up{right:14px;bottom:24px;background:var(--card);border:1.5px solid var(--neon);transition:.3s;opacity:0;pointer-events:none}
-#up.show{opacity:1;pointer-events:auto}
-#up.flip{animation:flip .9s}
+#dua{left:14px;bottom:100px;background:radial-gradient(circle,#fff1b8,#b07a1e);touch-action:none;cursor:grab;animation:glow 2s infinite alternate}
 @keyframes flip{50%{transform:translateY(-35px) rotateX(360deg) scale(1.3)}to{transform:rotateY(360deg)}}
 footer{text-align:center;padding:34px 16px;margin-top:34px}
 .sign{font-family:'Great Vibes',cursive;font-size:clamp(2.8rem,12vw,4.4rem);direction:ltr;line-height:1.4}
@@ -126,9 +123,25 @@ footer a{color:var(--mut);margin:0 8px;font-size:.88rem}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}#adBar.run{animation:drain 10s linear forwards!important}}
 @media print{body{background:#fff;color:#000}body>*:not(main),main>*:not(#result),#result .noprint{display:none!important}.gold{color:#7a4f0a;background:none}.frame,.fact,.unit{background:#fff;box-shadow:none;border:1px solid #999}.fact b{color:#000}.fact{content-visibility:visible;break-inside:avoid}}
+body{background:radial-gradient(60% 40% at 10% 5%,#ffe3a3aa,transparent 70%),radial-gradient(50% 40% at 95% 20%,#f9c6ffaa,transparent 70%),radial-gradient(60% 45% at 20% 65%,#bfeeffaa,transparent 70%),radial-gradient(55% 40% at 90% 90%,#ffd6c2aa,transparent 70%),linear-gradient(160deg,#fffdf6,#fff5e1 45%,#fbf1ff);background-attachment:fixed}
+#dust{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+#dust i{position:absolute;bottom:-20px;font-style:normal;color:#c9981f;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-115vh) rotate(360deg)}}
+.crest{position:relative;width:128px;height:128px;margin:auto;display:grid;place-items:center}
+.crest::before,.crest::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--g3),#fff3c4,var(--g1),#f0abfc,#67e8f9,var(--g3));-webkit-mask:radial-gradient(farthest-side,#0000 calc(100% - 6px),#000 0);mask:radial-gradient(farthest-side,#0000 calc(100% - 6px),#000 0);animation:spin 5s linear infinite}
+.crest::after{inset:12px;animation-direction:reverse;opacity:.6}
+@keyframes spin{to{transform:rotate(360deg)}}
+.royal{position:fixed;z-index:30;bottom:22px;width:64px;height:64px;border-radius:50%;padding:4px;background:conic-gradient(var(--g1) calc(var(--p,100)*1%),#eadcb8 0);box-shadow:0 10px 26px #8a5a1255}
+.royal span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 35% 25%,#fff,#fdf0cb 55%,#e9bd4f)}
+.royal svg{width:34px;height:34px;fill:none;stroke:var(--g3);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#up{right:14px;transition:.35s;opacity:0;pointer-events:none;transform:translateY(20px)}
+#up.show{opacity:1;pointer-events:auto;transform:none}
+#up.flip{animation:flip .9s}
+#back{left:14px}
 </style>
 </head>
 <body>
+<div id="dust" aria-hidden="true"></div>
 
 <div class="wrap" style="padding-bottom:0">
   <header>
@@ -136,15 +149,14 @@ footer a{color:var(--mut);margin:0 8px;font-size:.88rem}
     <div class="row">
       <button class="ico" id="theme" aria-label="تغيير الألوان">🎨</button>
       <button class="ico" id="mute" aria-label="الصوت">🔊</button>
-      <button class="ico" id="back" aria-label="رجوع للصفحة السابقة" title="رجوع">↩</button>
     </div>
   </header>
 </div>
 
 <main class="wrap">
   <section class="hero">
-    <div class="crown">👑</div>
-    <h1 class="gold">حاسبة العمر الملكية</h1>
+    <div class="crest"><div class="crown">👑</div></div>
+    <h1 class="gold">حاسبة العمر القرمانية</h1>
     <p>عمرك حكاية.. اقرأها بالثانية</p>
     <div class="live"><span class="dot"></span><span id="visitors">أهلاً بك في مجلس AQX</span></div>
   </section>
@@ -158,7 +170,7 @@ footer a{color:var(--mut);margin:0 8px;font-size:.88rem}
     <div class="row"><button class="btn" id="calc">✨ اكشف أسرار عمري</button></div>
   </section>
 
-  <a class="frame ad" data-ad><b class="gold">💎 أعلن لدينا</b><small>مساحتك الملكية أمام زوار AQX — اضغط للتواصل</small></a>
+  <a class="frame ad" data-ad><b class="gold">💎 أعلن لدينا</b><small>مساحتك القرمانية أمام زوار AQX — اضغط للتواصل</small></a>
 
   <section id="result" class="hide">
     <div class="frame" id="card">
@@ -199,7 +211,7 @@ footer a{color:var(--mut);margin:0 8px;font-size:.88rem}
   <section>
     <h2 class="h gold">ديوان AQX</h2>
     <p id="cmNote" style="text-align:center;color:var(--mut);font-size:.85rem"></p>
-    <div class="row"><button class="btn" id="write">🪶 دوّن بصمتك الملكية</button></div>
+    <div class="row"><button class="btn" id="write">🪶 دوّن بصمتك القرمانية</button></div>
     <div id="comments"></div>
   </section>
 
@@ -251,7 +263,8 @@ footer a{color:var(--mut);margin:0 8px;font-size:.88rem}
 <a class="frame toast" id="toast" data-ad>🔔 <b class="gold">مساحة إعلانية مميزة متاحة</b><br><small>اضغط واحجزها قبل غيرك</small></a>
 
 <button class="float" id="dua" aria-label="دعاء وكلمة المؤسس">🤲</button>
-<button class="float" id="up" aria-label="للأعلى">⬆️</button>
+<button class="royal" id="back" aria-label="رجوع للصفحة السابقة"><span><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7M4 12h12"/></svg></span></button>
+<button class="royal" id="up" aria-label="للأعلى"><span><svg viewBox="0 0 24 24"><path d="M5 11l7-7 7 7M7 17l5-5 5 5M8 21h8"/></svg></span></button>
 
 <script>
 /* ========== الإعدادات: عدّل من هنا ========== */
@@ -344,54 +357,52 @@ function hijriAge(b,n){const a=hparts(b),c=hparts(n);let y=c.year-a.year,m=c.mon
   if(d<0){m--;d+=30}if(m<0){y--;m+=12}return{y,m,d}}
 
 let birth=null,FACTS=[],CAT="الكل";
-function zodiac(b){const z=[["الجدي ♑",120],["الدلو ♒",219],["الحوت ♓",321],["الحمل ♈",420],["الثور ♉",521],["الجوزاء ♊",621],["السرطان ♋",723],["الأسد ♌",823],["العذراء ♍",923],["الميزان ♎",1023],["العقرب ♏",1122],["القوس ♐",1222],["الجدي ♑",1232]];
-  const k=(b.getMonth()+1)*100+b.getDate();return z.find(x=>k<x[1])[0]}
+function moon(d){const age=(((d/864e5+2440587.5-2451550.1)%29.530589)+29.530589)%29.530589;
+  return["محاق 🌑","هلال متزايد 🌒","تربيع أول 🌓","أحدب متزايد 🌔","بدر 🌕","أحدب متناقص 🌖","تربيع أخير 🌗","هلال متناقص 🌘"][Math.round(age/29.530589*8)%8]}
+const POP=[[1900,1.65],[1950,2.5],[1960,3.0],[1970,3.7],[1980,4.4],[1990,5.3],[2000,6.2],[2010,7.0],[2020,7.9],[2027,8.3]];
+function popAt(y){for(let i=1;i<POP.length;i++)if(y<=POP[i][0]){const [a,p]=POP[i-1],[c,q]=POP[i];return p+(q-p)*(y-a)/(c-a)}return POP.at(-1)[1]}
+function nextHijri(b,now){const h=hparts(b),d=new Date(now.getFullYear(),now.getMonth(),now.getDate(),12);
+  for(let i=0;i<800;i++){const p=hparts(d);if(p.month===h.month&&p.day===h.day)return d;d.setDate(d.getDate()+1)}return null}
 
 function buildFacts(b,now){
   const F=[],add=(c,i,l,v)=>F.push({c,i,l,v:String(v)});
-  const ms=Math.max(0,now-b),days=ms/DAY,yrs=days/365.2425,a=age(b,now),h=hijriAge(b,now),nb=nextBirthday(b,now);
-  // الزمن
-  [["🗓️","سنوات كاملة",a.y],["📆","إجمالي الشهور",a.months],["🧱","إجمالي الأسابيع",days/7],["☀️","إجمالي الأيام",days],["⏰","إجمالي الساعات",ms/36e5],["⏱️","إجمالي الدقائق",ms/6e4],["⚡","إجمالي الثواني",ms/1e3],["🔟","عدد العقود",yrs/10],["4️⃣","أرباع سنوية مرت",a.months/3]].forEach(x=>add("الزمن",x[0],x[1],num(x[2])));
-  // الهجري والتقويم
-  add("التقويم","🌙","ميلادك بالهجري",hij(b));add("التقويم","🌙","اليوم بالهجري",hij(now));
-  add("التقويم","🕋","عمرك الهجري",`${h.y} سنة و${h.m} شهر و${h.d} يوم`);
-  add("التقويم","📅","ميلادك بالميلادي",fmt(b));add("التقويم","🎈","وُلدت يوم",fmt(b,{weekday:"long"}));
-  add("التقويم","♈","برجك (للتسلية)",zodiac(b));
-  add("التقويم","🐉","برجك الصيني التقريبي",["الفأر","الثور","النمر","الأرنب","التنين","الأفعى","الحصان","الماعز","القرد","الديك","الكلب","الخنزير"][((b.getFullYear()-(b.getMonth()<1||(b.getMonth()==1&&b.getDate()<5)?1:0)-4)%12+12)%12]);
-  add("التقويم","🍂","فصل ميلادك (شمال الكرة)",["الشتاء","الربيع","الصيف","الخريف"][Math.floor(((b.getMonth()+1)%12)/3)]);
-  add("التقويم","💎","حجر شهر ميلادك",["العقيق الأحمر","الجمشت","الأكوامارين","الألماس","الزمرد","اللؤلؤ","الياقوت","الزبرجد","الصفير","الأوبال","التوباز","الفيروز"][b.getMonth()]);
-  const y=b.getFullYear();add("التقويم","👥","جيلك",y<1946?"الجيل الصامت":y<1965?"جيل الطفرة":y<1981?"جيل X":y<1997?"جيل الألفية":y<2013?"جيل Z":"جيل ألفا");
-  add("التقويم","#️⃣","ترتيب يوم ميلادك في سنته",num((wall(midnight(b))-Date.UTC(y,0,1))/DAY+1));
-  add("التقويم","🔁","سنة ميلادك كبيسة؟",new Date(y,1,29).getDate()==29?"نعم":"لا");
-  let leap=0;for(let i=y;i<=now.getFullYear();i++){const d=new Date(i,1,29);if(d.getMonth()==1&&d>=midnight(b)&&d<=now)leap++}
-  add("التقويم","🐸","أيام 29 فبراير التي عشتها",leap);
-  const wd=["الأحد","الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],total=Math.floor((wall(midnight(now))-wall(midnight(b)))/DAY)+1;
-  wd.forEach((n,i)=>add("التقويم","📌",`عدد أيام ${n} في حياتك`,num(Math.floor(total/7)+(((i-b.getDay()+7)%7)<total%7?1:0))));
-  add("التقويم","🌙","رمضانات عشتها ≈",num(days/354.37));add("التقويم","🐑","أعياد أضحى ≈",num(days/354.37));add("التقويم","🎉","أعياد فطر ≈",num(days/354.37));
-  add("التقويم","🕌","صلوات مفروضة منذ سن 10 ≈",num(Math.max(0,days-3652)*5));
-  // الجسم: معدل يومي تقريبي
-  [["❤️","دقات قلبك",103680],["🫁","أنفاسك",21600],["👁️","رمشات عينيك",15000],["💧","ماء شربته (لتر)",2],["🩸","دم ضخه قلبك (لتر)",7200],["🌬️","هواء تنفسته (لتر)",11000],["😴","ساعات نومك",8],["💭","أحلامك",4],["👣","خطواتك",5000],["🚶","مسافة مشيتها (كم)",3.5],["🗣️","كلمات نطقتها",7000],["😂","ضحكاتك",15],["🍽️","وجباتك",3],["🥗","طعام أكلته (كجم)",1.5],["🔥","سعرات حرقتها",2000],["💇","طول شعر نما (سم)",.041],["💅","طول أظافر نمت (مم)",.11],["🦷","مرات غسل الأسنان",2],["🚿","مرات الاستحمام",.8],["🥱","تثاؤباتك",7],["🤧","عطساتك",4],["💦","لعاب أفرزته (لتر)",1],["😅","عرق أفرزته (لتر)",.6],["🦠","خلايا جلد تساقطت (مليون)",40],["🔴","كريات دم حمراء صنعتها (مليار)",200],["📱","ساعات أمام الشاشات",4],["☕","أكواب مشروبات",3],["🍞","أرغفة خبز",3],["🤝","تحيات وسلامات",8],["🙂","ابتساماتك",20]].forEach(x=>add("الجسم والعادات",x[0],x[1]+" ≈",num(days*x[2])));
-  add("الجسم والعادات","🛌","سنوات نومك ≈",(yrs/3).toFixed(1));add("الجسم والعادات","🌞","سنوات استيقاظك ≈",(yrs*2/3).toFixed(1));
+  const ms=Math.max(0,now-b),days=ms/DAY,a=age(b,now),h=hijriAge(b,now),y=b.getFullYear(),bm=midnight(b),today=midnight(now);
+  const long={year:"numeric",month:"long",day:"numeric"};
+  const ageAt=d=>{const x=age(bm,d);return `${x.y} سنة و${x.mo} شهر`};
+  // أنت والتاريخ
+  [["🚀","أول إنسان على القمر",1969,7,20],["🧱","سقوط جدار برلين",1989,11,9],["🌐","إتاحة الويب للعالم",1991,8,6],["🔍","تأسيس جوجل",1998,9,4],["🛰️","إطلاق أول جزء من محطة الفضاء",1998,11,20],["📚","انطلاق ويكيبيديا",2001,1,15],["🧬","إعلان اكتمال الجينوم البشري",2003,4,14],["👥","انطلاق فيسبوك",2004,2,4],["▶️","تأسيس يوتيوب",2005,2,14],["📱","الإعلان عن أول آيفون",2007,1,9],["🏙️","افتتاح برج خليفة",2010,1,4],["🚢","افتتاح قناة السويس الجديدة",2015,8,6],["🏆","انطلاق مونديال قطر",2022,11,20],["🤖","إطلاق ChatGPT",2022,11,30]].forEach(([i,l,Y,M,D])=>{
+    const e=new Date(Y,M-1,D);if(e>today)return;
+    add("أنت والتاريخ",i,l,e>=bm?`كان عمرك ${ageAt(e)}`:(x=>`حدث قبل ميلادك بـ ${x.y?x.y+" سنة":x.mo?x.mo+" شهر":x.d+" يوم"}`)(age(e,bm)))});
+  add("أنت والتاريخ","🌍","سكان العالم سنة ميلادك ≈",popAt(y).toFixed(1)+" مليار");
+  add("أنت والتاريخ","📈","زيادة سكان العالم منذ ميلادك ≈",Math.max(0,popAt(now.getFullYear())-popAt(y)).toFixed(1)+" مليار");
+  // ليلة ميلادك وتقويمك
+  add("ميلادك","📅","تاريخك الميلادي",fmt(b));add("ميلادك","🌙","تاريخك الهجري",hij(b));add("ميلادك","🌕","شكل القمر يوم ميلادك ≈",moon(b));
+  add("ميلادك","🍂","فصل ميلادك (شمال الكرة)",["الشتاء","الربيع","الصيف","الخريف"][Math.floor(((b.getMonth()+1)%12)/3)]);
+  add("ميلادك","#️⃣","ترتيب يوم ميلادك في سنته",num((wall(bm)-Date.UTC(y,0,1))/DAY+1));
+  add("ميلادك","🕋","عمرك الهجري",`${h.y} سنة و${h.m} شهر و${h.d} يوم`);
+  const nh=nextHijri(b,now);if(nh)add("ميلادك","🌙","ذكرى ميلادك الهجرية القادمة",fmt(nh));
+  const same=[];for(let k=now.getFullYear()+1;same.length<3&&k<y+200;k++){if(new Date(k,0,1).getDay()===new Date(y,0,1).getDay()&&(new Date(k,1,29).getDate()===29)===(new Date(y,1,29).getDate()===29))same.push(k)}
+  add("ميلادك","🔁","تقويم سنة ميلادك يتكرر في",same.join(" ، "));
+  // رصيدك من الزمن
+  [["📆","شهور كاملة",a.months],["🧱","أسابيع",days/7],["☀️","أيام",days],["⏰","ساعات",ms/36e5],["⏱️","دقائق",ms/6e4],["⚡","ثوانٍ",ms/1e3]].forEach(x=>add("رصيد الزمن",x[0],x[1],num(x[2])));
+  const fr=Math.floor((Math.floor((wall(today)-wall(bm))/DAY)+7-(12-bm.getDay())%7)/7);
+  add("رصيد الزمن","🕌","أيام جمعة مرت عليك",num(fr));
+  add("رصيد الزمن","🌙","مواسم رمضان تقريباً",num(days/354.37));
+  // جسمك (بافتراض واضح)
+  add("جسمك","❤️","دقات قلبك ≈ (72 في الدقيقة)",num(days*103680));
+  add("جسمك","🫁","أنفاسك ≈ (15 في الدقيقة)",num(days*21600));
+  add("جسمك","😴","سنوات نومك (لو 8 ساعات يومياً)",(days/365.2425/3).toFixed(1));
+  add("جسمك","💧","ماء الشرب (لو 2 لتر يومياً)",num(days*2)+" لتر");
   // الفضاء
-  [["🌍","دورات الأرض حول نفسها",days*1.00274],["🚀","مسافة قطعتها حول الشمس (كم)",days*2573000],["🌌","مسافة قطعتها حول المجرة (كم)",ms/1e3*230],["🌕","أقمار مكتملة مرت",days/29.53],["🌅","شروق شمس شهدته",days],["🛰️","دورات محطة الفضاء (منذ ميلادك) ≈",Math.max(0,(now-Math.max(b,new Date(1998,10,20)))/DAY*15.5)],["💡","بُعد ضوء ميلادك (مليار كم)",ms/1e3*299792/1e9]].forEach(x=>add("الفضاء","".concat(x[0]),x[1],num(x[2])));
-  [["عطارد",87.969],["الزهرة",224.701],["المريخ",686.98],["المشتري",4332.59],["زحل",10759.22],["أورانوس",30688.5],["نبتون",60182],["بلوتو",90560]].forEach(([n,p])=>{
-    add("الفضاء","🪐",`عمرك على ${n}`,(days/p).toFixed(2)+" سنة");
-    add("الفضاء","🎂",`عيدك القادم بتوقيت ${n}`,fmt(new Date(+b+(Math.floor(days/p)+1)*p*DAY),{year:"numeric",month:"short",day:"numeric"}))});
-  // محطات العمر
-  const stone=(label,when,icon)=>add("المحطات",icon,label+(when<=now?" ✅ تحققت":" ⏳ قادمة"),isNaN(when)?"—":fmt(when,{year:"numeric",month:"long",day:"numeric"}));
-  [100,500,1000,2000,3000,4000,5000,6000,7000,7777,8000,9000,10000,11111,12000,15000,18000,20000,22222,25000,30000,36500].forEach(n=>stone(`يومك رقم ${num(n)}`,new Date(y,b.getMonth(),b.getDate()+n),"🏁"));
-  [1e8,5e8,1e9,15e8,2e9,25e8,3e9].forEach(n=>stone(`ثانيتك رقم ${num(n)}`,new Date(+b+n*1000),"💫"));
-  [1e5,2e5,3e5,5e5,7e5].forEach(n=>stone(`ساعتك رقم ${num(n)}`,new Date(+b+n*36e5),"⌛"));
-  [100,200,300,500,700,1000].forEach(n=>stone(`شهرك رقم ${num(n)}`,addMonths(b,n),"📍"));
-  // أعيادك القادمة
-  for(let i=0;i<15;i++){const d=addMonths(midnight(b),(nb.getFullYear()-y+i)*12);add("أعيادك","🎁",`عيدك رقم ${d.getFullYear()-y}`,fmt(d))}
-  const half=addMonths(b,a.y*12+6);add("أعيادك","🍰","نصف عيد ميلادك",fmt(half>now?half:addMonths(b,a.y*12+18)));
-  [1,7,13,18,21,25,30,40,50].forEach(n=>add("أعيادك","🕰️",`يوم أتممت/تتم ${n} سنة`,fmt(addMonths(b,n*12))));
-  // مزيد من الأرقام
-  [["🎬","أفلام شاهدتها",2/7],["📖","صفحات قرأتها",3],["🎵","أغانٍ وأناشيد سمعتها",10],["📸","صور التقطتها",3],["💬","رسائل أرسلتها",30],["📞","مكالمات أجريتها",4],["🔓","مرات فتح الهاتف",80],["🚪","أبواب فتحتها",20],["🪜","درجات سلم صعدتها",40],["🧍","ساعات وقوفك",5],["🪑","ساعات جلوسك",7],["🍚","أرز أكلته (جرام)",80],["🍬","سكر تناولته (جرام)",40],["🧂","ملح تناولته (جرام)",8],["🍎","حبات فاكهة",2],["🚰","أكواب ماء",8],["🚽","زيارات دورة المياه",7],["🧠","أفكار مرت بذهنك",6000],["👀","وجوه رأيتها",50],["🤗","أحضان",3],["🧼","مرات غسل اليدين",7],["🔑","مرات استخدام المفاتيح",4],["⌨️","حروف كتبتها",2000],["🛏️","تقلبات أثناء النوم",20],["😮‍💨","تنهيدات",10],["🧬","خلايا جددها جسمك (مليار)",330],["🧠","نبضات مخك الكهربائية (مليون)",100],["🫀","طاقة قلبك (كيلوجول)",100],["🦵","ثني ركبتيك",300],["✋","حركات أصابعك",2500]].forEach(x=>add("المزيد عنك",x[0],x[1]+" ≈",num(days*x[2])));
-  [["🌐","سكان وُلدوا في العالم منذ ميلادك ≈",days*370000],["⚡","ضربات برق على الأرض ≈",days*3.5e6],["🌋","زلازل محسوسة ≈",yrs*100000],["🌑","كسوفات شمسية ≈",yrs*2.37],["☄️","زخات شهب البرشاويات",yrs],["🗓️","أيام جمعة قادمة حتى سن 80",Math.max(0,(addMonths(b,960)-now)/DAY/7)],["🌄","فجر ينتظرك حتى سن 80",Math.max(0,(addMonths(b,960)-now)/DAY)]].forEach(x=>add("العالم من حولك",x[0],x[1],num(x[2])));
-  [1,5,10,20,30,40,50,60,70,80,90,100].forEach(n=>{const left=(addMonths(midnight(b),n*12)-midnight(now))/DAY;add("المحطات","⏲️",`المسافة إلى سن ${n}`,left>0?`باقي ${num(left)} يوم`:`مر عليها ${num(-left)} يوم`)});
-  [50,75,90,99,111,222,333,444,555,777,888,999].forEach(n=>stone(`أسبوعك رقم ${num(n)}`,new Date(y,b.getMonth(),b.getDate()+n*7),"🗒️"));
+  add("الفضاء","🌍","رحلتك حول الشمس ≈",num(days*2573000)+" كم");
+  [["عطارد",87.969],["الزهرة",224.701],["المريخ",686.98],["المشتري",4332.59],["زحل",10759.22]].forEach(([n,p])=>add("الفضاء","🪐",`عمرك بسنين ${n}`,(days/p).toFixed(2)+" سنة"));
+  // محطاتك القادمة
+  const soon=(l,d,i)=>{if(d>now)add("محطات قادمة",i,l,fmt(d,long))};
+  [5000,7000,10000,12000,15000,20000,25000,30000].forEach(n=>soon(`يومك رقم ${num(n)}`,new Date(y,b.getMonth(),b.getDate()+n),"🏁"));
+  [5e8,1e9,15e8,2e9,25e8].forEach(n=>soon(`ثانيتك رقم ${num(n)}`,new Date(+b+n*1000),"💫"));
+  [500,1000].forEach(n=>soon(`شهرك رقم ${num(n)}`,addMonths(b,n),"📍"));
+  const nb=nextBirthday(b,now);
+  for(let k=0;k<7;k++){const d=addMonths(bm,(nb.getFullYear()-y+k)*12);add("أعيادك القادمة","🎂",`عيدك رقم ${d.getFullYear()-y}`,fmt(d))}
   return F;
 }
 
@@ -416,8 +427,8 @@ function calculate(scroll){
   birth=b;store.set("me",{n:$("#name").value,d:v,t:$("#bt").value});
   FACTS=buildFacts(b,now);tick();
   const name=$("#name").value.trim(),nb=nextBirthday(b,now),left=Math.round((wall(nb)-wall(midnight(now)))/DAY);
-  $("#who").textContent=name?`رحلة ${name} الملكية`:"رحلتك الملكية";
-  $("#tags").textContent="";["🌙 "+hij(b),"🎈 وُلدت "+fmt(b,{weekday:"long"}),zodiac(b),"❤️ "+num((now-b)/DAY*103680)+" دقة ≈","💧 "+num((now-b)/DAY*2)+" لتر ≈"].forEach(t=>$("#tags").append(el("span","tag",t)));
+  $("#who").textContent=name?`رحلة ${name} القرمانية`:"رحلتك القرمانية";
+  $("#tags").textContent="";["🌙 "+hij(b),"🎈 وُلدت "+fmt(b,{weekday:"long"}),"❤️ "+num((now-b)/DAY*103680)+" دقة ≈"].forEach(t=>$("#tags").append(el("span","tag",t)));
   $("#left").textContent=left?`${left} يوم (${fmt(nb)})`:"اليوم عيدك! كل عام وأنت بخير 🎉";
   const prev=addMonths(midnight(nb),-12);$("#yearBar").style.width=Math.min(100,(midnight(now)-prev)/(nb-prev)*100)+"%";
   $("#count").textContent=`(${FACTS.length} معلومة)`;
@@ -440,15 +451,15 @@ async function share(t){if(navigator.share){try{await navigator.share({title:"AQ
 function save(url,name){const a=el("a");a.href=url;a.download=name;a.click()}
 async function cardImage(){
   await document.fonts.ready;const c=el("canvas");c.width=1080;c.height=1350;const x=c.getContext("2d");
-  const g=x.createLinearGradient(0,0,1080,0);g.addColorStop(0,"#b07a1e");g.addColorStop(.5,"#fff1b8");g.addColorStop(1,"#b07a1e");
-  x.fillStyle="#08080f";x.fillRect(0,0,1080,1350);x.strokeStyle=g;x.lineWidth=10;x.strokeRect(30,30,1020,1290);x.lineWidth=2;x.strokeRect(55,55,970,1240);
+  const g=x.createLinearGradient(0,0,1080,0);g.addColorStop(0,"#7a5008");g.addColorStop(.5,"#c9981f");g.addColorStop(1,"#7a5008");
+  x.fillStyle="#fffaf0";x.fillRect(0,0,1080,1350);x.strokeStyle=g;x.lineWidth=10;x.strokeRect(30,30,1020,1290);x.lineWidth=2;x.strokeRect(55,55,970,1240);
   x.textAlign="center";x.direction="rtl";
   const t=(s,y,size,col=g,f="Cairo")=>{x.fillStyle=col;x.font=`900 ${size}px ${f}`;x.fillText(s,540,y,920)};
   const a=age(birth,new Date());
-  t("👑",180,90);t($("#who").textContent,300,66,g,"'Aref Ruqaa'");t(String(a.y),560,240);t("سنة",640,56,"#fff");
-  t(`${a.mo} شهر  و  ${a.d} يوم`,750,54,"#fff");t("🌙 "+hij(birth),850,44);
-  t(`❤️ ${num((new Date()-birth)/DAY*103680)} دقة قلب تقريباً`,940,40,"#fff");t("🎂 "+fmt(nextBirthday(birth,new Date())),1020,40,"#fff");
-  t("AQX",1160,70,"#22e5ff");t("Mohamed Bassiouny",1250,64,g,"'Great Vibes'");
+  t("👑",180,90);t($("#who").textContent,300,66,g,"'Aref Ruqaa'");t(String(a.y),560,240);t("سنة",640,56,"#2a1e4a");
+  t(`${a.mo} شهر  و  ${a.d} يوم`,750,54,"#2a1e4a");t("🌙 "+hij(birth),850,44);
+  t(`❤️ ${num((new Date()-birth)/DAY*103680)} دقة قلب تقريباً`,940,40,"#2a1e4a");t("🎂 "+fmt(nextBirthday(birth,new Date())),1020,40,"#2a1e4a");
+  t("AQX",1160,70,"#0891b2");t("Mohamed Bassiouny",1250,64,g,"'Great Vibes'");
   c.toBlob(async blob=>{const file=new File([blob],"aqx-age.png",{type:"image/png"}),url=URL.createObjectURL(blob);
     modal(m=>{const i=el("img");i.src=url;i.alt="بطاقة العمر";i.style.cssText="width:100%;border-radius:14px";const r=el("div","row");
       const d=el("button","btn","⬇️ تنزيل الصورة");d.onclick=()=>save(url,file.name);r.append(d);
@@ -551,13 +562,18 @@ function clock(){const n=new Date();$("#date").textContent=fmt(n);$("#time").tex
 clock();setInterval(clock,1000);$("#yr").textContent=new Date().getFullYear();
 
 /* ========== الرجوع والصعود والألوان ========== */
-// يرجع لنفس الصفحة التي جاء منها الزائر. لو فتح الحاسبة مباشرة فلا توجد صفحة سابقة فيختفي الزر.
-if(history.length<2&&!document.referrer)$("#back").classList.add("hide");
-$("#back").onclick=()=>{if(history.length>1)history.back();else location.href=document.referrer};
-addEventListener("scroll",()=>$("#up").classList.toggle("show",scrollY>400),{passive:true});
+// يرجع للصفحة التي جاء منها الزائر فقط، بدون أي مسار بديل.
+$("#back").onclick=()=>{
+  if(history.length>1)return history.back();
+  if(window.opener){window.close();return}
+  if(document.referrer)return location.replace(document.referrer);
+  notice("↩","لا توجد صفحة سابقة","أنت فتحت الحاسبة مباشرة");
+};
+addEventListener("scroll",()=>{const u=$("#up");u.classList.toggle("show",scrollY>400);u.style.setProperty("--p",Math.round(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)*100))},{passive:true});
+for(let i=0;i<28;i++){const d=el("i","",["✦","✧","•"][i%3]);d.style.cssText=`left:${Math.random()*100}%;font-size:${8+Math.random()*14}px;animation-duration:${12+Math.random()*16}s;animation-delay:-${Math.random()*25}s`;$("#dust").append(d)}
 $("#up").onclick=e=>{const b=e.currentTarget;b.classList.remove("flip");void b.offsetWidth;b.classList.add("flip");
   tone(200,2400,.8,"sawtooth",.04);tone(300,1200,1,"triangle");scrollTo({top:0,behavior:"smooth"})};
-const THEMES=[["#fff1b8","#e6b84f","#8a5a12"],["#e6f7ff","#8fd3ff","#2a5c9a"],["#ffe3ee","#ff8fb8","#9a2a55"],["#e2ffef","#5fe3a1","#17704a"]];
+const THEMES=[["#e9bd4f","#b8860b","#7a5008"],["#7cc4f5","#1d76c2","#0f4576"],["#f59ac0","#cc3a74","#86194a"],["#6fd8a8","#14905c","#0b5a39"]];
 let th=store.get("theme",0);
 function paintTheme(){THEMES[th%4].forEach((c,i)=>document.documentElement.style.setProperty("--g"+(i+1),c))}
 $("#theme").onclick=()=>{th++;store.set("theme",th);paintTheme()};paintTheme();
