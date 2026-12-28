@@ -668,7 +668,11 @@ const ZONES={"Africa/Cairo":"EG","Asia/Riyadh":"SA","Asia/Dubai":"AE","Asia/Kuwa
 const country=ZONES[tz]?new Intl.DisplayNames(["ar"],{type:"region"}).of(ZONES[tz]):tz.split("/").pop().replace(/_/g," ");
 $("#place").textContent="📍 بتوقيت "+country;
 function clock(){const n=new Date();$("#date").textContent=fmt(n);$("#time").textContent=fmt(n,{hour:"2-digit",minute:"2-digit",second:"2-digit"})}
-clock();setInterval(clock,1000);$("#yr").textContent=new Date().getFullYear();
+clock();setInterval(clock,1000);
+function updateFooterYear(){const year=$("#yr");if(year)year.textContent=new Date().getFullYear()}
+updateFooterYear();
+setInterval(updateFooterYear,60000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)updateFooterYear()});
 
 /* ========== الرجوع والصعود والألوان ========== */
 // يرجع للصفحة التي جاء منها الزائر فقط، بدون أي مسار بديل.
