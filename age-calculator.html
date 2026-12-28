@@ -601,14 +601,17 @@ function paintComments(){
     else av=el("div","av",String(c.avatar||"🦁").slice(0,4));
     const who=el("div");who.append(el("b","gold",String(c.display_name)),el("br"),el("small","",fmt(new Date(c.created_at||Date.now()),{dateStyle:"medium",timeStyle:"short"})));top.append(av,who);
     const r=el("div","row");
-    [["up","👍",1],["down","👎",-1]].forEach(([k,ic,val])=>{const b=el("button","btn alt"+(mine[c.id]===val?" on":""),`${ic} ${Number(c[k]||0)}`);b.onclick=()=>vote(c,val);r.append(b)});
+    [["likes_count","👍",1],["dislikes_count","👎",-1]].forEach(([k,ic,val])=>{const b=el("button","btn alt"+(mine[c.id]===val?" on":""),`${ic} ${Number(c[k]||0)}`);b.onclick=()=>vote(c,val);r.append(b)});
     const s=el("button","btn alt","📲 مشاركة");s.onclick=()=>share(`💬 ${c.display_name} في ديوان AQX:\n${c.message}`);r.append(s);
     card.append(top,el("p","",String(c.message)),r);box.append(card)
   });
 }
 async function vote(c,val){
   const mine=store.get("cv",{}),old=mine[c.id]||0,nw=old===val?0:val;
-  c[val===1?"likes_count":"dislikes_count"]=Number(c[val===1?"likes_count":"dislikes_count"]||0)+(nw===val?1:-1);
+  if(old===1)c.likes_count=Math.max(0,Number(c.likes_count||0)-1);
+  if(old===-1)c.dislikes_count=Math.max(0,Number(c.dislikes_count||0)-1);
+  if(nw===1)c.likes_count=Number(c.likes_count||0)+1;
+  if(nw===-1)c.dislikes_count=Number(c.dislikes_count||0)+1;
   mine[c.id]=nw;store.set("cv",mine);paintComments();
 }
 async function loadComments(){
