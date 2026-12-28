@@ -85,7 +85,7 @@ input:focus,textarea:focus{border-color:var(--neon);box-shadow:0 0 18px #22e5ff4
 .av{width:50px;height:50px;border-radius:50%;border:2px solid var(--g2);display:grid;place-items:center;font-size:1.6rem;object-fit:cover;background:#fff5dc;flex:none}
 .cm p{margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere}
 .cm .btn{padding:4px 14px;font-size:.85rem}
-.cm .vote-count{display:inline-flex;align-items:center;justify-content:center;min-width:22px;padding:0 5px;margin-inline-start:5px;border-radius:20px;background:#e9bd4f22;color:var(--g3);font-weight:900;font-variant-numeric:tabular-nums}.cm .btn.on .vote-count{background:#ffffff55;color:inherit}
+.cm .vote-count{display:inline-flex!important;visibility:visible!important;opacity:1!important;align-items:center;justify-content:center;min-width:24px;min-height:22px;padding:1px 7px;margin-inline-start:7px;border:1px solid #b88728;border-radius:20px;background:#fff3cf!important;color:#684400!important;font-size:.9rem!important;font-weight:900!important;line-height:1.2!important;font-variant-numeric:tabular-nums;position:relative;z-index:2}.cm .btn.on .vote-count{background:#ffffff!important;color:#684400!important}
 .avs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .avs button{width:48px;height:48px;border-radius:50%;border:2px solid var(--line);font-size:1.5rem;overflow:hidden;display:grid;place-items:center}
 .avs button.sel{border-color:var(--neon);box-shadow:0 0 16px var(--neon);transform:scale(1.12)}
@@ -641,7 +641,7 @@ function paintComments(){
     [["likes_count","👍 أعجبني",1],["dislikes_count","👎 لم يعجبني",-1]].forEach(([k,label,val])=>{
       const b=el("button","btn alt"+(mine[c.id]===val?" on":""));
       b.type="button";b.setAttribute("aria-label",label+" "+Number(c[k]||0));
-      b.append(el("span","",label),el("b","vote-count",String(Number(c[k]||0))));
+      const count=el("span","vote-count",String(Math.max(0,Number(c[k]??0))));count.setAttribute("aria-live","polite");count.style.cssText="display:inline-flex!important;visibility:visible!important;opacity:1!important;min-width:24px;min-height:22px;align-items:center;justify-content:center;padding:1px 7px;margin-inline-start:7px;border:1px solid #b88728;border-radius:20px;background:#fff3cf;color:#684400;font-size:14px;font-weight:900;line-height:1.2";b.append(el("span","",label),count);
       b.onclick=()=>vote(c,val);r.append(b);
     });
     const s=el("button","btn alt","📲 مشاركة");s.onclick=()=>share(`💬 ${c.display_name} في ديوان AQX:\n${c.message}`);r.append(s);
