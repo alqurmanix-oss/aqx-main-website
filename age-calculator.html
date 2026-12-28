@@ -579,8 +579,31 @@ async function cardImage(){
 $$("[data-act]").forEach(b=>b.onclick=()=>({share:()=>share(summary()),copy:()=>copy(summary()),print:()=>{CAT="الكل";$("#filter").value="";renderFacts();print()},
   download:()=>save(URL.createObjectURL(new Blob(["\ufeff"+summary()+"\n\n"+FACTS.map(f=>`${f.l}: ${f.v}`).join("\n")],{type:"text/plain"})),"aqx-age.txt"),
   image:cardImage})[b.dataset.act]());
-function paintVote(){const v=store.get("vote",0);$$("[data-vote]").forEach(b=>b.classList.toggle("on",+b.dataset.vote===v))}
-$$("[data-vote]").forEach(b=>b.onclick=()=>{store.set("vote",store.get("vote",0)===+b.dataset.vote?0:+b.dataset.vote);paintVote()});paintVote();
+let ageVoteData={likes:0,dislikes:0,current:0};
+let ageVoteVisitor=store.get("ageVoteVisitor","");
+if(!ageVoteVisitor){ageVoteVisitor=(crypto.randomUUID?crypto.randomUUID():("aqx"+Date.now().toString(36)+Math.random().toString(36).slice(2)));store.set("ageVoteVisitor",ageVoteVisitor)}
+function paintVote(){
+  $("[data-vote]").forEach(b=>{
+    const v=+b.dataset.vote,active=ageVoteData.current===v;
+    b.classList.toggle("on",active);
+    b.innerHTML=(v===1?"👍 أعجبني ":"👎 لم يعجبني ")+`<b>${v===1?ageVoteData.likes:ageVoteData.dislikes}</b>`;
+  });
+}
+async function voteAgeTool(v){
+  const prior=ageVoteData.current;ageVoteData.current=prior===v?0:v;paintVote();
+  try{
+    const r=await fetch(DIWAN_API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"age_vote",visitor_id:ageVoteVisitor,vote:ageVoteData.current})});
+    const d=await r.json();if(!r.ok||!d.ok)throw Error(d.error||"vote_failed");
+    ageVoteData={likes:d.likes,dislikes:d.dislikes,current:d.current};paintVote();
+  }catch(e){ageVoteData.current=prior;paintVote();notice("!","تعذر تسجيل التفاعل","حاول مرة أخرى بعد قليل.");}
+}
+async function syncAgeVotes(){
+  try{
+    const r=await fetch(DIWAN_API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"age_vote",visitor_id:ageVoteVisitor,vote:0})});
+    const d=await r.json();if(r.ok&&d.ok){ageVoteData={likes:d.likes,dislikes:d.dislikes,current:d.current};paintVote()}
+  }catch{}
+}
+$("[data-vote]").forEach(b=>b.onclick=()=>voteAgeTool(+b.dataset.vote));paintVote();
 
 /* ========== ديوان AQX — نظام مستقل على قاعدة اسأل العالم ========== */
 const DB=CONFIG.DB_URL.replace(/\/$/,"");
@@ -590,6 +613,7 @@ const DIWAN_URL="https://uwsqbpwukkbcmtedamwc.supabase.co";
 const DIWAN_KEY="sb_publishable_PYvbVR-wbqEVXorD0dc-EA_NQyaeN1_";
 const DIWAN_API=DIWAN_URL+"/functions/v1/aqx-diwan";
 const diwan=window.supabase.createClient(DIWAN_URL,DIWAN_KEY);
+syncAgeVotes();
 $("#cmNote").textContent="";
 let comments=[];
 function paintComments(){
