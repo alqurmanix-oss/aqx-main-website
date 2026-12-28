@@ -765,15 +765,14 @@ async function refreshAgeVisitorCounter(){
     });
     if(!response.ok)throw new Error("visitor_stats_http_"+response.status);
     const stats=await response.json();
-    output.textContent=Math.max(0,Number(stats?.visitors)||0).toLocaleString("en-US");
+    output.textContent=Math.max(0,Number(stats?.views)||0).toLocaleString("en-US");
     output.title="إجمالي المشاهدات: "+Math.max(0,Number(stats?.views)||0).toLocaleString("en-US");
   }catch(error){console.warn("AQX visitor counter:",error)}
 }
 refreshAgeVisitorCounter();
 if(aqxVisitorRealtime){
-  aqxVisitorRealtime.channel("aqx-age-calculator-counter",{
-    config:{broadcast:{self:false}}
-  }).on("broadcast",{event:"visitor_count_changed"},()=>{
+  aqxVisitorRealtime.channel("aqx-age-calculator-counter")
+    .on("postgres_changes",{event:"INSERT",schema:"aqx",table:"analytics_events"},()=>{
     refreshAgeVisitorCounter();
   }).subscribe(status=>{
     if(status==="SUBSCRIBED")refreshAgeVisitorCounter();
