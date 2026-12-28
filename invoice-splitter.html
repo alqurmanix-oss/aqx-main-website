@@ -216,7 +216,7 @@ footer{margin:34px 0 90px;text-align:center;padding:34px 16px;border-radius:36px
 
 <section class="card full noprint">
   <div class="stats">
-    <div class="stat">👁️ زوار الصفحة من بلوجر AQX<b id="visits">—</b><small id="visitsMeta" style="display:block;font-size:11px;opacity:.7;margin-top:4px">جارٍ تحميل الإحصائيات الفعلية...</small></div>
+    <div class="stat">✦ نبض التفاعل<b id="visits">—</b><small id="visitsMeta" style="display:block;font-size:11px;opacity:.7;margin-top:4px">جارٍ تحميل الإحصائيات الفعلية...</small></div>
     <div class="stat">🍽️ عدد الأصناف<b id="stItems">0</b></div>
     <div class="stat">👥 عدد الأشخاص<b id="stPeople">0</b></div>
     <div class="stat">📊 متوسط الفرد<b id="stAvg">0</b></div>
@@ -523,7 +523,15 @@ async function refreshVisits(){
   }
 }
 refreshVisits();
-setInterval(refreshVisits,60000);
+// تحديث شبه لحظي دون إعادة تحميل الصفحة، مع منع تداخل الطلبات.
+let visitsRefreshInFlight=false;
+async function refreshVisitsLive(){
+  if(visitsRefreshInFlight)return;
+  visitsRefreshInFlight=true;
+  try{await refreshVisits()}finally{visitsRefreshInFlight=false}
+}
+setInterval(refreshVisitsLive,3000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshVisitsLive()});
 
 
 /* ====== Google AdSense: collapse empty units, reveal only filled ads ====== */
