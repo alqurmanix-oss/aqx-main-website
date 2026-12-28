@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10172b">
+<title>تقسيم الفاتورة | AQX</title>
+<style>
+:root{--bg:#0b1020;--panel:#141d33;--panel2:#1a2742;--line:#2a3856;--text:#f4f7ff;--muted:#9eabc5;--violet:#9b8cff;--cyan:#54d6df;--green:#5be0ad;--red:#ff7c91;--gold:#f7c76b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,#1d2850 0,transparent 42%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer}.wrap{max-width:1120px;margin:auto;padding:26px 18px 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:25px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:15px;background:linear-gradient(135deg,var(--violet),var(--cyan));display:grid;place-items:center;color:#10172b;font-weight:900;font-size:19px}.eyebrow{font-size:11px;color:var(--cyan);letter-spacing:1px}.top h1{font-size:24px;margin:4px 0}.top p{margin:0;color:var(--muted);font-size:13px}.tag{border:1px solid var(--line);padding:9px 13px;border-radius:12px;color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:1.08fr .92fr;gap:18px}.card{background:linear-gradient(145deg,rgba(25,37,64,.96),rgba(17,25,44,.98));border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 15px 40px #0002}.card h2{font-size:16px;margin:0 0 17px;display:flex;align-items:center;gap:9px}.num{display:grid;place-items:center;width:27px;height:27px;border-radius:9px;background:#8f80ff22;color:var(--violet);font-size:12px}
+.field{display:flex;flex-direction:column;gap:7px}.field label{font-size:12px;color:var(--muted)}input,select{width:100%;background:#0e172a;border:1px solid var(--line);border-radius:11px;padding:11px 12px;color:var(--text);outline:none;min-width:0}input:focus,select:focus{border-color:var(--violet)}input::placeholder{color:#697895}.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.items{margin-top:17px}.item{display:grid;grid-template-columns:1.4fr .7fr .8fr 34px;gap:8px;align-items:center;margin:8px 0}.item input{padding:10px;font-size:13px}.iconbtn{height:36px;border:1px solid #603448;background:#351c2b;color:var(--red);border-radius:10px}.btn{border:0;border-radius:11px;padding:11px 15px;font-weight:700}.primary{background:linear-gradient(120deg,#9b8cff,#64d8df);color:#10172b}.soft{background:#253451;color:#dce6ff;border:1px solid #344766}.add{width:100%;margin-top:10px}.people{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.person{display:flex;align-items:center;gap:8px;background:#101a2e;border:1px solid var(--line);padding:9px;border-radius:12px}.person input{padding:8px}.avatar{width:29px;height:29px;border-radius:9px;background:#8f80ff25;color:var(--violet);display:grid;place-items:center;font-size:12px;font-weight:bold;flex-shrink:0}.person button{border:0;background:none;color:var(--muted);font-size:18px}.people-actions{display:flex;gap:9px;margin-top:12px}.people-actions button{flex:1}.summary{position:sticky;top:15px}.totalbox{background:linear-gradient(130deg,#282052,#173849);border:1px solid #514a83;border-radius:16px;padding:17px;margin-bottom:15px}.totalbox small{color:#c4c6ed}.total{font-size:32px;font-weight:800;margin:7px 0}.currency{font-size:13px;color:var(--muted)}.breakdown{display:grid;gap:10px;margin:15px 0}.line{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}.line strong{color:var(--text);font-weight:600}.line.final{border-top:1px solid var(--line);padding-top:12px;color:var(--text);font-size:15px}.shares{display:grid;gap:8px}.share{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#0f192d;border:1px solid var(--line);border-radius:12px;padding:11px}.share .who{display:flex;align-items:center;gap:9px;font-size:13px}.share b{color:var(--green);font-size:14px}.share small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}.actions button{width:100%}.hint{color:var(--muted);font-size:11px;line-height:1.7;margin-top:13px}.mode{display:flex;gap:8px;margin-bottom:14px}.mode button{flex:1}.mode .active{background:#40376e;border-color:#8274e9;color:white}.hidden{display:none!important}.empty{color:var(--muted);font-size:12px;text-align:center;padding:15px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#e6fff5;color:#103c2d;padding:11px 18px;border-radius:12px;font-size:13px;opacity:0;pointer-events:none;transition:.2s}.toast.show{opacity:1}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.summary{position:static}.top{align-items:flex-start}.tag{display:none}}@media(max-width:440px){.wrap{padding:18px 12px 35px}.card{padding:15px}.row2{gap:8px}.people{grid-template-columns:1fr}.item{grid-template-columns:1.2fr .65fr .8fr 32px;gap:5px}.item input{padding:9px 6px;font-size:12px}.total{font-size:28px}}
+@media print{body{background:white;color:#111}.wrap{max-width:none}.grid{display:block}.card,.totalbox,.share{background:white;color:#111;box-shadow:none;border:1px solid #bbb}.card:first-child,.top .tag,.actions,.people-actions,.add,.iconbtn,.hint{display:none!important}.summary{position:static}.line,.line strong,.share b,.share small,.totalbox small,.currency{color:#333!important}.top h1{color:#111}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand"><div class="logo">AQX</div><div><div class="eyebrow">AQX SMART TOOLS</div><h1>تقسيم الفاتورة</h1><p>احسب نصيب كل شخص — بسهولة ووضوح</p></div></div><div class="tag">أداة تجريبية مستقلة · لا تحفظ بياناتك</div></header>
+<main class="grid">
+<section class="card">
+<h2><span class="num">01</span> تفاصيل الفاتورة</h2>
+<div class="row2">
+<div class="field"><label for="billName">اسم الفاتورة</label><input id="billName" placeholder="مثال: عشاء الأصدقاء"></div>
+<div class="field"><label for="currency">العملة</label><select id="currency"><option value="ج.م">جنيه مصري (ج.م)</option><option value="ر.س">ريال سعودي (ر.س)</option><option value="د.إ">درهم إماراتي (د.إ)</option><option value="$">دولار ($)</option><option value="€">يورو (€)</option></select></div>
+</div>
+<div class="items"><h2 style="margin:18px 0 10px"><span class="num">02</span> الأصناف والتكاليف</h2><div id="items"></div><button class="btn soft add" id="addItem">＋ إضافة صنف</button></div>
+<div style="height:1px;background:var(--line);margin:20px 0"></div>
+<h2><span class="num">03</span> الرسوم والخصم</h2>
+<div class="row2">
+<div class="field"><label for="tax">ضريبة / خدمة (%)</label><input id="tax" type="number" min="0" max="100" step=".1" value="0"></div>
+<div class="field"><label for="discount">خصم (قيمة ثابتة)</label><input id="discount" type="number" min="0" step=".01" value="0"></div>
+</div>
+<div style="height:1px;background:var(--line);margin:20px 0"></div>
+<h2><span class="num">04</span> الأشخاص</h2>
+<div class="mode"><button class="btn soft active" data-mode="equal">تقسيم بالتساوي</button><button class="btn soft" data-mode="custom">توزيع مخصص</button></div>
+<div id="people" class="people"></div>
+<div class="people-actions"><button class="btn soft" id="addPerson">＋ إضافة شخص</button><button class="btn soft" id="reset">إعادة ضبط</button></div>
+<p class="hint">في وضع التوزيع المخصص، أدخل وزن مشاركة كل شخص. مثال: 1 للحصة العادية و2 لمن يتحمل ضعفها. يتم توزيع الإجمالي حسب الأوزان.</p>
+</section>
+<aside class="card summary">
+<h2><span class="num">05</span> ملخص الحساب</h2>
+<div class="totalbox"><small>الإجمالي النهائي للفاتورة</small><div class="total" id="grandTotal">0.00</div><span class="currency" id="currencyLabel">ج.م شامل الرسوم والخصم</span></div>
+<div class="breakdown">
+<div class="line"><span>مجموع الأصناف</span><strong id="subtotal">0.00</strong></div>
+<div class="line"><span>الضريبة / الخدمة</span><strong id="taxValue">0.00</strong></div>
+<div class="line"><span>الخصم</span><strong id="discountValue">− 0.00</strong></div>
+<div class="line final"><span>المبلغ المطلوب</span><strong id="finalValue">0.00</strong></div>
+</div>
+<h2 style="margin-top:20px">نصيب كل شخص</h2>
+<div id="shares" class="shares"><div class="empty">أضف أصنافًا وأشخاصًا لبدء الحساب</div></div>
+<div class="actions"><button class="btn primary" id="copy">نسخ التفاصيل</button><button class="btn soft" id="print">طباعة الفاتورة</button></div>
+<p class="hint">الحسابات تتم داخل المتصفح. لا يتم إرسال أسماء الأشخاص أو مبالغ الفاتورة إلى أي خادم.</p>
+</aside>
+</main>
+</div><div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);let people=[{id:1,name:'الشخص الأول',weight:1},{id:2,name:'الشخص الثاني',weight:1}],items=[{id:1,name:'وجبة / صنف',qty:1,price:0}],mode='equal',nextP=3,nextI=2;
+const money=n=>Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function renderItems(){ $('#items').innerHTML=items.map(x=>`<div class="item" data-id="${x.id}"><input aria-label="اسم الصنف" class="iname" value="${safe(x.name)}" placeholder="اسم الصنف"><input aria-label="الكمية" class="iqty" type="number" min="0" step="1" value="${x.qty}" placeholder="الكمية"><input aria-label="السعر" class="iprice" type="number" min="0" step=".01" value="${x.price}" placeholder="السعر"><button class="iconbtn delitem" aria-label="حذف الصنف">×</button></div>`).join('');}
+function renderPeople(){ $('#people').innerHTML=people.map((p,i)=>`<div class="person" data-id="${p.id}"><span class="avatar">${i+1}</span><input class="pname" aria-label="اسم الشخص" value="${safe(p.name)}"><input class="weight ${mode==='equal'?'hidden':''}" aria-label="وزن المشاركة" type="number" min=".01" step=".1" value="${p.weight}" title="وزن المشاركة"><button class="delperson" aria-label="حذف الشخص">×</button></div>`).join('');document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));}
+function calculate(){let subtotal=items.reduce((s,x)=>s+Math.max(0,+x.qty||0)*Math.max(0,+x.price||0),0),tax=subtotal*Math.max(0,Math.min(100,+$('#tax').value||0))/100,discount=Math.min(subtotal+tax,Math.max(0,+$('#discount').value||0)),total=Math.max(0,subtotal+tax-discount);let weights=people.map(p=>mode==='equal'?1:Math.max(.01,+p.weight||.01)),sum=weights.reduce((a,b)=>a+b,0)||1;
+$('#subtotal').textContent=money(subtotal);$('#taxValue').textContent=money(tax);$('#discountValue').textContent='− '+money(discount);$('#finalValue').textContent=money(total);$('#grandTotal').textContent=money(total);let cur=$('#currency').value;$('#currencyLabel').textContent=cur+' شامل الرسوم والخصم';
+$('#shares').innerHTML=people.length?people.map((p,i)=>{let amount=total*weights[i]/sum;return `<div class="share"><div class="who"><span class="avatar">${i+1}</span><div>${safe(p.name||'بدون اسم')}<small>${mode==='equal'?'تقسيم متساوٍ':'وزن المشاركة: '+weights[i]}</small></div></div><b>${money(amount)} ${cur}</b></div>`}).join(''):'<div class="empty">أضف شخصًا واحدًا على الأقل</div>';return {subtotal,tax,discount,total,cur,weights,sum};}
+function update(){renderItems();renderPeople();calculate();}
+$('#addItem').onclick=()=>{items.push({id:nextI++,name:'صنف جديد',qty:1,price:0});update()};
+$('#items').addEventListener('input',e=>{let el=e.target.closest('.item');if(!el)return;let x=items.find(a=>a.id==el.dataset.id);if(!x)return;if(e.target.classList.contains('iname'))x.name=e.target.value;if(e.target.classList.contains('iqty'))x.qty=e.target.value;if(e.target.classList.contains('iprice'))x.price=e.target.value;calculate()});
+$('#items').addEventListener('click',e=>{let el=e.target.closest('.item');if(e.target.classList.contains('delitem')&&el){items=items.filter(x=>x.id!=el.dataset.id);update()}});
+$('#addPerson').onclick=()=>{people.push({id:nextP++,name:'شخص جديد',weight:1});update()};
+$('#people').addEventListener('input',e=>{let el=e.target.closest('.person');if(!el)return;let p=people.find(x=>x.id==el.dataset.id);if(!p)return;if(e.target.classList.contains('pname'))p.name=e.target.value;if(e.target.classList.contains('weight'))p.weight=e.target.value;calculate()});
+$('#people').addEventListener('click',e=>{let el=e.target.closest('.person');if(e.target.classList.contains('delperson')&&el){people=people.filter(p=>p.id!=el.dataset.id);update()}});
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;renderPeople();calculate()});
+['tax','discount','currency'].forEach(id=>$('#'+id).addEventListener('input',calculate));
+$('#reset').onclick=()=>{if(!confirm('إعادة ضبط الفاتورة والأشخاص؟'))return;people=[{id:1,name:'الشخص الأول',weight:1},{id:2,name:'الشخص الثاني',weight:1}];items=[{id:1,name:'وجبة / صنف',qty:1,price:0}];nextP=3;nextI=2;mode='equal';$('#tax').value=0;$('#discount').value=0;$('#billName').value='';update()};
+function receipt(){let r=calculate(),name=$('#billName').value.trim()||'فاتورة جديدة';return 'AQX — '+name+'\n'+items.map(x=>x.name+': '+x.qty+' × '+money(x.price)+' = '+money(x.qty*x.price)).join('\n')+'\nمجموع الأصناف: '+money(r.subtotal)+' '+r.cur+'\nالضريبة/الخدمة: '+money(r.tax)+'\nالخصم: '+money(r.discount)+'\nالإجمالي: '+money(r.total)+' '+r.cur+'\n\n'+people.map((p,i)=>p.name+': '+money(r.total*r.weights[i]/r.sum)+' '+r.cur).join('\n');}
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(receipt());toast('تم نسخ تفاصيل الفاتورة')}catch(e){let t=document.createElement('textarea');t.value=receipt();document.body.append(t);t.select();document.execCommand('copy');t.remove();toast('تم نسخ التفاصيل')}};
+$('#print').onclick=()=>window.print();
+function toast(s){$('#toast').textContent=s;$('#toast').classList.add('show');setTimeout(()=>$('#toast').classList.remove('show'),1800)}
+update();
+</script>
+</body></html>
