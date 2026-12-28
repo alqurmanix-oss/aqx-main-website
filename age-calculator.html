@@ -639,9 +639,9 @@ function paintComments(){
     const who=el("div");who.append(el("b","gold",String(c.display_name)),el("br"),el("small","",fmt(new Date(c.created_at||Date.now()),{dateStyle:"medium",timeStyle:"short"})));top.append(av,who);
     const r=el("div","row");
     [["likes_count","👍 أعجبني",1],["dislikes_count","👎 لم يعجبني",-1]].forEach(([k,label,val])=>{
-      const b=el("button","btn alt"+(mine[c.id]===val?" on":""));
-      b.type="button";b.setAttribute("aria-label",label+" "+Number(c[k]||0));
-      const count=el("span","vote-count",String(Math.max(0,Number(c[k]??0))));count.setAttribute("aria-live","polite");count.style.cssText="display:inline-flex!important;visibility:visible!important;opacity:1!important;min-width:24px;min-height:22px;align-items:center;justify-content:center;padding:1px 7px;margin-inline-start:7px;border:1px solid #b88728;border-radius:20px;background:#fff3cf;color:#684400;font-size:14px;font-weight:900;line-height:1.2";b.append(el("span","",label),count);
+      const count=Math.max(0,Number(c[k]??0));
+      const b=el("button","btn alt"+(mine[c.id]===val?" on":""),`${label} (${count})`);
+      b.type="button";b.setAttribute("aria-label",`${label}: ${count}`);
       b.onclick=()=>vote(c,val);r.append(b);
     });
     const s=el("button","btn alt","📲 مشاركة");s.onclick=()=>share(`💬 ${c.display_name} في ديوان AQX:\n${c.message}`);r.append(s);
