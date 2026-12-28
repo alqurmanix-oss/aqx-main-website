@@ -725,27 +725,34 @@ function addDatabaseSuggestion(r){
   if(r.description)body.append(el("small","",String(r.description).replace(/<[^>]*>/g," ").slice(0,110)));
   $("#sug").append(a);
 }
-async function searchSidebarDatabase(q){
+async function searchSidebarDatabase(query){
   if(sidebarSearchController)sidebarSearchController.abort();
   sidebarSearchController=new AbortController();
   try{
-    const response=await fetch(SIDEBAR_SEARCH_API+"?q="+encodeURIComponent(q),{
+    const response=await fetch(SIDEBAR_SEARCH_API+"?q="+encodeURIComponent(query),{
       method:"GET",headers:{Accept:"application/json"},cache:"no-store",signal:sidebarSearchController.signal
     });
-    if(!response.ok)return;
+    if(!response.ok)throw new Error("Search HTTP "+response.status);
     const data=await response.json();
-    if(norm($("#q").value.trim())!==q)return;
+    if($("#q").value.trim()!==query)return;
     (data.results||[]).forEach(addDatabaseSuggestion);
     if(!$("#sug").children.length)$("#sug").append(el("p","","لا توجد نتيجة، جرّب كلمة أخرى"));
-  }catch(error){if(error.name!=="AbortError")console.warn("AQX sidebar search:",error)}
+  }catch(error){
+    if(error.name!=="AbortError"){
+      console.warn("AQX sidebar search:",error);
+      if(!$("#sug").children.length)$("#sug").append(el("p","","تعذر تحميل الاقتراحات، حاول مرة أخرى"));
+    }
+  }
 }
 $("#q").oninput=e=>{
-  const q=norm(e.target.value.trim()),s=$("#sug");s.textContent="";
+  const query=e.target.value.trim(),q=norm(query),s=$("#sug");s.textContent="";
   if(sidebarSearchTimer)clearTimeout(sidebarSearchTimer);
   if(sidebarSearchController)sidebarSearchController.abort();
-  if(!q)return;
-  LINKS.forEach((l,i)=>{if(norm(l[0]+" "+l[2].split("/").pop()).includes(q))s.append(link(l,i))});
-  sidebarSearchTimer=setTimeout(()=>searchSidebarDatabase(q),140);
+  if(!query)return;
+  LINKS.forEach((l,i)=>{if(norm(l[0]+" "+l[2].split("/").pop()).includes(q)){
+    const a=el("a","item search-result");a.href=l[2];a.append(el("i","","🔎"),el("span","",l[0]));s.append(a);
+  }});
+  sidebarSearchTimer=setTimeout(()=>searchSidebarDatabase(query),140);
 };
 $("#q").onkeydown=e=>{if(e.key==="Enter")$("#sug a")?.click()};
 let going;
