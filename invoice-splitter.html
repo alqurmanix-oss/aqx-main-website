@@ -10,7 +10,7 @@
 <meta name="author" content="AQX">
 <meta name="theme-color" content="#f7efe1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://bicea.org; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob: https:; frame-src https:; connect-src 'self' https:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://bicea.org https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob: https:; frame-src https:; connect-src 'self' https:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_AR">
 <meta property="og:title" content="تقسيم الفاتورة AQX">
@@ -120,12 +120,14 @@ body.open #drawer{transform:none;opacity:1;visibility:visible}body.open #veil{op
 @property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
 @keyframes ang{to{--ang:360deg}}
 .in{background:#fffdf8;border-radius:30px;padding:26px;text-align:center}
+.adsense-slot{display:none;width:100%;max-width:100%;min-height:0;margin:22px auto;padding:0;justify-content:center;align-items:center;overflow:hidden;background:transparent;border:0}.adsense-slot.is-filled{display:flex}.adsense-slot ins.adsbygoogle{display:block;width:100%;min-width:0;max-width:100%;text-align:center}
 .prog{height:12px;border-radius:9px;background:#eee;margin-top:18px;overflow:hidden}.prog i{display:block;height:100%;width:100%;transform-origin:right;background:linear-gradient(90deg,var(--a),var(--b),var(--gold))}
 footer{margin:34px 0 90px;text-align:center;padding:34px 16px;border-radius:36px;background:var(--card);border-top:4px solid var(--gold);box-shadow:0 -10px 40px #c99a2e22}
 @media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.logo{font-size:1.8rem}.card{padding:15px;border-radius:22px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.prog i{animation-duration:10s!important}}
 @media print{body::before,#stars,header,.search,.noprint,#drawer,#veil,.fab,#toast,#note,.modal,footer,.ad,.x,.btn,.tabs{display:none!important}body{background:#fff}.grid{display:block}.card{box-shadow:none;border:1px solid #999;margin-bottom:10px;backdrop-filter:none;break-inside:avoid}}
 </style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2824609624742379" crossorigin="anonymous"></script>
 </head>
 <body>
 <noscript><p style="text-align:center;padding:30px">فعّل جافاسكريبت لتشغيل حاسبة تقسيم الفاتورة.</p></noscript>
@@ -151,6 +153,7 @@ footer{margin:34px 0 90px;text-align:center;padding:34px 16px;border-radius:36px
 <main>
 <h1>تقسيم الفاتورة</h1>
 <p class="lead">كل واحد يدفع حقه بالقرش.. من غير زعل ✨</p>
+<div class="adsense-slot noprint" id="adsense-slot-top" aria-label="إعلان"><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-2824609624742379" data-ad-slot="8368402887" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
 <div class="row noprint" style="justify-content:center">
   <button class="btn alt" id="demo">✨ مثال جاهز</button>
   <button class="btn alt" id="themeBtn">🎨 غيّر المظهر</button>
@@ -208,10 +211,7 @@ footer{margin:34px 0 90px;text-align:center;padding:34px 16px;border-radius:36px
   </div>
 </section>
 
-<section class="ad full noprint"><small>مساحة إعلانية مميزة</small><b>مساحة إعلانية</b><p>إعلان AQX — مساحة واضحة ومتناسقة داخل الصفحة</p><div id="inlineAdSlot" style="width:300px;min-height:250px;max-width:100%;margin:18px auto 0;display:flex;justify-content:center;align-items:center;overflow:hidden;border-radius:16px;background:#ffffffaa">
-<script>atOptions={ 'key':'f58a7c9dcb0bff77ad7aa431c5fadd9c','format':'iframe','height':250,'width':300,'params':{} };</script>
-<script data-cfasync="false" src="https://bicea.org/22/f58a7c9dcb0bff77ad7aa431c5fadd9c"></script>
-</div></section>
+<div class="adsense-slot noprint" id="adsense-slot-middle" aria-label="إعلان"><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-2824609624742379" data-ad-slot="8368402887" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
 
 <section class="card full noprint">
   <div class="stats">
@@ -222,6 +222,7 @@ footer{margin:34px 0 90px;text-align:center;padding:34px 16px;border-radius:36px
   </div>
 </section>
 </div>
+<div class="adsense-slot noprint" id="adsense-slot-bottom" aria-label="إعلان"><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-2824609624742379" data-ad-slot="8368402887" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
 </main>
 
 <footer>
@@ -455,6 +456,28 @@ setTimeout(note,22000);setInterval(note,CONFIG.noteEvery);
    ملاحظة: عند الربط أضف رابط القاعدة إلى connect-src في أعلى الصفحة */
 async function getVisits(){let v=Number(store.get("aqxVisits"))||0;store.set("aqxVisits",++v);return v}
 getVisits().then(v=>$("#visits").textContent=v.toLocaleString("ar-EG"));
+
+
+/* ====== Google AdSense: collapse empty units, reveal only filled ads ====== */
+(function initAdsense(){
+  const units=document.querySelectorAll(".adsense-slot");
+  if(!units.length)return;
+  window.adsbygoogle=window.adsbygoogle||[];
+  units.forEach(unit=>{
+    const ins=unit.querySelector("ins.adsbygoogle");
+    if(!ins)return;
+    const update=()=>{
+      const status=ins.getAttribute("data-ad-status");
+      if(status==="filled")unit.classList.add("is-filled");
+      else if(status==="unfilled")unit.classList.remove("is-filled");
+    };
+    const observer=new MutationObserver(update);
+    observer.observe(ins,{attributes:true,attributeFilter:["data-ad-status","style"]});
+    update();
+    try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}
+    catch(error){unit.classList.remove("is-filled")}
+  });
+})();
 
 render();
 </script>
