@@ -287,8 +287,8 @@ $("#mClose").onclick=()=>$("#modal").classList.remove("show");
 $("#modal").onclick=e=>{if(e.target.id==="modal")$("#modal").classList.remove("show")};
 
 /* ====== التاريخ والوقت حسب جهاز الزائر ====== */
-function tick(){const d=new Date();$("#date").textContent=d.toLocaleDateString("ar-EG",{weekday:"long",year:"numeric",month:"long",day:"numeric"});$("#time").textContent=d.toLocaleTimeString("ar-EG");$("#zone").textContent="📍 "+Intl.DateTimeFormat().resolvedOptions().timeZone}
-tick();setInterval(tick,1000);$("#year").textContent=new Date().getFullYear();
+function tick(){const d=new Date();$("#date").textContent=d.toLocaleDateString("ar-EG",{weekday:"long",year:"numeric",month:"long",day:"numeric"});$("#time").textContent=d.toLocaleTimeString("ar-EG");$("#zone").textContent="📍 "+Intl.DateTimeFormat().resolvedOptions().timeZone;$("#year").textContent=d.getFullYear()}
+tick();setInterval(tick,1000);
 
 /* ====== البيانات ====== */
 const fresh=()=>({people:[{id:1,name:"أنا",weight:1,paid:0},{id:2,name:"صاحبي",weight:1,paid:0}],items:[{name:"",qty:1,price:0,who:[]}],mode:"equal",service:0,tax:0,discount:0,dtype:"pct",tip:0,cur:"ج.م"});
