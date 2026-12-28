@@ -599,7 +599,7 @@ async function voteAgeTool(v){
 }
 async function syncAgeVotes(){
   try{
-    const r=await fetch(DIWAN_API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"age_vote",visitor_id:ageVoteVisitor,vote:0})});
+    const r=await fetch(DIWAN_API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"age_vote_state",visitor_id:ageVoteVisitor})});
     const d=await r.json();if(r.ok&&d.ok){ageVoteData={likes:d.likes,dislikes:d.dislikes,current:d.current};paintVote()}
   }catch{}
 }
