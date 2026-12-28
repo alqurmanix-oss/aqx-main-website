@@ -42,6 +42,18 @@ input:focus,textarea:focus{border-color:var(--neon);box-shadow:0 0 18px #22e5ff4
 .ad{display:block;text-align:center;text-decoration:none;color:var(--txt);padding:18px;margin:18px 0;overflow:hidden}
 .ad b{font-size:1.5rem;display:block}
 .ad small{color:var(--mut)}
+.ad-feature{margin:24px auto;padding:22px 14px;text-align:center;overflow:hidden}
+.ad-heading{display:grid;gap:3px;margin-bottom:15px;color:var(--mut);font-size:.82rem;letter-spacing:.4px}
+.ad-heading b{font-size:1.25rem}
+.ad-unit{width:100%;max-width:336px;min-height:250px;margin:0 auto;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid #e6b84f55;border-radius:18px;background:linear-gradient(145deg,#fff,#fff9e9);box-shadow:0 10px 28px #8a5a1218}
+.ad-unit iframe{max-width:100%;border:0}
+.ad-popup{border-radius:28px;padding:22px 16px;background:linear-gradient(155deg,#fffdf7,#fff4d8 55%,#fdf0ff)}
+.ad-popup-crown{font-size:2.8rem;color:var(--g2);text-shadow:0 0 22px #e9bd4f;line-height:1.2}
+.ad-kicker{display:block;color:var(--mut);font-size:.76rem;letter-spacing:1.5px;margin:5px 0}
+.popup-unit{margin:14px auto 18px}
+.ad-countdown{font-size:.78rem;color:var(--mut);margin-top:8px}
+.ad-countdown .bar{height:8px;margin:9px 0 0}
+
 /* result */
 #card{text-align:center;padding:26px 16px;overflow:hidden}
 .crown{font-size:2.8rem;filter:drop-shadow(0 0 14px #e6b84f)}
@@ -170,7 +182,21 @@ body{background:radial-gradient(60% 40% at 10% 5%,#ffe3a3aa,transparent 70%),rad
     <div class="row"><button class="btn" id="calc">✨ اكشف أسرار عمري</button></div>
   </section>
 
-  <a class="frame ad" data-ad><b class="gold">💎 أعلن لدينا</b><small>مساحتك القرمانية أمام زوار AQX — اضغط للتواصل</small></a>
+  <section class="frame panel ad-feature" aria-label="إعلان">
+    <div class="ad-heading"><span>✦ مساحة إعلانية مميزة ✦</span><b class="gold">إعلان مختار بعناية</b></div>
+    <div class="ad-unit">
+      <script>
+        atOptions = {
+          'key' : 'f58a7c9dcb0bff77ad7aa431c5fadd9c',
+          'format' : 'iframe',
+          'height' : 250,
+          'width' : 300,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bicea.org/22/f58a7c9dcb0bff77ad7aa431c5fadd9c"></script>
+    </div>
+  </section>
 
   <section id="result" class="hide">
     <div class="frame" id="card">
@@ -250,13 +276,25 @@ body{background:radial-gradient(60% 40% at 10% 5%,#ffe3a3aa,transparent 70%),rad
 
 <div class="ov" id="modal" role="dialog" aria-modal="true"><div class="frame box" id="mbox"></div></div>
 
-<div class="ov" id="adPop" role="dialog" aria-modal="true" style="z-index:95">
-  <div class="frame box" tabindex="-1">
-    <div style="font-size:4rem">💎</div>
-    <h2 class="gold" style="font-size:2.2rem">أعلن لدينا</h2>
-    <p style="margin:10px 0 18px">واجهة فاخرة لعلامتك.. تصل بها إلى جمهور AQX</p>
-    <a class="btn" data-ad>احجز مساحتك الآن ✨</a>
-    <div class="bar" style="margin:20px 0 0"><div id="adBar"></div></div>
+<div class="ov" id="adPop" role="dialog" aria-modal="true" aria-label="إعلان" style="z-index:95">
+  <div class="frame box ad-popup" tabindex="-1">
+    <div class="ad-popup-crown">✦</div>
+    <span class="ad-kicker">AQX • مساحة إعلانية</span>
+    <h2 class="gold" style="font-size:2.2rem">إعلان مميز</h2>
+    <p style="margin:8px 0 18px;color:var(--mut)">اكتشف الإعلان المعروض لك</p>
+    <div class="ad-unit popup-unit">
+      <script>
+        atOptions = {
+          'key' : 'f58a7c9dcb0bff77ad7aa431c5fadd9c',
+          'format' : 'iframe',
+          'height' : 250,
+          'width' : 300,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bicea.org/22/f58a7c9dcb0bff77ad7aa431c5fadd9c"></script>
+    </div>
+    <div class="ad-countdown"><span>ينتهي العرض تلقائياً بعد اكتمال الشريط</span><div class="bar"><div id="adBar"></div></div></div>
   </div>
 </div>
 
@@ -327,10 +365,11 @@ function showAd(done){
   if(adShown)return done&&done();
   adShown=true;const p=$("#adPop"),bg=[...$$("body>*:not(#adPop):not(script)")];
   p.classList.add("open");bg.forEach(x=>x.inert=true);p.firstElementChild.focus();
-  const bar=$("#adBar");bar.classList.add("run");
+  const bar=$("#adBar");bar.classList.remove("run");void bar.offsetWidth;bar.classList.add("run");
   bar.onanimationend=()=>{p.classList.remove("open");bg.forEach(x=>x.inert=false);done&&done()};
 }
 function toast(){const t=$("#toast");t.classList.add("show");setTimeout(()=>t.classList.remove("show"),5000)}
+setTimeout(()=>showAd(),2500);
 setTimeout(toast,8000);setInterval(toast,60000);
 
 /* ========== حساب العمر ========== */
