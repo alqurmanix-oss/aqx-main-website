@@ -124,6 +124,11 @@ input:focus,textarea:focus{border-color:var(--neon);box-shadow:0 0 18px #22e5ff4
 .item:hover{transform:translateX(-8px);box-shadow:0 0 22px hsl(var(--h) 90% 60%/.55)}
 .item i{font-style:normal;font-size:1.35rem}
 #sug .item{margin:4px 0;padding:6px 12px}
+#sug .db-hit{align-items:flex-start;gap:10px}
+#sug .db-hit-copy{display:grid;gap:2px;min-width:0}
+#sug .db-hit-copy b{font-size:.9rem;line-height:1.5}
+#sug .db-hit-copy small{font-size:.72rem;font-weight:500;color:var(--mut);line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#sug .search-state{padding:9px 12px;text-align:center;color:var(--mut);font-size:.82rem}
 /* portal */
 #portal{position:fixed;inset:0;z-index:100;display:none;place-items:center;background:#fdf4ffee;overflow:hidden}
 #portal.open{display:grid}
@@ -714,10 +719,60 @@ let sx=0;menu.addEventListener("touchstart",e=>sx=e.touches[0].clientX,{passive:
 menu.addEventListener("touchend",e=>{if(sx-e.changedTouches[0].clientX>70)closeMenu()},{passive:true});
 function link([name,icon,url],i){const a=el("a","item");a.href=url;a.style.setProperty("--h",(i*47)%360);a.append(el("i","",icon),el("span","",name));a.onclick=e=>{e.preventDefault();portal(i)};return a}
 LINKS.forEach((l,i)=>$("#nav").append(link(l,i)));
-const norm=s=>s.replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").toLowerCase();
-$("#q").oninput=e=>{const q=norm(e.target.value.trim()),s=$("#sug");s.textContent="";if(!q)return;
-  LINKS.forEach((l,i)=>{if(norm(l[0]+" "+l[2].split("/").pop()).includes(q))s.append(link(l,i))});if(!s.children.length)s.append(el("p","","لا توجد نتيجة، جرّب كلمة أخرى"))};
-$("#q").onkeydown=e=>{if(e.key==="Enter")$("#sug a")?.click()};
+// بحث فوري من فهرس الروابط والزحف AQX — الاقتراحات تبدأ من أول حرف.
+const AQX_SEARCH_URL="https://xzwbfnkwvxqgwctlfyvw.supabase.co";
+const AQX_SEARCH_KEY="sb_publishable_DnPEfYfdRA44MK3vGjmM4A_0kVu2ouw";
+let sidebarSearchTimer=null,sidebarSearchAbort=null,sidebarSearchSeq=0;
+function paintSidebarSuggestions(rows){
+  const box=$("#sug");box.textContent="";
+  if(!rows.length){box.append(el("p","search-state","لا توجد نتائج مطابقة. جرّب كلمة أخرى."));return}
+  rows.forEach(row=>{
+    if(!row?.url||!/^https?:\\/\\//i.test(row.url))return;
+    const a=el("a","item db-hit"),copy=el("span","db-hit-copy");
+    a.href=row.url;
+    a.append(el("i","",row.platform==="blogger"?"✦":"🔎"));
+    copy.append(el("b","",row.title||"صفحة من AQX"));
+    if(row.description)copy.append(el("small","",row.description));
+    a.append(copy);box.append(a);
+  });
+  if(!box.children.length)box.append(el("p","search-state","لا توجد نتائج مطابقة."));
+}
+async function runSidebarSearch(query,seq){
+  if(sidebarSearchAbort)sidebarSearchAbort.abort();
+  sidebarSearchAbort=new AbortController();
+  const box=$("#sug");
+  try{
+    const response=await fetch(AQX_SEARCH_URL+"/rest/v1/rpc/aqx_sidebar_suggestions",{
+      method:"POST",signal:sidebarSearchAbort.signal,cache:"no-store",
+      headers:{apikey:AQX_SEARCH_KEY,Authorization:"Bearer "+AQX_SEARCH_KEY,"Content-Type":"application/json",Accept:"application/json"},
+      body:JSON.stringify({p_query:query,p_limit:7})
+    });
+    if(!response.ok)throw Error("search_http_"+response.status);
+    const rows=await response.json();
+    if(seq!==sidebarSearchSeq)return;
+    paintSidebarSuggestions(Array.isArray(rows)?rows:[]);
+  }catch(error){
+    if(error.name==="AbortError"||seq!==sidebarSearchSeq)return;
+    console.warn("AQX sidebar search:",error);
+    box.textContent="";box.append(el("p","search-state","تعذر تحميل الاقتراحات الآن. حاول مرة أخرى."));
+  }
+}
+$("#q").oninput=e=>{
+  const query=e.target.value.trim(),box=$("#sug");
+  clearTimeout(sidebarSearchTimer);sidebarSearchSeq++;
+  const seq=sidebarSearchSeq;
+  if(sidebarSearchAbort)sidebarSearchAbort.abort();
+  box.textContent="";
+  if(!query)return;
+  box.append(el("p","search-state","جارٍ البحث عن أفضل النتائج..."));
+  sidebarSearchTimer=setTimeout(()=>runSidebarSearch(query,seq),110);
+};
+$("#q").onkeydown=e=>{
+  if(e.key==="Enter"){
+    const first=$("#sug a");
+    if(first){e.preventDefault();first.click()}
+  }
+};
 let going;
 function portal(i){
   const p=$("#portal"),[name,icon,url]=LINKS[i],h=(i*47)%360;p.textContent="";p.style.setProperty("--h",h);
