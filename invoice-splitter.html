@@ -376,15 +376,58 @@ function go(url,label){const P=$("#portal"),c=P.querySelector("canvas"),x=c.getC
 addEventListener("pageshow",()=>{cancelAnimationFrame(warp);$("#portal").style.display="none"});
 $("#nav").replaceChildren(...LINKS.map(([ic,n,u])=>el("a",{href:u,onclick:e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();go(u,ic+" "+n)}},el("span",{textContent:ic}),n)));
 
-/* ====== البحث الذكي ====== */
-const norm=s=>s.toLowerCase().replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").trim();
+/* ====== البحث الذكي: اقتراحات محلية + فهرس روابط AQX والزحف ====== */
+const norm=s=>String(s||"").toLowerCase().replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[\u064B-\u065F\u0670]/g,"").trim();
 const jump=id=>()=>$(id).scrollIntoView({block:"center"});
-const INDEX=[...LINKS.map(([i,n,u])=>[i,n,()=>go(u,i+" "+n)]),["👥","إضافة الأشخاص",jump("#secPeople")],["🍽️","إضافة الأصناف",jump("#secItems")],["⚖️","الضريبة والخدمة والخصم",jump("#secExtra")],["💎","نتيجة الفاتورة",jump("#secResult")],["🎡","مين يعزم",()=>$("#wheelBtn").click()],["🖨️","طباعة الفاتورة",()=>print()]];
-let hits=[],sel=0;
-function suggest(){const v=norm($("#q").value),s=$("#sug");hits=v?INDEX.filter(x=>norm(x[1]).includes(v)):[];sel=0;s.style.display=v?"block":"none";
-  s.replaceChildren(...(hits.length?hits.map((h,i)=>el("button",{className:i?"":"on",onclick:()=>{s.style.display="none";h[2]()}},h[0]+" "+h[1])):[el("button",{textContent:"لا توجد نتائج"})]))}
+const INDEX=[...LINKS.map(([i,n,u])=>({icon:i,title:n,run:()=>go(u,i+" "+n),local:true})),{icon:"👥",title:"إضافة الأشخاص",run:jump("#secPeople"),local:true},{icon:"🍽️",title:"إضافة الأصناف",run:jump("#secItems"),local:true},{icon:"⚖️",title:"الضريبة والخدمة والخصم",run:jump("#secExtra"),local:true},{icon:"💎",title:"نتيجة الفاتورة",run:jump("#secResult"),local:true},{icon:"🎡",title:"مين يعزم",run:() => $("#wheelBtn").click(),local:true},{icon:"🖨️",title:"طباعة الفاتورة",run:()=>print(),local:true}];
+const AQX_SEARCH_URL="https://xzwbfnkwvxqgwctlfyvw.supabase.co/functions/v1/aqx-discount-search";
+const AQX_PUBLIC_KEY="sb_publishable_DnPEfYfdRA44MK3vGjmM4A_0kVu2ouw";
+let hits=[],sel=0,searchTimer=null,searchAbort=null,remoteHits=[],remoteLoading=false;
+function renderSuggest(v){
+  const s=$("#sug"),local=v?INDEX.filter(x=>norm(x.title).includes(v)):[];
+  const merged=[...remoteHits,...local],unique=new Map();
+  for(const h of merged){const key=h.url||"local:"+h.title;if(!unique.has(key))unique.set(key,h)}
+  hits=[...unique.values()].slice(0,12);sel=0;s.style.display=v?"block":"none";
+  s.replaceChildren(...(hits.length?hits.map((h,i)=>el("button",{className:i?"":"on",type:"button",onclick:()=>{s.style.display="none";h.run()}},(h.icon||"🌐")+" "+h.title)):[el("button",{type:"button",textContent:remoteLoading?"جارٍ البحث في فهرس AQX...":"لا توجد نتائج"})]));
+}
+async function searchAqx(raw){
+  if(searchAbort)searchAbort.abort();
+  const controller=new AbortController();searchAbort=controller;
+  const q=raw.trim();
+  try{
+    const response=await fetch(AQX_SEARCH_URL+"?q="+encodeURIComponent(q),{method:"GET",headers:{"apikey":AQX_PUBLIC_KEY,"Accept":"application/json"},signal:controller.signal});
+    if(!response.ok)throw new Error("AQX search HTTP "+response.status);
+    const data=await response.json();
+    if($("#q").value.trim()!==q)return;
+    remoteHits=(Array.isArray(data.results)?data.results:[]).flatMap(row=>{
+      const url=String(row.url||"");
+      if(!/^https?:\/\//i.test(url))return [];
+      const title=String(row.title||"صفحة من AQX").slice(0,180);
+      return [{icon:"🌐",title,description:String(row.description||"").slice(0,220),url,run:()=>go(url,"🌐 "+title),remote:true}];
+    });
+    remoteLoading=false;renderSuggest(norm(q));
+  }catch(error){
+    if(error.name!=="AbortError"&&$("#q").value.trim()===q){remoteHits=[];remoteLoading=false;renderSuggest(norm(q))}
+  }
+}
+function suggest(){
+  const raw=$("#q").value,v=norm(raw);
+  clearTimeout(searchTimer);
+  if(searchAbort)searchAbort.abort();
+  if(!v){remoteHits=[];remoteLoading=false;hits=[];$("#sug").style.display="none";$("#sug").replaceChildren();return}
+  remoteHits=[];remoteLoading=true;renderSuggest(v);
+  searchTimer=setTimeout(()=>searchAqx(raw),180);
+}
 $("#q").oninput=()=>{suggest();drop(Math.random()*200+10|0,12,300)};
-$("#q").onkeydown=e=>{const b=[...$("#sug").children];if(!hits.length)return;if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();sel=(sel+(e.key==="ArrowDown"?1:-1)+hits.length)%hits.length;b.forEach((x,i)=>x.classList.toggle("on",i===sel));b[sel].scrollIntoView({block:"nearest"})}else if(e.key==="Enter"){$("#sug").style.display="none";hits[sel][2]()}};
+$("#q").onkeydown=e=>{
+  const buttons=[...$("#sug").children];if(!hits.length)return;
+  if(e.key==="ArrowDown"||e.key==="ArrowUp"){
+    e.preventDefault();sel=(sel+(e.key==="ArrowDown"?1:-1)+hits.length)%hits.length;
+    buttons.forEach((x,i)=>x.classList.toggle("on",i===sel));buttons[sel]?.scrollIntoView({block:"nearest"});
+  }else if(e.key==="Enter"&&hits[sel]){
+    e.preventDefault();$("#sug").style.display="none";hits[sel].run();
+  }
+};
 document.addEventListener("click",e=>{if(!e.target.closest(".search"))$("#sug").style.display="none"});
 
 /* ====== محاكاة الماء ====== */
